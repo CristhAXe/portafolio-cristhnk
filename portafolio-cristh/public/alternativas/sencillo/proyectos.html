@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cristhian Nunoncca Kuriaki — Software Engineer backend con Python, FastAPI e IA aplicada." />
+    <title>Proyectos — Cristhian Nunoncca Kuriaki</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
+    <input class="lang-input" type="radio" name="lang" id="lang-en" />
+    <div class="page">
+      <header class="top">
+        <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
+        <p class="top__tagline"><span lang="es">Software Engineer backend. Construyo sistemas en los que un negocio puede confiar.</span><span lang="en">Backend Software Engineer. I build systems a business can trust.</span></p>
+        <nav aria-label="Menú">
+          <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="proyectos.html" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="notas.html"><span lang="es">Notas</span><span lang="en">Notes</span></a><a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a><a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a><label for="lang-en" lang="es">English</label><label for="lang-es" lang="en">Español</label>
+        </nav>
+      </header>
+      <main>
+        <h1><span lang="es">Proyectos</span><span lang="en">Projects</span></h1>
+        <p class="lede"><span lang="es">Trabajo profesional y de hackathons. En cada uno: el problema, lo que hice yo y lo que aporta.</span><span lang="en">Professional and hackathon work. For each one: the problem, what I did and what it brings.</span></p>
+        <div class="toc"><strong><span lang="es">Contenido</span><span lang="en">Contents</span></strong><ol><li><a href="#nexia">NEX.IA</a></li><li><a href="#fnl">Functional Neuro Lab</a></li><li><a href="#incloudy">incloudy</a></li><li><a href="#michi-teach">Michi Teach</a></li></ol></div>
+        <article class="project" id="nexia">
+          <h2>NEX.IA</h2>
+          <p class="project__meta"><span lang="es">JMR Consulting Association · Software Engineer · desde septiembre de 2026</span><span lang="en">JMR Consulting Association · Software Engineer · since September 2026</span></p>
+          <dl>
+            <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Un ERP multiempresa para pymes peruanas tiene que recibir la información de cada cliente y producir reportes que cumplan la normativa, sin errores.</span><span lang="en">A multi-company ERP for Peruvian small businesses has to take in each client’s data and produce compliant reports, without errors.</span></dd>
+            <dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">Cargas de datos transaccionales e idempotentes, migraciones de esquema con Alembic, módulos contables con casos borde multiempresa cubiertos por tests de integración y una autenticación endurecida.</span><span lang="en">Transactional, idempotent data loads, schema migrations with Alembic, accounting modules with multi-company edge cases covered by integration tests, and hardened authentication.</span></dd>
+            <dt><span lang="es">Lo que aporta</span><span lang="en">What it brings</span></dt><dd><span lang="es">Que un cliente pueda migrar su información sin datos a medias y que los reportes regulatorios salgan bien a la primera. Trabajo con agentes de IA y una suite de más de mil tests como filtro.</span><span lang="en">A client can migrate their data without half-written records, and regulatory reports come out right the first time. I work with AI agents and a suite of over a thousand tests as the gate.</span></dd>
+            <dt>Stack</dt><dd>Python · FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · Pytest</dd>
+          </dl>
+        </article>
+        <article class="project" id="fnl">
+          <h2>Functional Neuro Lab</h2>
+          <p class="project__meta"><span lang="es">Ruiz Santamaría &amp; Asociados · prácticas · marzo a septiembre de 2026 (7 meses)</span><span lang="en">Ruiz Santamaría &amp; Asociados · internship · March to September 2026 (7 months)</span></p>
+          <dl>
+            <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Una plataforma en producción para analizar el estrés laboral tenía dashboards lentos: cada petición recalculaba todo.</span><span lang="en">A production platform for workplace-stress analysis had slow dashboards: every request recomputed everything.</span></dd>
+            <dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">Endpoints REST con FastAPI y PostgreSQL. Saqué el cálculo de la petición con un ETL nocturno y tablas de agregación. Assets publicados en Amazon S3.</span><span lang="en">REST endpoints with FastAPI and PostgreSQL. I moved the computation out of the request with a nightly ETL and aggregation tables. Assets published on Amazon S3.</span></dd>
+            <dt><span lang="es">Lo que aporta</span><span lang="en">What it brings</span></dt><dd><span lang="es">Dashboards que pasaron de segundos a milisegundos: una experiencia rápida y predecible para cada usuario.</span><span lang="en">Dashboards that went from seconds to milliseconds: a fast, predictable experience for every user.</span></dd>
+            <dt>Stack</dt><dd>Python · FastAPI · PostgreSQL · ETL · AWS S3</dd>
+          </dl>
+          <p><a href="../../#notas/dashboards-5s-a-01s"><span lang="es">Leer la nota técnica</span><span lang="en">Read the technical note</span></a></p>
+        </article>
+        <article class="project" id="incloudy">
+          <h2>incloudy</h2>
+          <p class="project__meta"><span lang="es">Realtime Hackathon 2026 · equipo · backend</span><span lang="en">Realtime Hackathon 2026 · team · backend</span></p>
+          <dl>
+            <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">El seguimiento de estudiantes con necesidades educativas especiales se reparte en notas y correos sueltos, y el equipo pierde contexto.</span><span lang="en">Support for students with special educational needs is scattered across notes and emails, and the team loses context.</span></dd>
+            <dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">El backend: API REST con FastAPI y MongoDB, JWT y bcrypt, credenciales de tiempo real con acceso mínimo por caso y webhooks firmados con HMAC para auditar eventos.</span><span lang="en">The backend: a REST API with FastAPI and MongoDB, JWT and bcrypt, least-privilege real-time credentials per case, and HMAC-signed webhooks to audit events.</span></dd>
+            <dt><span lang="es">Lo que aporta</span><span lang="en">What it brings</span></dt><dd><span lang="es">Salas privadas por caso con presencia y mensajes en tiempo real, y un historial auditable.</span><span lang="en">Private rooms per case with real-time presence and messages, and an auditable history.</span></dd>
+            <dt>Stack</dt><dd>Python · FastAPI · MongoDB · Portal SDK · Gemini</dd>
+          </dl>
+          <p><a href="https://lnkd.in/p/dgagjf4A"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/realtime-hackaton-2026/incloudy"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
+        </article>
+        <article class="project" id="michi-teach">
+          <h2>Michi Teach</h2>
+          <p class="project__meta"><span lang="es">The Next Craft Hackathon · equipo · 1.er lugar Perú, 2.º LATAM</span><span lang="en">The Next Craft Hackathon · team · 1st place Peru, 2nd LATAM</span></p>
+          <dl>
+            <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Aprender software profesional obliga a salir de la app a buscar tutoriales que ya no coinciden con la interfaz.</span><span lang="en">Learning professional software means leaving the app to find tutorials that no longer match the interface.</span></dd>
+            <dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">El cliente de escritorio en Rust/Tauri, conectado al backend Convex del equipo, con sesión por cuenta y conversaciones aisladas.</span><span lang="en">The Rust/Tauri desktop client, connected to the team’s Convex backend, with per-account sessions and isolated conversations.</span></dd>
+            <dt><span lang="es">Lo que aporta</span><span lang="en">What it brings</span></dt><dd><span lang="es">Un tutor que entiende lo que ves en pantalla y responde con RAG sobre documentación oficial, sin sacarte de tu flujo.</span><span lang="en">A tutor that understands what you see on screen and answers with RAG over official documentation, without breaking your flow.</span></dd>
+            <dt>Stack</dt><dd>Rust · Tauri · Convex · OpenAI · RAG</dd>
+          </dl>
+          <p><a href="https://michi-teach.vercel.app/"><span lang="es">Sitio del proyecto</span><span lang="en">Project site</span></a> · <a href="https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/0wex/michi-teach"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
+        </article>
+      </main>
+      <footer>
+        <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>
+        <p><span lang="es">Arequipa, Perú · Última actualización: noviembre de 2026 · <a href="../../">Ver el portafolio completo</a></span><span lang="en">Arequipa, Peru · Last updated: November 2026 · <a href="../../">See the full portfolio</a></span></p>
+      </footer>
+    </div>
+    <script src="lang.js"></script>
+  </body>
+</html>
