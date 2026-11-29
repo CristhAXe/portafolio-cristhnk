@@ -85,6 +85,40 @@ for (const btn of document.querySelectorAll('[data-copy]')) {
   })
 }
 
+// Proyectos: cada ficha aparece al entrar en pantalla y sus cifras [data-count] suben desde 0.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+const revealItems = document.querySelectorAll('.pgrid, .project')
+if (!reducedMotion && revealItems.length && 'IntersectionObserver' in window) {
+  const countUp = (el) => {
+    const final = el.textContent
+    const target = Number.parseInt(final.replace(/\D/g, ''), 10)
+    const separator = final.match(/\d([.,])\d/)?.[1] ?? ''
+    const start = performance.now()
+    const step = (now) => {
+      const progress = Math.min((now - start) / 900, 1)
+      const value = Math.round(target * (1 - (1 - progress) ** 3))
+      el.textContent = String(value).replace(/\B(?=(\d{3})+(?!\d))/g, separator)
+      if (progress < 1) requestAnimationFrame(step)
+      else el.textContent = final
+    }
+    requestAnimationFrame(step)
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('is-visible')
+      entry.target.querySelectorAll('[data-count]').forEach(countUp)
+      observer.unobserve(entry.target)
+    }
+  }, { rootMargin: '0px 0px -10% 0px' })
+
+  for (const item of revealItems) {
+    item.classList.add('reveal')
+    observer.observe(item)
+  }
+}
+
 // "Let's build.": al hacer clic, la palabra se borra y se escribe la siguiente, como si alguien la tecleara.
 const wordBtn = document.querySelector('.footer__word')
 if (wordBtn) {
