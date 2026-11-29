@@ -537,3 +537,194 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Figuras estilo periódico: blanco y negro, trama de puntos y pie de foto */
+.figure {
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.figure__frame {
+  position: relative;
+  background: #fff;
+}
+
+.figure__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.3) brightness(1.05);
+  mix-blend-mode: multiply;
+}
+
+.figure__frame::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgb(0 0 0 / 22%) 0.6px, transparent 0.9px) 0 0 / 3px 3px;
+  content: '';
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.figure figcaption strong {
+  color: var(--ink);
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.figure--portrait {
+  float: right;
+  width: 13rem;
+  margin: 0.25rem 0 1rem 1.5rem;
+}
+
+.project {
+  display: flow-root;
+}
+
+/* Esquema de arquitectura: en negrita, mi parte */
+.flow {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--box);
+  font: 0.85rem/1.6 ui-monospace, Consolas, monospace;
+}
+
+.flow b {
+  color: var(--accent);
+}
+
+/* Nota técnica */
+.note-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.compare {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: #fff;
+}
+
+.compare__toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.compare__toggle label {
+  margin-right: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.compare__toggle input:checked + label {
+  color: #fff;
+  background: var(--ink);
+}
+
+.compare__toggle input:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.compare__path {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.compare__offline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.compare__track {
+  position: relative;
+  height: 1px;
+  margin: 1.25rem 0;
+  background: var(--ink);
+}
+
+.compare__dot {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.compare__timing {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.compare__bar {
+  height: 0.6rem;
+  flex: 1;
+  border: 1px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) left / 100% 100% no-repeat;
+  transition: background-size 500ms ease;
+}
+
+.compare__time {
+  min-width: 3.5rem;
+  font-size: 1.5rem;
+  text-align: right;
+}
+
+.compare figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.compare:has([id^='before']:checked) :is(.compare__path--after, .compare__offline, .compare__time--after),
+.compare:has([id^='after']:checked) :is(.compare__path--before, .compare__time--before) {
+  display: none;
+}
+
+.compare:has([id^='after']:checked) .compare__bar {
+  background-size: 2% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .compare__dot {
+    animation: travel 2.5s linear infinite;
+  }
+
+  .compare:has([id^='after']:checked) .compare__dot {
+    animation-duration: 0.35s;
+  }
+}
+
+@keyframes travel {
+  to { left: calc(100% - 10px); }
+}
+
+@media (max-width: 700px) {
+  .figure--portrait {
+    float: none;
+    width: min(100%, 16rem);
+    margin: 1.5rem auto;
+  }
+}
