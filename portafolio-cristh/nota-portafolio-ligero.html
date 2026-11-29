@@ -20,45 +20,144 @@
   <body>
     <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
     <input class="lang-input" type="radio" name="lang" id="lang-en" />
-    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' }</script>
+    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' } document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')</script>
     <div class="page">
       <header class="top">
         <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
-        <p class="top__tagline"><span lang="es">Software Engineer backend. Construyo sistemas en los que un negocio puede confiar.</span><span lang="en">Backend Software Engineer. I build systems a business can trust.</span></p>
         <nav aria-label="Menú">
-          <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="notas.html"><span lang="es">Notas</span><span lang="en">Notes</span></a><a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a><a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a><label for="lang-en" lang="es">English</label><label for="lang-es" lang="en">Español</label>
+          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+          <a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+          <a href="notas.html" aria-current="page">Blog</a>
+          <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a>
+          <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a>
+          <label class="lang-toggle" for="lang-en" lang="es"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>English</label>
+          <label class="lang-toggle" for="lang-es" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>Español</label>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema / Toggle theme"><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></button>
         </nav>
       </header>
       <main>
-        <p class="note-meta"><a href="notas.html"><span lang="es">← Notas</span><span lang="en">← Notes</span></a> · <span lang="es">Proyecto personal</span><span lang="en">Personal project</span> · <time datetime="2026-11-29">2026-11-29</time> · <span lang="es">3 min de lectura</span><span lang="en">3 min read</span></p>
+        <p class="note-meta"><a href="notas.html">← Blog</a> · <span lang="es">Proyecto personal</span><span lang="en">Personal project</span> · <time datetime="2026-11-29">2026-11-29</time> · <span lang="es">3 min de lectura</span><span lang="en">3 min read</span></p>
         <article lang="es">
           <h1>Un portafolio de menos de 10 KB por página</h1>
           <p class="lede">Por qué cambié una SPA en React por HTML y CSS estáticos, y qué gané en el camino.</p>
-          <h2>Contexto</h2>
+          <div class="toc">
+            <strong>Contenido</strong>
+            <ol>
+              <li><a href="#es-contexto">Contexto</a></li>
+              <li><a href="#es-decision">La decisión</a></li>
+              <li><a href="#es-por-dentro">Cómo funciona por dentro</a></li>
+              <li><a href="#es-imagenes">Las imágenes</a></li>
+              <li><a href="#es-tradeoff">El trade-off</a></li>
+              <li><a href="#es-resultado">Resultado</a></li>
+              <li><a href="#es-aprendizaje">Lo que me llevo</a></li>
+            </ol>
+          </div>
+          <h2 id="es-contexto">Contexto</h2>
           <p>Mi portafolio era una SPA en React con animaciones, tarjetas y capturas en color. Funcionaba, pero para contar quién soy y qué he construido no hacía falta un framework: hacía falta texto claro y rápido.</p>
-          <h2>La decisión</h2>
-          <p>Lo reescribí como un sitio <strong>estático multipágina</strong> con Vite: HTML, un solo archivo de CSS y menos de 1 KB de JavaScript. Quité React, TypeScript y sus dependencias. El idioma (español/inglés) se cambia con dos radios y CSS, y un script de una línea lo aplica antes de pintar para que no parpadee.</p>
-          <h2>Las imágenes</h2>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="port" id="before-port" checked /><label for="before-port">SPA en React</label>
+              <input type="radio" name="port" id="after-port" /><label for="after-port">HTML + CSS estáticos</label>
+            </div>
+            <ol class="compare__path compare__path--before">
+              <li>El navegador descarga el bundle de React + router + dependencias antes de pintar texto.</li>
+              <li>Cada cambio visual depende de hidratación y estado en cliente.</li>
+              <li><b>Resultado: &gt;150 KB de JS/assets para mostrar texto estático.</b></li>
+            </ol>
+            <ol class="compare__path compare__path--after">
+              <li>El servidor entrega HTML directo con un solo CSS y &lt;1 KB de JS (gzip).</li>
+              <li>Idioma (<code>es</code>/<code>en</code>) y modo oscuro se resuelven en CSS antes del primer pintado.</li>
+              <li><b>Resultado: páginas de ~4–7 KB gzip y primer pintado en ~0,1 s.</b></li>
+            </ol>
+            <figcaption>Mismo contenido, sin pagar un runtime de framework por texto que no cambia en vivo.</figcaption>
+          </figure>
+          <h2 id="es-decision">La decisión</h2>
+          <p>Lo reescribí como un sitio <strong>estático multipágina</strong> con Vite: HTML propio, un solo archivo CSS con tipografía editorial (<code>Lora</code> con <code>display=swap</code>) y menos de 1 KB gzip de JavaScript. Quité React, TypeScript y sus dependencias de runtime.</p>
+          <h2 id="es-por-dentro">Cómo funciona por dentro</h2>
+          <p>El idioma se alterna sin framework usando dos <code>&lt;input type="radio"&gt;</code> y el selector <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has"><code>:has()</code> de CSS</a>. Un script de una línea en <code>&lt;head&gt;</code> lee <code>localStorage</code> y aplica idioma y tema claro/oscuro antes del primer pintado para que nunca parpadee:</p>
+          <pre><code>/* Alternancia de idioma en CSS puro (sin framework ni re-render) */
+body:has(#lang-es:checked) [lang='en'],
+body:has(#lang-en:checked) [lang='es'] {
+  display: none;
+}
+
+/* Tema claro/oscuro sin flash (inline en &lt;head&gt;) */
+var t = localStorage.getItem('portfolio-theme');
+if (t === 'dark' || (!t &amp;&amp; matchMedia('(prefers-color-scheme:dark)').matches))
+  document.documentElement.dataset.theme = 'dark';</code></pre>
+          <h2 id="es-imagenes">Las imágenes</h2>
           <p>Las capturas se muestran en blanco y negro, estilo periódico. Si el navegador las iba a pintar en grises, no tenía sentido descargarlas en color: las convertí a <strong>WebP en escala de grises</strong> y a su tamaño real. Pasaron de 150 KB a <strong>72 KB</strong>. Con <code>width</code> y <code>height</code> en cada imagen, la página no salta al cargar (CLS 0).</p>
-          <h2>Resultado</h2>
-          <p>Las páginas de texto pesan <strong>menos de 10 KB</strong> y el contenido principal aparece en unos 0,1 s en local.</p>
-          <h2>Lo que me llevo</h2>
-          <p>La herramienta tiene que ser proporcional al problema. Para un backend que vende rendimiento, una web ligera también es una prueba.</p>
+          <h2 id="es-tradeoff">El trade-off</h2>
+          <aside class="sidebar-note">
+            <p><strong>Qué pierdes al quitar un framework o generador de plantillas:</strong> no hay componentes compartidos en tiempo de compilación, así que si cambia la barra de navegación hay que actualizar cada archivo <code>.html</code>. Con ~9 páginas es un costo mínimo (un reemplazo rápido) frente a mantener un ecosistema de dependencias; si el blog llegara a 50+ artículos, ahí sí tendría sentido pasar a un generador estático como Astro o Eleventy.</p>
+          </aside>
+          <h2 id="es-resultado">Resultado</h2>
+          <p>Las páginas de texto pesan <strong>~4–7 KB gzip</strong>, el JS total pesa <strong>~1,6 KB (~0,8 KB gzip)</strong> y el contenido principal aparece en ~0,1 s en local.</p>
+          <h2 id="es-aprendizaje">Lo que me llevo</h2>
+          <p>La herramienta tiene que ser proporcional al problema. Para un backend que vende rendimiento (como en <a href="nota-dashboards-5s.html">De 5 s a 0,1 s</a>), una web ligera también es una prueba.</p>
         </article>
         <article lang="en">
           <h1>A portfolio under 10 KB per page</h1>
           <p class="lede">Why I swapped a React SPA for static HTML and CSS, and what I gained along the way.</p>
-          <h2>Context</h2>
+          <div class="toc">
+            <strong>Contents</strong>
+            <ol>
+              <li><a href="#en-context">Context</a></li>
+              <li><a href="#en-decision">The decision</a></li>
+              <li><a href="#en-hood">How it works under the hood</a></li>
+              <li><a href="#en-images">The images</a></li>
+              <li><a href="#en-tradeoff">The trade-off</a></li>
+              <li><a href="#en-result">Result</a></li>
+              <li><a href="#en-takeaway">What I take away</a></li>
+            </ol>
+          </div>
+          <h2 id="en-context">Context</h2>
           <p>My portfolio was a React SPA with animations, cards and color screenshots. It worked, but telling who I am and what I’ve built didn’t need a framework: it needed clear, fast text.</p>
-          <h2>The decision</h2>
-          <p>I rewrote it as a <strong>static multi-page</strong> site with Vite: HTML, a single CSS file and under 1 KB of JavaScript. I removed React, TypeScript and their dependencies. The language (Spanish/English) switches with two radios and CSS, and a one-line script applies it before paint so it doesn’t flicker.</p>
-          <h2>The images</h2>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="port-en" id="before-port-en" checked /><label for="before-port-en">React SPA</label>
+              <input type="radio" name="port-en" id="after-port-en" /><label for="after-port-en">Static HTML + CSS</label>
+            </div>
+            <ol class="compare__path compare__path--before">
+              <li>The browser downloads the React bundle, router and dependencies before painting text.</li>
+              <li>Every visual toggle relies on client hydration and state.</li>
+              <li><b>Result: &gt;150 KB of JS/assets just to show static text.</b></li>
+            </ol>
+            <ol class="compare__path compare__path--after">
+              <li>The server delivers plain HTML with one CSS file and &lt;1 KB gzipped JS.</li>
+              <li>Language (<code>es</code>/<code>en</code>) and dark mode resolve in CSS before first paint.</li>
+              <li><b>Result: ~4–7 KB gzipped pages and ~0.1s first paint.</b></li>
+            </ol>
+            <figcaption>Same content, without paying for a framework runtime on static text.</figcaption>
+          </figure>
+          <h2 id="en-decision">The decision</h2>
+          <p>I rewrote it as a <strong>static multi-page</strong> site with Vite: plain HTML, a single CSS file with editorial typography (<code>Lora</code> with <code>display=swap</code>) and under 1 KB gzipped JavaScript. I removed React, TypeScript and runtime dependencies.</p>
+          <h2 id="en-hood">How it works under the hood</h2>
+          <p>Language switches without a framework using two <code>&lt;input type="radio"&gt;</code> controls and the CSS <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has"><code>:has()</code></a> selector. A one-line inline script in <code>&lt;head&gt;</code> reads <code>localStorage</code> and applies both language and light/dark theme before first paint so it never flickers:</p>
+          <pre><code>/* Pure CSS language toggle (no framework, no re-render) */
+body:has(#lang-es:checked) [lang='en'],
+body:has(#lang-en:checked) [lang='es'] {
+  display: none;
+}
+
+/* Flicker-free light/dark theme (inline in &lt;head&gt;) */
+var t = localStorage.getItem('portfolio-theme');
+if (t === 'dark' || (!t &amp;&amp; matchMedia('(prefers-color-scheme:dark)').matches))
+  document.documentElement.dataset.theme = 'dark';</code></pre>
+          <h2 id="en-images">The images</h2>
           <p>Screenshots are shown in black and white, newspaper style. If the browser was going to paint them grey, there was no point downloading them in color: I converted them to <strong>grayscale WebP</strong> at their real size. They went from 150 KB to <strong>72 KB</strong>. With <code>width</code> and <code>height</code> on every image, the page doesn’t jump while loading (CLS 0).</p>
-          <h2>Result</h2>
-          <p>Text pages weigh <strong>under 10 KB</strong> and the main content shows up in about 0.1s locally.</p>
-          <h2>What I take away</h2>
-          <p>The tool should match the problem. For a backend engineer who sells performance, a light website is proof too.</p>
+          <h2 id="en-tradeoff">The trade-off</h2>
+          <aside class="sidebar-note">
+            <p><strong>What you give up by skipping a framework or template engine:</strong> there are no shared compile-time components, so changing the header means updating each <code>.html</code> file. With ~9 pages that cost is tiny compared to maintaining a dependency tree; if the blog ever grows past 50+ posts, moving to a static generator like Astro or Eleventy would make sense.</p>
+          </aside>
+          <h2 id="en-result">Result</h2>
+          <p>Text pages weigh <strong>~4–7 KB gzipped</strong>, total JS is <strong>~1.6 KB (~0.8 KB gzipped)</strong>, and main content renders in ~0.1s locally.</p>
+          <h2 id="en-takeaway">What I take away</h2>
+          <p>The tool should match the problem. For a backend engineer who sells performance (like in <a href="nota-dashboards-5s.html">From 5s to 0.1s</a>), a light website is proof too.</p>
         </article>
+        <aside class="discuss">
+          <p><span lang="es">¿Tienes feedback o quieres debatir esta nota? Seguimos la conversación en <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn →</a></span><span lang="en">Have feedback or want to discuss this note? Join the conversation on <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn →</a></span></p>
+        </aside>
       </main>
       <footer>
         <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>

@@ -1,11 +1,26 @@
 /* Alternativa "sencillo": blog antiguo / Wikipedia. Serif, una columna, enlaces como prueba. */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
 :root {
   --paper: #efeee9;
   --ink: #222220;
   --muted: #6b6b65;
   --line: #cfccc2;
   --box: #e6e4dc;
+  --surface: #fff;
   --accent: #c43e00;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #161614;
+  --ink: #e8e6df;
+  --muted: #9e9c93;
+  --line: #32312c;
+  --box: #201f1c;
+  --surface: #201f1c;
+  --accent: #f06529;
+  color-scheme: dark;
 }
 
 * {
@@ -20,19 +35,20 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 400 1.125rem/1.7 Georgia, 'Times New Roman', serif;
+  font: 400 1.05rem/1.68 'Lora', Georgia, serif;
 }
 
 a {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
 
 a:hover,
 a:focus-visible {
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 strong {
@@ -56,57 +72,128 @@ body:has(#lang-en:checked) [lang='es'] {
   display: none;
 }
 
-/* Cabecera */
+/* Cabecera estilo barra limpia de una fila */
 .top {
-  padding: 2.5rem 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.75rem 0 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 
 .top__name {
   color: var(--ink);
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-.top__tagline {
-  margin: 0.25rem 0 0.75rem;
-  color: var(--muted);
-  font-style: italic;
+.top__name:hover,
+.top__name:focus-visible {
+  color: var(--accent);
 }
 
 .top nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0;
+  align-items: baseline;
+  gap: 0.35rem 1.35rem;
   font-size: 1rem;
 }
 
-.top nav > * + * {
-  position: relative;
-  margin-left: 1.3rem;
+.top nav a,
+.top nav label {
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
 }
 
-/* El punto va fuera de la caja del enlace: no se subraya ni es clicable. */
-.top nav > * + *::before {
-  position: absolute;
-  left: -0.85rem;
-  color: var(--line);
-  content: '·';
-  pointer-events: none;
+.top nav a:hover,
+.top nav a:focus-visible,
+.top nav label:hover,
+.top nav label:focus-visible {
+  color: var(--accent);
 }
 
 .top nav a[aria-current='page'] {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 700;
-  text-decoration: none;
 }
 
-.top nav label {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.top nav .lang-toggle {
+  color: var(--paper);
+}
+
+.top nav .lang-toggle:hover,
+.top nav .lang-toggle:focus-visible {
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.lang-toggle svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
   cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
 }
 
 /* Texto */
@@ -334,6 +421,56 @@ footer p {
 }
 
 @media (max-width: 700px) {
+  .page {
+    width: min(100% - 2rem, 58rem);
+  }
+
+  .top nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.55rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .top nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top nav > * {
+    flex: none;
+  }
+
+  .lang-toggle {
+    margin-left: auto;
+    gap: 0.25rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .theme-toggle {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+
+  .compare {
+    padding: 0.95rem;
+  }
+
+  .compare__toggle label {
+    flex: 1 1 auto;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  pre {
+    padding: 0.75rem;
+    font-size: 0.78rem;
+  }
+
   .infobox {
     float: none;
     width: 100%;
@@ -556,7 +693,7 @@ footer p {
 
 .figure__frame {
   position: relative;
-  background: #fff;
+  background: #e8e6df;
 }
 
 .figure__frame img {
@@ -625,7 +762,13 @@ footer p {
   padding: 1.25rem;
   border-top: 3px double var(--ink);
   border-bottom: 1px solid var(--ink);
-  background: #fff;
+  background: var(--surface);
+}
+
+.compare__toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .compare__toggle input {
@@ -635,15 +778,17 @@ footer p {
 }
 
 .compare__toggle label {
-  margin-right: 0.5rem;
-  padding: 0.25rem 0.75rem;
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
   border: 1px solid var(--ink);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .compare__toggle input:checked + label {
-  color: #fff;
+  color: var(--paper);
   background: var(--ink);
 }
 
@@ -797,6 +942,61 @@ code {
   padding: 0.05rem 0.3rem;
   background: var(--box);
   font: 0.9em ui-monospace, Consolas, monospace;
+}
+
+pre {
+  max-width: 100%;
+  margin: 1.25rem 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--box);
+  font: 0.85rem/1.55 ui-monospace, Consolas, monospace;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+}
+
+pre.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Cierre de discusión en artículos del Blog */
+.discuss {
+  margin: 2.25rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--box);
+  font-size: 0.95rem;
+}
+
+.discuss p {
+  margin: 0;
+}
+
+/* Sidebar de matiz / trade-off en artículos */
+.sidebar-note {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--line);
+  background: var(--box);
+  font-size: 0.95rem;
+}
+
+.sidebar-note p:last-child {
+  margin-bottom: 0;
+}
+
+pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  white-space: pre;
 }
 
 /* Inicio: foto redonda a la derecha; el texto la rodea siguiendo el círculo y sigue por debajo */

@@ -20,13 +20,19 @@
   <body>
     <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
     <input class="lang-input" type="radio" name="lang" id="lang-en" />
-    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' }</script>
+    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' } document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')</script>
     <div class="page">
       <header class="top">
         <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
-        <p class="top__tagline"><span lang="es">Software Engineer backend. Construyo sistemas en los que un negocio puede confiar.</span><span lang="en">Backend Software Engineer. I build systems a business can trust.</span></p>
         <nav aria-label="Menú">
-          <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="proyectos.html" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="notas.html"><span lang="es">Notas</span><span lang="en">Notes</span></a><a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a><a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a><label for="lang-en" lang="es">English</label><label for="lang-es" lang="en">Español</label>
+          <a href="proyectos.html" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+          <a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+          <a href="notas.html">Blog</a>
+          <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a>
+          <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a>
+          <label class="lang-toggle" for="lang-en" lang="es"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>English</label>
+          <label class="lang-toggle" for="lang-es" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>Español</label>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema / Toggle theme"><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></button>
         </nav>
       </header>
       <main>
@@ -34,7 +40,7 @@
         <p class="lede"><span lang="es">En cada uno, primero mi mayor aporte; después el problema, el resultado y el resto de lo que hice. En el esquema, en negrita, mi parte.</span><span lang="en">For each one, my biggest contribution first; then the problem, the result and the rest of what I did. In the diagram, my part is in bold.</span></p>
         <div class="toc"><strong><span lang="es">Contenido</span><span lang="en">Contents</span></strong><ol>
           <li><a href="#trabajo"><span lang="es">Trabajo aplicado</span><span lang="en">Applied work</span></a><ol><li><a href="#nexia">NEX.IA</a></li><li><a href="#fnl">Functional Neuro Lab</a></li></ol></li>
-          <li><a href="#propios"><span lang="es">Proyectos en equipo y propios</span><span lang="en">Team and personal projects</span></a><ol><li><a href="#michi-teach">Michi Teach</a></li><li><a href="#incloudy">incloudy</a></li><li><a href="#event-monitor">Real-Time Event Monitor API</a></li><li><a href="#mindvault">MindVault</a></li></ol></li>
+          <li><a href="#propios"><span lang="es">Proyectos en equipo</span><span lang="en">Team projects</span></a><ol><li><a href="#michi-teach">Michi Teach</a></li><li><a href="#incloudy">incloudy</a></li></ol></li>
         </ol></div>
         <h2 id="trabajo"><span lang="es">Trabajo aplicado</span><span lang="en">Applied work</span></h2>
         <p><span lang="es">Software en producción, para empresas y clientes reales.</span><span lang="en">Production software, for real companies and clients.</span></p>
@@ -48,7 +54,7 @@
           <dl>
             <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">NEX.IA es un ERP multiempresa para pymes peruanas. Cada cliente llega con su contabilidad en Excel y necesita reportes que cumplan la normativa, sin errores.</span><span lang="en">NEX.IA is a multi-company ERP for Peruvian small businesses. Each client arrives with their accounting in Excel and needs compliant reports, without errors.</span></dd>
             <dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Carga validada entera en dry-run, transaccional e idempotente, y libros PLE 5.1, 5.3, 6.1, 8.1 y 14.1 (R.S. 108-2020) aprobados a la primera.</span><span lang="en">A load fully validated in dry-run, transactional and idempotent, and PLE books 5.1, 5.3, 6.1, 8.1 and 14.1 (R.S. 108-2020) approved first time.</span></dd>
-            <dt><span lang="es">También</span><span lang="en">Also</span></dt><dd><ul><li><span lang="es">Cerré la brecha de esquema con migraciones Alembic: 34 tablas con PK, FK e índices (134 en total).</span><span lang="en">Closed the schema gap with Alembic migrations: 34 tables with PKs, FKs and indexes (134 in total).</span></li><li><span lang="es">Modelé casos borde multiempresa (notas sin factura, diferencia de cambio USD) con tests de integración, junto a la contadora y el jefe contable.</span><span lang="en">Modeled multi-company edge cases (notes without an invoice, USD exchange differences) with integration tests, together with the accountant and the head accountant.</span></li><li><span lang="es">Endurecí el login (CWE-20, límite de bcrypt, campos desconocidos) y recorrí 45 pantallas y 455 consultas para eliminar errores 500 y fallos silenciosos.</span><span lang="en">Hardened the login (CWE-20, bcrypt limit, unknown fields) and walked 45 screens and 455 queries to remove 500 errors and silent failures.</span></li><li><span lang="es">Diseñé y delegué a agentes de IA (Claude, Cursor): 57 PRs integrados en 10 semanas sobre una suite de 1.143 tests, todos revisados por mí.</span><span lang="en">Designed and delegated to AI agents (Claude, Cursor): 57 PRs merged in 10 weeks over a 1,143-test suite, all reviewed by me.</span></li></ul></dd>
+            <dt><span lang="es">También</span><span lang="en">Also</span></dt><dd><ul><li><span lang="es">Cerré la brecha de esquema con migraciones Alembic: 34 tablas con PK, FK e índices (134 en total).</span><span lang="en">Closed the schema gap with Alembic migrations: 34 tables with PKs, FKs and indexes (134 in total).</span></li><li><span lang="es">Modelé casos borde multiempresa (notas sin factura, diferencia de cambio USD) con tests de integración, junto a la contadora y el jefe contable.</span><span lang="en">Modeled multi-company edge cases (notes without an invoice, USD exchange differences) with integration tests, together with the accountant and the head accountant.</span></li><li><span lang="es">Endurecí el login (CWE-20, límite de bcrypt, campos desconocidos) y recorrí 45 pantallas y 455 consultas para eliminar errores 500 y fallos silenciosos.</span><span lang="en">Hardened the login (CWE-20, bcrypt limit, unknown fields) and walked 45 screens and 455 queries to remove 500 errors and silent failures.</span></li><li><span lang="es">Diseñé y revisé cada cambio antes de llegar a producción —usando agentes de IA (Claude, Cursor) para acelerar la implementación— sobre una suite de 1.143 tests y PRs atómicos sin regresiones.</span><span lang="en">Designed and reviewed every change before production—using AI agents (Claude, Cursor) to speed up implementation—backed by a 1,143-test suite and atomic PRs with zero regressions.</span></li></ul></dd>
             <dt>Stack</dt><dd>Python · FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · Pytest</dd>
           </dl>
           <p class="flow"><span lang="es">Excel SUNAT → <b>validación dry-run</b> → <b>carga idempotente</b> → PostgreSQL → <b>libros PLE</b></span><span lang="en">SUNAT Excel → <b>dry-run validation</b> → <b>idempotent load</b> → PostgreSQL → <b>PLE books</b></span></p>
@@ -70,8 +76,8 @@
           <p class="flow"><span lang="es">PostgreSQL → <b>ETL nocturno</b> → <b>tablas de agregación</b> → <b>API FastAPI</b> → dashboard</span><span lang="en">PostgreSQL → <b>nightly ETL</b> → <b>aggregation tables</b> → <b>FastAPI API</b> → dashboard</span></p>
           <p><a href="nota-dashboards-5s.html"><span lang="es">Leer la nota técnica</span><span lang="en">Read the technical note</span></a></p>
         </article>
-        <h2 id="propios"><span lang="es">Proyectos en equipo y propios</span><span lang="en">Team and personal projects</span></h2>
-        <p><span lang="es">Hackathons en equipo y proyectos que construyo por mi cuenta para aprender y probar ideas.</span><span lang="en">Team hackathons and projects I build on my own to learn and test ideas.</span></p>
+        <h2 id="propios"><span lang="es">Proyectos en equipo</span><span lang="en">Team projects</span></h2>
+        <p><span lang="es">Hackathons en equipo donde asumí la arquitectura backend o el cliente nativo.</span><span lang="en">Team hackathons where I owned the backend architecture or the native client.</span></p>
         <article class="project" id="michi-teach">
           <h3>Michi Teach</h3>
           <p class="project__meta"><span lang="es">The Next Craft Hackathon · equipo · 1.er lugar Perú, 2.º LATAM</span><span lang="en">The Next Craft Hackathon · team · 1st place Peru, 2nd LATAM</span></p>
@@ -111,36 +117,6 @@
           </dl>
           <p class="flow"><span lang="es">Cliente React → <b>API FastAPI + JWT</b> → <b>credenciales Portal</b> → <b>webhooks HMAC</b> → <b>MongoDB</b></span><span lang="en">React client → <b>FastAPI API + JWT</b> → <b>Portal credentials</b> → <b>HMAC webhooks</b> → <b>MongoDB</b></span></p>
           <p><a href="https://lnkd.in/p/dgagjf4A"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/realtime-hackaton-2026/incloudy"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
-        </article>
-        <article class="project" id="event-monitor">
-          <h3>Real-Time Event Monitor API</h3>
-          <p class="project__meta"><span lang="es">Proyecto propio · en construcción</span><span lang="en">Personal project · in progress</span></p>
-          <blockquote class="highlight">
-            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-            <p><span lang="es">Lo estoy construyendo como un proyecto de producción: tests primero, decisiones técnicas documentadas y servicios reproducibles con Docker Compose.</span><span lang="en">I’m building it like a production project: tests first, documented technical decisions and reproducible services with Docker Compose.</span></p>
-          </blockquote>
-          <dl>
-            <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Registrar y consultar eventos (tipo, mensaje y severidad) de un sistema en tiempo real.</span><span lang="en">Recording and querying a system’s events (type, message and severity) in real time.</span></dd>
-            <dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Hoy: API REST con FastAPI, validación automática y documentación interactiva. Siguiente: persistencia en PostgreSQL, Redis y envío por WebSocket.</span><span lang="en">Today: a FastAPI REST API with automatic validation and interactive docs. Next: PostgreSQL persistence, Redis and WebSocket delivery.</span></dd>
-            <dt>Stack</dt><dd>Python · FastAPI · uv · Docker Compose · PostgreSQL · Redis</dd>
-          </dl>
-          <p class="flow"><span lang="es">Cliente → <b>API FastAPI</b> → <b>PostgreSQL</b> + <b>Redis</b> → <b>WebSocket</b> (en curso)</span><span lang="en">Client → <b>FastAPI API</b> → <b>PostgreSQL</b> + <b>Redis</b> → <b>WebSocket</b> (in progress)</span></p>
-          <p><a href="https://github.com/CristhAXe/Real-Time-Event-Monitor-Api"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
-        </article>
-        <article class="project" id="mindvault">
-          <h3>MindVault</h3>
-          <p class="project__meta"><span lang="es">Proyecto propio · IA local</span><span lang="en">Personal project · local AI</span></p>
-          <blockquote class="highlight">
-            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-            <p><span lang="es">Monté un espacio de conocimiento <strong>100 % local</strong>: búsqueda semántica sobre mis documentos sin que salgan de la máquina.</span><span lang="en">I set up a <strong>fully local</strong> knowledge workspace: semantic search over my documents without them leaving the machine.</span></p>
-          </blockquote>
-          <dl>
-            <dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Consultar documentos privados con IA sin enviarlos a servicios externos.</span><span lang="en">Querying private documents with AI without sending them to external services.</span></dd>
-            <dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Indexación de PDF y documentos con Memorwise como motor RAG, inferencia local con Ollama y despliegue reproducible con Docker.</span><span lang="en">PDF and document indexing with Memorwise as the RAG engine, local inference with Ollama and reproducible deployment with Docker.</span></dd>
-            <dt>Stack</dt><dd>Ollama · Memorwise · Docker · Obsidian</dd>
-          </dl>
-          <p class="flow"><span lang="es">Documentos → <b>Memorwise (RAG)</b> → <b>Ollama</b> → respuesta · todo en <b>Docker</b></span><span lang="en">Documents → <b>Memorwise (RAG)</b> → <b>Ollama</b> → answer · all in <b>Docker</b></span></p>
-          <p><a href="https://github.com/CristhAXe/MindVault"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
         </article>
       </main>
       <footer>
