@@ -1,25 +1,25 @@
 # Arquitectura
 
-Sitio estático de una página (SPA) sin backend ni base de datos.
+Sitio estático multipágina, sin backend ni base de datos. Estilo blog antiguo / Wikipedia: una columna, serif, enlaces como prueba.
 
-## Componentes
+## Páginas
 
-- `App`: apila todas las secciones en una sola página y un footer; al cargar, hace scroll al ancla del hash. Persiste el idioma en `localStorage`.
-- `Navbar`: anclas a las cuatro secciones, selector de idioma y enlace al CV en PDF. El enlace activo lo marca CSS (`view-timeline` + `timeline-scope`) según la sección que cruza el centro de la pantalla.
-- `Hero`: portada de `#inicio` (titular, statement, botones y el tejón de tiza en móvil).
-- `PageTemplate`: contenido de `#proyectos` (casos problema → qué hice → resultado, con diagrama; captura solo en proyectos públicos), `#sobre-mi` y `#contacto`.
-- `Notes`: sección `#notas` con la lista y la vista de cada nota (`#notas/<slug>`). Los datos viven en `noteData.ts`; la comparación antes/después de la nota es solo CSS (radios + `:has`).
-- Piezas de apoyo: `EditorialTitle`, `TextBlock`, `StackIcons`.
+- `index.html`: bio en prosa y bloque de contacto (enlaces a la izquierda, formulario `mailto` a la derecha).
+- `proyectos.html`: fichas con problema, lo que hice, resultado, stack, esquema de arquitectura (en negrita, mi parte) y figuras en blanco y negro estilo periódico.
+- `sobre-mi.html`: artículo estilo Wikipedia con infobox, índice y el diagrama de trayectoria (SVG que se dibuja al hacer scroll).
+- `notas.html` y `nota-<slug>.html`: archivo de notas técnicas y cada nota, con la comparación antes/después hecha solo con CSS (radios + `:has`).
 
-## Alternativa estática
+## Idioma
 
-`public/alternativas/sencillo/` es una versión del portafolio en HTML y CSS sin React (estilo blog antiguo): inicio, proyectos, sobre mí y notas. Vite la copia tal cual a `dist/`. El idioma usa la misma clave de `localStorage` que la app (`lang.js`) y el formulario de contacto abre un `mailto` (`contact.js`), porque Pages no tiene backend.
+Cada texto existe en `es` y `en` dentro de elementos con `lang`. Dos radios (`#lang-es`, `#lang-en`) muestran uno u otro con `body:has(...)`. `src/lang.js` sincroniza el radio con `localStorage` (`portfolio-language`) para que el idioma se mantenga entre páginas.
 
-## Flujo
+## Build
 
-1. El navegador carga el bundle generado por Vite.
-2. `App` renderiza todas las secciones y, al cargar, hace scroll al ancla del hash.
-3. Las animaciones por scroll viven en `src/scroll-animations.css`, dentro de `@supports (animation-timeline: view())` y `prefers-reduced-motion: no-preference`. Los contenedores usan `overflow: clip` (no `hidden`) para no romper `view()`.
+Vite procesa cada HTML listado en `pages` (`vite.config.js`), resuelve `/src/...` con la `base` `/portafolio-cristhnk/` y copia `public/` (og-image) a `dist/`.
+
+## Movimiento
+
+Las animaciones (dibujo de la trayectoria, estrellas, punto de la petición) van dentro de `prefers-reduced-motion: no-preference`; las ligadas al scroll, además, dentro de `@supports (animation-timeline: view())`.
 
 ## Deploy
 

@@ -8,13 +8,11 @@ Portafolio personal de un software engineer especializado en backend, IA y cloud
 
 ## Características
 
-- Una sola página: inicio, proyectos (casos con problema, solución, resultado y diagrama), notas técnicas, sobre mí y contacto.
-- Notas técnicas con comparaciones interactivas hechas solo con CSS.
-- Animaciones por scroll solo con CSS; sin movimiento si el sistema pide reducirlo.
-- Una versión alternativa sencilla, estilo blog, en `/alternativas/sencillo/`.
-- Bilingüe (español/inglés) con selector en la barra superior; la elección se recuerda.
-- Diseño responsive: el contenido nunca queda tapado por elementos decorativos en móvil.
-- Sitio estático rápido, sin backend.
+- Estilo blog: una columna, serif y enlaces como prueba (inspirado en huyenchip.com).
+- Páginas: inicio (bio y contacto), proyectos, sobre mí (estilo Wikipedia) y notas técnicas.
+- Proyectos con esquema de arquitectura y capturas en blanco y negro estilo periódico.
+- Bilingüe (español/inglés); la elección se recuerda entre páginas.
+- Sitio estático rápido, sin backend ni framework de UI.
 
 ## Requisitos
 
@@ -34,7 +32,7 @@ pnpm install
 pnpm dev
 ```
 
-Abre la URL que muestra Vite (por defecto `http://localhost:5173`). Navega con los enlaces superiores o añadiendo `#proyectos`, `#notas`, `#sobre-mi` o `#contacto` a la URL.
+Abre la URL que muestra Vite (por defecto `http://localhost:5173/portafolio-cristhnk/`) y navega con los enlaces superiores.
 
 Para generar la versión publicable:
 
@@ -47,7 +45,7 @@ pnpm build
 | Comando | Qué hace |
 |---|---|
 | `pnpm dev` | Arranca en modo desarrollo |
-| `pnpm build` | Comprueba los tipos y genera el build de producción |
+| `pnpm build` | Genera el build de producción |
 | `pnpm lint` | Revisa el código con Oxlint |
 | `pnpm preview` | Sirve el build localmente |
 
