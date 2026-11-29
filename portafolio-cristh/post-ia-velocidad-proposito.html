@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="La IA nos dio velocidad: por qué construir un MVP en 48 horas ya no alcanza y cómo invertir ese tiempo en costos, arquitectura y propósito." />
+    <meta property="og:title" content="La IA nos dio velocidad. El diferenciador es qué hacemos con ese tiempo — Cristhian Nunoncca" />
+    <meta property="og:description" content="De apps genéricas en 48 horas a software con propósito, costos acotados y flujos confiables." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://cristhaxe.github.io/portafolio-cristhnk/post-ia-velocidad-proposito.html" />
+    <link rel="canonical" href="https://cristhaxe.github.io/portafolio-cristhnk/post-ia-velocidad-proposito.html" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Velocidad con IA y propósito — Cristhian Nunoncca Kuriaki</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23c43e00%27 d=%27M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
+    <input class="lang-input" type="radio" name="lang" id="lang-en" />
+    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' } document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')</script>
+    <div class="page">
+      <header class="top">
+        <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
+        <nav aria-label="Menú">
+          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+          <a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+          <a href="notas.html" aria-current="page">Blog</a>
+          <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a>
+          <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a>
+          <label class="lang-toggle" for="lang-en" lang="es"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>English</label>
+          <label class="lang-toggle" for="lang-es" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>Español</label>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema / Toggle theme"><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></button>
+        </nav>
+      </header>
+      <main>
+        <p class="note-meta"><a href="notas.html"><span lang="es">← Blog</span><span lang="en">← Blog</span></a> · LinkedIn · <time datetime="2026-11-08">2026-11-08</time> · <span lang="es">8 min de lectura</span><span lang="en">8 min read</span></p>
+        <article lang="es">
+          <h1>La IA nos dio velocidad. El diferenciador es qué hacemos con ese tiempo</h1>
+          <p class="lede">Versión extendida de mi publicación en LinkedIn: por qué levantar un MVP en 48 horas ya no alcanza y cómo invertir el tiempo ahorrado en costos, flujos reales y propósito.</p>
+          <div class="toc">
+            <strong>Contenido</strong>
+            <ol>
+              <li><a href="#es-trampa">La trampa del MVP en 48 horas</a></li>
+              <li><a href="#es-velocidad">Velocidad vs. dirección</a></li>
+              <li><a href="#es-costos">El costo real que la IA no calcula sola</a></li>
+              <li><a href="#es-interaccion">Flujo de interacción: app genérica vs. app con vida</a></li>
+              <li><a href="#es-flujo-ia">Mi flujo de ingeniería con agentes de IA</a></li>
+              <li><a href="#es-preguntas">Cinco preguntas antes de abrir el editor</a></li>
+              <li><a href="#es-conclusion">Conclusión</a></li>
+            </ol>
+          </div>
+          <h2 id="es-trampa">1. La trampa del MVP en 48 horas</h2>
+          <p>Hoy puedes construir una app con IA en un par de días: un MVP completo, de principio a fin, con login, base de datos y despliegue, que pruebas y casi todo funciona.</p>
+          <p>Eso es increíble. Pero sinceramente, no le veo mucha gracia a las apps genéricas. Cuando el costo de producir código cae cerca de cero, el mercado se llena de clones idénticos que resuelven problemas imaginarios y se rompen en cuanto un usuario real se sale del <em>happy path</em>.</p>
+          <p>Está bien crear la app que siempre quisiste y después intentar venderla. Pero para mí lo valioso de hacer software más rápido es otra cosa: <strong>te deja más tiempo para pensar en los costos y en la idea</strong>. No hablo de algo único que nadie haya hecho antes; hablo de una app con vida, con sentido, que resuelva algo real para alguien.</p>
+
+          <h2 id="es-velocidad">2. Velocidad vs. dirección</h2>
+          <p>Cuando escribir código deja de ser el cuello de botella, la tentación es producir más pantallas y más botones. El verdadero apalancamiento está en reinvertir esas horas en entender el problema, definir qué nunca puede fallar y acotar los costos.</p>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="purpose-es" id="before-purpose-es" checked /><label for="before-purpose-es">App genérica en 48 h</label>
+              <input type="radio" name="purpose-es" id="after-purpose-es" /><label for="after-purpose-es">App con propósito</label>
+            </div>
+            <ol class="compare__path compare__path--before">
+              <li>Idea vaga → prompt masivo → 15 pantallas generadas sin validar con usuarios.</li>
+              <li>Todo corre en el request: varios JOIN, llamadas al LLM sin caché ni límites.</li>
+              <li><b>Resultado: funciona en demo con 1 usuario, falla o quema caja en producción.</b></li>
+            </ol>
+            <ol class="compare__path compare__path--after">
+              <li>Dolor real concreto → modelo de costos y límites por usuario antes de programar.</li>
+              <li>Agentes aceleran la implementación sobre invariantes claros y tests de casos borde.</li>
+              <li><b>Resultado: software confiable, sostenible y con una razón clara para volver.</b></li>
+            </ol>
+            <figcaption>Comparación entre usar la IA para producir volumen vs. usarla para ganar tiempo de diseño.</figcaption>
+          </figure>
+
+          <h2 id="es-costos">3. El costo real que la IA no calcula sola</h2>
+          <p>Una app generada rápido suele verse impecable con un usuario y veinte filas. El golpe llega con tráfico real: tokens sin tope, consultas lentas en cada clic y reintentos de red que duplican registros o cobros.</p>
+          <p>Hagamos una cuenta rápida: <strong>500 usuarios activos × 20 peticiones al día × 3.000 tokens</strong> son <strong>30 millones de tokens diarios</strong> (~900 M al mes). Si cada petición además recalcula métricas pesadas en base de datos, el margen desaparece antes de conseguir tracción. Con caché de lecturas, tablas agregadas (como cuento en <a href="nota-dashboards-5s.html">De 5 s a 0,1 s</a>) y un tope de 600 tokens solo cuando hay miss, el consumo cae más de un 80 %.</p>
+          <p class="flow">Usuario → <b>Rate limit + Idempotency-Key</b> → <b>Cache / tabla agregada</b> → solo si falta: <b>LLM con presupuesto</b> → PostgreSQL</p>
+          <pre><code>from dataclasses import dataclass
+from decimal import Decimal
+
+@dataclass(frozen=True)
+class CostBudget:
+    max_output_tokens: int = 600
+    daily_limit_usd: Decimal = Decimal("0.25")
+
+def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, llm):
+    # 1. Evita doble ejecución y doble cobro ante reintentos
+    if cached := repo.get_by_idempotency_key(user_id, idempotency_key):
+        return cached
+
+    # 2. Protege el margen del producto antes de llamar a APIs externas
+    if repo.get_daily_spend(user_id) &gt;= CostBudget.daily_limit_usd:
+        raise BudgetExceededError("Límite diario alcanzado.")
+
+    # 3. Invocación acotada y persistencia atómica
+    result = llm.complete(payload, max_tokens=CostBudget.max_output_tokens)
+    repo.save_result_and_spend_atomically(user_id, idempotency_key, result)
+    return result</code></pre>
+          <p>Pensar esas líneas toma minutos, pero marca la diferencia entre un prototipo desechable y un sistema en el que un negocio puede confiar. Este mismo principio de <code>dry-run</code> + idempotencia es el que apliqué en <a href="nota-carga-contable.html">la carga contable de NEX.IA</a>.</p>
+          <aside class="sidebar-note">
+            <p><strong>Trade-off — ¿cuándo SÍ vale la pena una app en 48 h?</strong> Cuando el objetivo es validar demanda con 5 usuarios reales o competir en un hackathon, sabiendo de antemano que ese código es descartable. El error no es prototipar rápido: es confundir un prototipo con un sistema listo para producción.</p>
+          </aside>
+
+          <h2 id="es-interaccion">4. Flujo de interacción: app genérica vs. app con vida</h2>
+          <p>Que una app se sienta "con vida" no depende de efectos visuales: depende de cómo trata al usuario cuando algo sale mal o duda. Un buen flujo anticipa errores antes de escribir datos y ofrece recuperación sin miedo.</p>
+          <pre><code>Usuario                    Interfaz                   Backend (FastAPI)            PostgreSQL
+  │                           │                              │                          │
+  ├─ Sube archivo (2 errores)►├─ POST /import?dry_run=true ─►├─ Valida todo en memoria  │
+  │                           │◄─ 200 { fila 14, fila 89 } ──┤  (0 escrituras)          │
+  │◄─ Muestra errores exactos─┤                              │                          │
+  │                           │                              │                          │
+  ├─ Corrige y confirma ─────►├─ POST /import (Idem-Key) ───►├─ BEGIN ─────────────────►│
+  │                           │                              ├─ INSERT ON CONFLICT ────►│
+  │                           │◄─ 201 { imported: 412 } ─────┼─ COMMIT ────────────────►│
+  │◄─ Confirmación + sig. paso┤                              │                          │</code></pre>
+          <p>En una app genérica ese mismo caso termina en un error 500, datos a medias y un usuario que no vuelve. En una app diseñada con intención, el usuario siente que el sistema lo cuida.</p>
+
+          <h2 id="es-flujo-ia">5. Mi flujo de ingeniería con agentes de IA</h2>
+          <p>Orquesto agentes (Claude, Cursor) todos los días, pero mantengo una regla simple: si no puedo explicar por qué existe un bloque de código ni qué ocurre cuando falla a la mitad, no entra a producción.</p>
+          <p class="flow"><b>Problema real</b> → <b>invariantes y costos</b> → agente de IA (alcance acotado) → <b>tests + revisión manual</b> → producción</p>
+
+          <h2 id="es-preguntas">6. Cinco preguntas antes de abrir el editor</h2>
+          <ol>
+            <li><strong>¿Para quién exactamente existe esto?</strong> Si es "para todo el mundo", no resuelve el dolor de nadie.</li>
+            <li><strong>¿Qué pasa si falla a la mitad o hay doble clic?</strong> Atomicidad e idempotencia desde el día uno.</li>
+            <li><strong>¿Cuánto cuesta servir a 1.000 usuarios activos?</strong> Estima base de datos, storage y tokens antes de lanzar.</li>
+            <li><strong>¿Qué debe ir en el request y qué fuera?</strong> Muchas veces la mejor optimización es no calcular en vivo.</li>
+            <li><strong>¿Por qué alguien volvería mañana?</strong> Si la respuesta depende solo de la novedad de la IA, aún falta propósito.</li>
+          </ol>
+
+          <h2 id="es-conclusion">7. Conclusión</h2>
+          <p>La IA nos dio velocidad. Hoy casi cualquiera puede levantar un MVP en un fin de semana. Por eso la velocidad dejó de ser ventaja: <strong>lo que marca la diferencia es qué hacemos con el tiempo que ganamos</strong>.</p>
+          <p>Lecturas recomendadas que influyeron en este enfoque: <a href="https://www.anthropic.com/research/building-effective-agents">Building Effective Agents (Anthropic)</a> y <a href="https://huyenchip.com/2025/01/07/agents.html">Agents (Chip Huyen)</a>.</p>
+        </article>
+
+        <article lang="en">
+          <h1>AI gave us speed. What we do with that time is the difference</h1>
+          <p class="lede">Extended version of my LinkedIn post: why shipping an MVP in 48 hours is no longer enough, and how to reinvest saved time into costs, real user flows and purpose.</p>
+          <div class="toc">
+            <strong>Contents</strong>
+            <ol>
+              <li><a href="#en-trap">The 48-hour MVP trap</a></li>
+              <li><a href="#en-speed">Speed vs. direction</a></li>
+              <li><a href="#en-costs">The real cost AI won’t calculate for you</a></li>
+              <li><a href="#en-interaction">User interaction: generic app vs. an app with life</a></li>
+              <li><a href="#en-ai-workflow">My engineering workflow with AI agents</a></li>
+              <li><a href="#en-questions">Five questions before opening the editor</a></li>
+              <li><a href="#en-conclusion">Conclusion</a></li>
+            </ol>
+          </div>
+          <h2 id="en-trap">1. The 48-hour MVP trap</h2>
+          <p>Today you can build an app with AI in a couple of days: a complete end-to-end MVP with auth, database and deployment that you test and almost everything works.</p>
+          <p>That’s incredible. Honestly though, I don’t see much appeal in generic apps. When the cost of generating code drops near zero, the market floods with identical clones that break the moment a real user steps off the happy path.</p>
+          <p>Building the app you always wanted and trying to sell it is fine. For me, the real value of building software faster is something else: <strong>it gives you more time to think about costs and the idea itself</strong>. Not necessarily something nobody has ever made—an app with life, with meaning, solving a real problem for someone specific.</p>
+
+          <h2 id="en-speed">2. Speed vs. direction</h2>
+          <p>When writing code stops being the bottleneck, the temptation is to ship more screens and more buttons. Real leverage comes from reinvesting those saved hours into understanding the user, defining invariants and bounding costs.</p>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="purpose-en" id="before-purpose-en" checked /><label for="before-purpose-en">Generic 48h app</label>
+              <input type="radio" name="purpose-en" id="after-purpose-en" /><label for="after-purpose-en">Purpose-driven app</label>
+            </div>
+            <ol class="compare__path compare__path--before">
+              <li>Vague idea → massive prompt → 15 screens generated without user validation.</li>
+              <li>Everything runs on the request path: heavy JOINs and uncached LLM calls.</li>
+              <li><b>Result: works in a 1-user demo, breaks or burns cash in production.</b></li>
+            </ol>
+            <ol class="compare__path compare__path--after">
+              <li>Concrete user pain → cost model and per-user budgets defined before coding.</li>
+              <li>AI agents accelerate implementation around clear invariants and edge-case tests.</li>
+              <li><b>Result: reliable, sustainable software with a clear reason to come back.</b></li>
+            </ol>
+            <figcaption>Using AI to generate volume vs. using AI to buy design and engineering depth.</figcaption>
+          </figure>
+
+          <h2 id="en-costs">3. The real cost AI won’t calculate for you</h2>
+          <p>A fast AI-generated MVP looks great with one user and twenty rows. The hit comes with real traffic: uncapped tokens, slow queries on every click, and network retries that duplicate records or charges.</p>
+          <p>Quick math: <strong>500 active users × 20 requests/day × 3,000 tokens</strong> equals <strong>30 million tokens per day</strong> (~900M/month). Add heavy database joins on every request and unit economics collapse before traction arrives. Caching reads, precomputing rollups (as I wrote in <a href="nota-dashboards-5s.html">From 5s to 0.1s</a>) and capping output at 600 tokens on cache misses cuts consumption by over 80%.</p>
+          <p class="flow">User → <b>Rate limit + Idempotency-Key</b> → <b>Cache / rollup table</b> → only on miss: <b>Budgeted LLM</b> → PostgreSQL</p>
+          <pre><code>from dataclasses import dataclass
+from decimal import Decimal
+
+@dataclass(frozen=True)
+class CostBudget:
+    max_output_tokens: int = 600
+    daily_limit_usd: Decimal = Decimal("0.25")
+
+def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, llm):
+    # 1. Prevent duplicate execution and double billing on retries
+    if cached := repo.get_by_idempotency_key(user_id, idempotency_key):
+        return cached
+
+    # 2. Protect unit economics before calling external APIs
+    if repo.get_daily_spend(user_id) &gt;= CostBudget.daily_limit_usd:
+        raise BudgetExceededError("Daily budget reached.")
+
+    # 3. Bounded call + atomic persistence of result and spend
+    result = llm.complete(payload, max_tokens=CostBudget.max_output_tokens)
+    repo.save_result_and_spend_atomically(user_id, idempotency_key, result)
+    return result</code></pre>
+          <p>Thinking through those twenty lines takes minutes, yet separates a disposable prototype from a system a business can trust. I applied the exact same <code>dry-run</code> + idempotency pattern in <a href="nota-carga-contable.html">NEX.IA’s fiscal-year loader</a>.</p>
+          <aside class="sidebar-note">
+            <p><strong>Trade-off — when IS a 48h generic app worth it?</strong> When the goal is validating demand with 5 real users or shipping in a hackathon, knowing upfront that the code is throwaway. The mistake isn’t prototyping fast; it’s mistaking a prototype for a production system.</p>
+          </aside>
+
+          <h2 id="en-interaction">4. User interaction: generic app vs. an app with life</h2>
+          <p>An app feels alive not because of flashy animations, but because of how it handles uncertainty and failure. A thoughtful flow catches errors before writing data and makes recovery effortless.</p>
+          <pre><code>User                       UI                         Backend (FastAPI)            PostgreSQL
+  │                           │                              │                          │
+  ├─ Uploads file (2 errors)─►├─ POST /import?dry_run=true ─►├─ Validates in memory     │
+  │                           │◄─ 200 { row 14, row 89 } ────┤  (0 writes)              │
+  │◄─ Shows exact row errors ─┤                              │                          │
+  │                           │                              │                          │
+  ├─ Fixes &amp; confirms ───────►├─ POST /import (Idem-Key) ───►├─ BEGIN ─────────────────►│
+  │                           │                              ├─ INSERT ON CONFLICT ────►│
+  │                           │◄─ 201 { imported: 412 } ─────┼─ COMMIT ────────────────►│
+  │◄─ Clear confirmation ─────┤                              │                          │</code></pre>
+          <p>In a generic app that same case ends in a 500 error, half-written data and a user who never returns. In an intentional app, the user feels taken care of.</p>
+
+          <h2 id="en-ai-workflow">5. My engineering workflow with AI agents</h2>
+          <p>I orchestrate AI agents (Claude, Cursor) daily, guided by one rule: if I cannot explain why a block of code exists or what happens when it fails halfway, it does not ship to production.</p>
+          <p class="flow"><b>Real problem</b> → <b>invariants &amp; costs</b> → AI agent (scoped task) → <b>tests + manual review</b> → production</p>
+
+          <h2 id="en-questions">6. Five questions before opening the editor</h2>
+          <ol>
+            <li><strong>Who specifically is this for?</strong> If it’s “for everyone,” it probably solves nobody’s pain.</li>
+            <li><strong>What happens on partial failure or double click?</strong> Design atomicity and idempotency from day one.</li>
+            <li><strong>What does serving 1,000 active users cost?</strong> Estimate DB, storage and tokens before launching.</li>
+            <li><strong>What belongs on the request path vs. offline?</strong> Often the fastest query is the one you don’t run live.</li>
+            <li><strong>Why would someone come back tomorrow?</strong> If the answer relies only on AI novelty, purpose is still missing.</li>
+          </ol>
+
+          <h2 id="en-conclusion">7. Conclusion</h2>
+          <p>AI democratized execution speed. Almost anyone can ship an MVP in a weekend now. That’s why speed stopped being the moat: <strong>what makes the difference is what we do with the time we gain</strong>.</p>
+          <p>Recommended reading that shaped this view: <a href="https://www.anthropic.com/research/building-effective-agents">Building Effective Agents (Anthropic)</a> and <a href="https://huyenchip.com/2025/01/07/agents.html">Agents (Chip Huyen)</a>.</p>
+        </article>
+        <aside class="discuss">
+          <p><span lang="es">¿Quieres comentar o debatir este post? Seguimos la conversación en <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/recent-activity/all/">LinkedIn →</a></span><span lang="en">Want to comment or discuss this post? Join the conversation on <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/recent-activity/all/">LinkedIn →</a></span></p>
+        </aside>
+      </main>
+      <footer>
+        <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>
+        <p><span lang="es">Arequipa, Perú · Última actualización: noviembre de 2026</span><span lang="en">Arequipa, Peru · Last updated: November 2026</span></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/lang.js"></script>
+  </body>
+</html>
