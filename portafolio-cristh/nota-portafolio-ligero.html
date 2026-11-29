@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cristhian Nunoncca Kuriaki — Software Engineer backend con Python, FastAPI e IA aplicada." />
+    <meta property="og:title" content="Cristhian Nunoncca — Software Engineer · Backend &amp; IA" />
+    <meta property="og:description" content="Backend con Python y FastAPI: un ERP contable para pymes y dashboards de 5 s a 0,1 s." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cristhaxe.github.io/portafolio-cristhnk/nota-portafolio-ligero.html" />
+    <link rel="canonical" href="https://cristhaxe.github.io/portafolio-cristhnk/nota-portafolio-ligero.html" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Un portafolio ligero — Cristhian Nunoncca Kuriaki</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23c43e00%27 d=%27M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
+    <input class="lang-input" type="radio" name="lang" id="lang-en" />
+    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' }</script>
+    <div class="page">
+      <header class="top">
+        <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
+        <p class="top__tagline"><span lang="es">Software Engineer backend. Construyo sistemas en los que un negocio puede confiar.</span><span lang="en">Backend Software Engineer. I build systems a business can trust.</span></p>
+        <nav aria-label="Menú">
+          <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="notas.html"><span lang="es">Notas</span><span lang="en">Notes</span></a><a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a><a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a><label for="lang-en" lang="es">English</label><label for="lang-es" lang="en">Español</label>
+        </nav>
+      </header>
+      <main>
+        <p class="note-meta"><a href="notas.html"><span lang="es">← Notas</span><span lang="en">← Notes</span></a> · <span lang="es">Proyecto personal</span><span lang="en">Personal project</span> · <time datetime="2026-11-29">2026-11-29</time> · <span lang="es">3 min de lectura</span><span lang="en">3 min read</span></p>
+        <article lang="es">
+          <h1>Un portafolio de menos de 10 KB por página</h1>
+          <p class="lede">Por qué cambié una SPA en React por HTML y CSS estáticos, y qué gané en el camino.</p>
+          <h2>Contexto</h2>
+          <p>Mi portafolio era una SPA en React con animaciones, tarjetas y capturas en color. Funcionaba, pero para contar quién soy y qué he construido no hacía falta un framework: hacía falta texto claro y rápido.</p>
+          <h2>La decisión</h2>
+          <p>Lo reescribí como un sitio <strong>estático multipágina</strong> con Vite: HTML, un solo archivo de CSS y menos de 1 KB de JavaScript. Quité React, TypeScript y sus dependencias. El idioma (español/inglés) se cambia con dos radios y CSS, y un script de una línea lo aplica antes de pintar para que no parpadee.</p>
+          <h2>Las imágenes</h2>
+          <p>Las capturas se muestran en blanco y negro, estilo periódico. Si el navegador las iba a pintar en grises, no tenía sentido descargarlas en color: las convertí a <strong>WebP en escala de grises</strong> y a su tamaño real. Pasaron de 150 KB a <strong>72 KB</strong>. Con <code>width</code> y <code>height</code> en cada imagen, la página no salta al cargar (CLS 0).</p>
+          <h2>Resultado</h2>
+          <p>Las páginas de texto pesan <strong>menos de 10 KB</strong> y el contenido principal aparece en unos 0,1 s en local.</p>
+          <h2>Lo que me llevo</h2>
+          <p>La herramienta tiene que ser proporcional al problema. Para un backend que vende rendimiento, una web ligera también es una prueba.</p>
+        </article>
+        <article lang="en">
+          <h1>A portfolio under 10 KB per page</h1>
+          <p class="lede">Why I swapped a React SPA for static HTML and CSS, and what I gained along the way.</p>
+          <h2>Context</h2>
+          <p>My portfolio was a React SPA with animations, cards and color screenshots. It worked, but telling who I am and what I’ve built didn’t need a framework: it needed clear, fast text.</p>
+          <h2>The decision</h2>
+          <p>I rewrote it as a <strong>static multi-page</strong> site with Vite: HTML, a single CSS file and under 1 KB of JavaScript. I removed React, TypeScript and their dependencies. The language (Spanish/English) switches with two radios and CSS, and a one-line script applies it before paint so it doesn’t flicker.</p>
+          <h2>The images</h2>
+          <p>Screenshots are shown in black and white, newspaper style. If the browser was going to paint them grey, there was no point downloading them in color: I converted them to <strong>grayscale WebP</strong> at their real size. They went from 150 KB to <strong>72 KB</strong>. With <code>width</code> and <code>height</code> on every image, the page doesn’t jump while loading (CLS 0).</p>
+          <h2>Result</h2>
+          <p>Text pages weigh <strong>under 10 KB</strong> and the main content shows up in about 0.1s locally.</p>
+          <h2>What I take away</h2>
+          <p>The tool should match the problem. For a backend engineer who sells performance, a light website is proof too.</p>
+        </article>
+      </main>
+      <footer>
+        <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>
+        <p><span lang="es">Arequipa, Perú · Última actualización: noviembre de 2026</span><span lang="en">Arequipa, Peru · Last updated: November 2026</span></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/lang.js"></script>
+  </body>
+</html>

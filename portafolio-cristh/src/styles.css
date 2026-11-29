@@ -784,3 +784,9 @@ body:has(.lang-input:focus-visible) .top nav label {
 .compare ol {
   padding-left: 1.3rem;
 }
+
+code {
+  padding: 0.05rem 0.3rem;
+  background: var(--box);
+  font: 0.9em ui-monospace, Consolas, monospace;
+}
