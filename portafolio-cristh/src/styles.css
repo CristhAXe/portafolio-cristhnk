@@ -955,7 +955,6 @@ pre {
   white-space: pre;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x pan-y;
-  cursor: grab;
   scrollbar-width: thin;
 }
 

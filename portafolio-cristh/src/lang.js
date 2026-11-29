@@ -15,32 +15,57 @@ if (themeToggle) {
   })
 }
 
-// Permite arrastrar bloques <pre> horizontalmente con el mouse en escritorio y emulación móvil.
+// Permite arrastrar bloques <pre> horizontalmente con clic central o Alt+arrastre,
+// dejando libre el arrastre primario del mouse para seleccionar y copiar texto.
+const DRAG_THRESHOLD = 4
+
 for (const block of document.querySelectorAll('pre')) {
   let startX = 0
   let startScroll = 0
+  let pointerId = null
   let dragging = false
 
-  block.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || block.scrollWidth <= block.clientWidth) return
-    dragging = true
-    startX = event.clientX
-    startScroll = block.scrollLeft
-    block.classList.add('is-dragging')
-    block.setPointerCapture(event.pointerId)
+  block.addEventListener('mousedown', (event) => {
+    if (event.button === 1 && block.scrollWidth > block.clientWidth) {
+      event.preventDefault()
+    }
   })
 
-  block.addEventListener('pointermove', (event) => {
-    if (!dragging) return
-    block.scrollLeft = startScroll - (event.clientX - startX)
+  block.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || block.scrollWidth <= block.clientWidth) return
+    const isPanGesture = event.button === 1 || (event.button === 0 && event.altKey)
+    if (!isPanGesture) return
+    pointerId = event.pointerId
+    startX = event.clientX
+    startScroll = block.scrollLeft
+    dragging = false
   })
 
   const stopDrag = (event) => {
+    if (pointerId !== event.pointerId) return
+    pointerId = null
     if (!dragging) return
     dragging = false
     block.classList.remove('is-dragging')
     if (block.hasPointerCapture(event.pointerId)) block.releasePointerCapture(event.pointerId)
   }
+
+  block.addEventListener('pointermove', (event) => {
+    if (pointerId !== event.pointerId) return
+    if ((event.buttons & 5) === 0) {
+      stopDrag(event)
+      return
+    }
+    const deltaX = event.clientX - startX
+    if (!dragging) {
+      if (Math.abs(deltaX) < DRAG_THRESHOLD) return
+      dragging = true
+      window.getSelection()?.removeAllRanges()
+      block.classList.add('is-dragging')
+      block.setPointerCapture(event.pointerId)
+    }
+    block.scrollLeft = startScroll - deltaX
+  })
 
   block.addEventListener('pointerup', stopDrag)
   block.addEventListener('pointercancel', stopDrag)
