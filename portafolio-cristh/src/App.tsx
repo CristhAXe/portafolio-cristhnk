@@ -1,28 +1,31 @@
 import { useEffect, useState } from 'react'
 import { Hero } from './components/Hero/Hero'
 import { Navbar } from './components/Navbar/Navbar'
+import { NoteArticle, NotesSection } from './components/Notes/Notes'
 import { PageTemplate } from './components/PageTemplate/PageTemplate'
 import './App.css'
+import './scroll-animations.css'
 
-export type PageId = 'inicio' | 'sobre-mi' | 'proyectos' | 'contacto'
+export type PageId = 'inicio' | 'proyectos' | 'notas' | 'sobre-mi' | 'contacto'
 export type Language = 'es' | 'en'
 
-const validPages: PageId[] = ['inicio', 'sobre-mi', 'proyectos', 'contacto']
-
-function pageFromHash(): PageId {
-  const hash = window.location.hash.replace('#', '') as PageId
-  return validPages.includes(hash) ? hash : 'inicio'
-}
-
 function App() {
-  const [page, setPage] = useState<PageId>(pageFromHash)
+  const [hash, setHash] = useState(() => window.location.hash)
   const [language, setLanguage] = useState<Language>(() => localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'es')
 
+  const noteSlug = hash.startsWith('#notas/') ? hash.slice('#notas/'.length) : null
+
   useEffect(() => {
-    const updatePage = () => setPage(pageFromHash())
-    window.addEventListener('hashchange', updatePage)
-    return () => window.removeEventListener('hashchange', updatePage)
+    const updateHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', updateHash)
+    return () => window.removeEventListener('hashchange', updateHash)
   }, [])
+
+  // Tras cambiar de vista, el navegador no encuentra el ancla: el scroll se hace aquí.
+  useEffect(() => {
+    if (noteSlug) window.scrollTo(0, 0)
+    else if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash, noteSlug])
 
   useEffect(() => {
     localStorage.setItem('portfolio-language', language)
@@ -31,13 +34,27 @@ function App() {
 
   return (
     <>
-      <Navbar activePage={page} language={language} onLanguageChange={setLanguage} />
+      <Navbar language={language} onLanguageChange={setLanguage} />
       <a className="skip-link" href="#main-content">
         {language === 'es' ? 'Ir al contenido' : 'Skip to content'}
       </a>
       <main id="main-content" tabIndex={-1}>
-        {page === 'inicio' ? <Hero language={language} /> : <PageTemplate page={page} language={language} />}
+        {noteSlug ? (
+          <NoteArticle slug={noteSlug} language={language} />
+        ) : (
+          <>
+            <Hero language={language} />
+            <PageTemplate page="proyectos" language={language} />
+            <NotesSection language={language} />
+            <PageTemplate page="sobre-mi" language={language} />
+            <PageTemplate page="contacto" language={language} />
+          </>
+        )}
       </main>
+      <footer className="site-footer">
+        <p>© 2026 Cristhian Nunoncca Kuriaki</p>
+        <a href="#inicio">{language === 'es' ? 'Volver arriba ↑' : 'Back to top ↑'}</a>
+      </footer>
     </>
   )
 }

@@ -1,31 +1,26 @@
 import type { Language, PageId } from '../../App'
+import { cvUrls } from '../../cv'
 import './Navbar.css'
 
 type NavbarProps = {
-  activePage: PageId
   language: Language
   onLanguageChange: (language: Language) => void
 }
 
 const labels: Record<Language, Record<PageId, string>> = {
-  es: { inicio: 'Inicio', 'sobre-mi': 'Sobre mí', proyectos: 'Proyectos', contacto: 'Contacto' },
-  en: { inicio: 'Home', 'sobre-mi': 'About', proyectos: 'Projects', contacto: 'Contact' },
+  es: { inicio: 'Inicio', proyectos: 'Proyectos', notas: 'Notas', 'sobre-mi': 'Sobre mí', contacto: 'Contacto' },
+  en: { inicio: 'Home', proyectos: 'Projects', notas: 'Notes', 'sobre-mi': 'About', contacto: 'Contact' },
 }
 
-const pageIds: PageId[] = ['inicio', 'sobre-mi', 'proyectos', 'contacto']
+const pageIds: PageId[] = ['inicio', 'proyectos', 'notas', 'sobre-mi', 'contacto']
 
-export function Navbar({ activePage, language, onLanguageChange }: NavbarProps) {
+export function Navbar({ language, onLanguageChange }: NavbarProps) {
   return (
     <header className="navbar-shell">
       <nav className="navbar" aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}>
         <div className="navbar__links">
           {pageIds.map((id) => (
-            <a
-              className={`navbar__link ${activePage === id ? 'is-active' : ''}`}
-              href={`#${id}`}
-              aria-current={activePage === id ? 'page' : undefined}
-              key={id}
-            >
+            <a className="navbar__link" href={`#${id}`} key={id}>
               <span className="navbar__label">{labels[language][id]}</span>
             </a>
           ))}
@@ -43,8 +38,8 @@ export function Navbar({ activePage, language, onLanguageChange }: NavbarProps) 
             </svg>
             {language === 'es' ? 'English' : 'Spanish'}
           </button>
-          <a className="navbar__pill" href="#contacto">
-            {language === 'es' ? 'Contactarme' : 'Contact'}
+          <a className="navbar__pill" href={cvUrls[language]} target="_blank" rel="noopener noreferrer">
+            CV (PDF)
           </a>
         </div>
       </nav>

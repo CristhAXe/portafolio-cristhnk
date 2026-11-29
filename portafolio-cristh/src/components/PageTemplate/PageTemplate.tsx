@@ -1,70 +1,191 @@
 import type { Language, PageId } from '../../App'
+import { cvUrls } from '../../cv'
+import { noteHref } from '../Notes/noteData'
 import { StackIcons } from '../StackIcons/StackIcons'
 import michiTeachPreview from '../../assets/previews/project-michi-teach.png'
-import guestbookPreview from '../../assets/previews/project-ai-guestbook.png'
-import incloudyPreview from '../../assets/previews/project-incloudy.png'
-import mindVaultPreview from '../../assets/previews/project-mindvault.webp'
-import pigSavePreview from '../../assets/previews/project-pig-save.png'
+import incloudyPreview from '../../assets/previews/project-incloudy.webp'
 import projectWallpaper from '../../assets/project-wallpaper.jpg'
 import './PageTemplate.css'
 
-type ContentPage = Exclude<PageId, 'inicio'>
-
-type PageContent = {
-  index: string
-  eyebrow: string
-  title: string
-  description: string
-  items: { number: string; title: string; text: string }[]
-}
-
-type Project = {
-  number: string
-  title: string
-  category: string
-  text: string
-  highlights: string[]
-  stack: string[]
-  image: string
-  url: string
-  demoUrl?: string
-  preview: string
-}
+type ContentPage = Exclude<PageId, 'inicio' | 'notas'>
 
 type Contact = {
-  number: string
   title: string
   label: string
   href: string
-  icon: 'mail' | 'linkedin' | 'github' | 'x'
+  icon: 'mail' | 'linkedin' | 'github' | 'cv'
 }
 
-const cvUrls: Record<Language, string> = {
-  es: 'https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/edit?usp=sharing',
-  en: 'https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/edit?usp=sharing',
+type ProjectCopy = {
+  tag: string
+  problem: string
+  decision: string
+  result: string
+  flow: string[]
 }
+
+type Project = {
+  title: string
+  award?: boolean
+  ownSteps: number[]
+  stack: string[]
+  image?: string
+  portrait?: boolean
+  url?: string
+  webUrl?: string
+  videoUrl?: string
+  noteSlug?: string
+  copy: Record<Language, ProjectCopy>
+}
+
+const pages: Record<Language, Record<ContentPage, { title: string; description: string }>> = {
+  es: {
+    proyectos: {
+      title: 'Proyectos',
+      description: 'Sistemas backend en producción y prototipos con IA. En cada uno: el problema, lo que hice y lo que cambió. En el diagrama, en naranja, mi parte.',
+    },
+    'sobre-mi': { title: 'Sobre mí', description: '' },
+    contacto: {
+      title: 'Hablemos',
+      description: 'Busco mi siguiente rol como Software Engineer backend con IA aplicada, remoto o híbrido desde Arequipa. Escríbeme por correo o LinkedIn.',
+    },
+  },
+  en: {
+    proyectos: {
+      title: 'Projects',
+      description: 'Backend systems in production and AI prototypes. For each one: the problem, what I did and what changed. In the diagram, my part is in orange.',
+    },
+    'sobre-mi': { title: 'About me', description: '' },
+    contacto: {
+      title: "Let's talk",
+      description: 'I am looking for my next role as a backend Software Engineer with applied AI, remote or hybrid from Arequipa, Peru. Reach me by email or LinkedIn.',
+    },
+  },
+}
+
+const caseLabels: Record<Language, { problem: string; decision: string; result: string; flow: string }> = {
+  es: { problem: 'Problema', decision: 'Qué hice', result: 'Resultado', flow: 'Arquitectura' },
+  en: { problem: 'Problem', decision: 'What I did', result: 'Result', flow: 'Architecture' },
+}
+
+const projects: Project[] = [
+  {
+    title: 'NEX.IA',
+    ownSteps: [1, 2, 4],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Alembic'],
+    copy: {
+      es: {
+        tag: 'Trabajo · JMR Consulting Association · 2026',
+        problem: 'Un ERP multiempresa para pymes peruanas necesitaba cargar el año contable completo de un cliente real desde los Excel de SUNAT, sin dejar datos a medias.',
+        decision: 'Plantilla Excel validada entera en dry-run, con errores por hoja y fila, y carga transaccional idempotente con FastAPI, SQLAlchemy 2 y PostgreSQL. Migraciones Alembic para 34 tablas con PK, FK e índices.',
+        result: 'Año contable de un cliente real cargado y libros PLE de SUNAT (5.1, 5.3, 6.1, 8.1 y 14.1) aprobados por el validador al primer intento.',
+        flow: ['Excel SUNAT', 'Validación dry-run', 'Carga idempotente', 'PostgreSQL', 'Libros PLE'],
+      },
+      en: {
+        tag: 'Work · JMR Consulting Association · 2026',
+        problem: 'A multi-company ERP for Peruvian small businesses needed to load a real client’s full fiscal year from SUNAT Excel files without leaving records half-written.',
+        decision: 'A fully validated Excel template in dry-run, with per-sheet and per-row errors, and an idempotent transactional load with FastAPI, SQLAlchemy 2 and PostgreSQL. Alembic migrations for 34 tables with PKs, FKs and indexes.',
+        result: 'A real client’s fiscal year loaded and SUNAT PLE books (5.1, 5.3, 6.1, 8.1 and 14.1) approved by the validator on the first attempt.',
+        flow: ['SUNAT Excel', 'Dry-run validation', 'Idempotent load', 'PostgreSQL', 'PLE books'],
+      },
+    },
+  },
+  {
+    title: 'Functional Neuro Lab',
+    ownSteps: [1, 2, 3],
+    noteSlug: 'dashboards-5s-a-01s',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'AWS S3'],
+    copy: {
+      es: {
+        tag: 'Prácticas · Ruiz Santamaría & Asociados · 2026',
+        problem: 'Una plataforma en producción para analizar el estrés laboral tardaba 5 s en cargar sus dashboards de métricas diarias y semanales: cada petición recalculaba todo con varios JOIN.',
+        decision: 'Saqué el cálculo de la petición: tablas de agregación diaria y semanal que procesa un ETL nocturno, servidas por endpoints FastAPI sobre PostgreSQL.',
+        result: 'Los dashboards pasaron de 5 s a 0,1 s de carga (98 % menos).',
+        flow: ['PostgreSQL', 'ETL nocturno', 'Tablas de agregación', 'API FastAPI', 'Dashboard'],
+      },
+      en: {
+        tag: 'Internship · Ruiz Santamaría & Asociados · 2026',
+        problem: 'A production platform for workplace-stress analysis took 5s to load its daily and weekly metric dashboards: every request recomputed everything with multi-JOIN queries.',
+        decision: 'I moved the computation out of the request: daily and weekly aggregation tables processed by a nightly ETL, served by FastAPI endpoints over PostgreSQL.',
+        result: 'Dashboards went from 5s to 0.1s load time (98% less).',
+        flow: ['PostgreSQL', 'Nightly ETL', 'Aggregation tables', 'FastAPI API', 'Dashboard'],
+      },
+    },
+  },
+  {
+    title: 'incloudy',
+    ownSteps: [1, 2, 3, 4],
+    stack: ['Python', 'FastAPI', 'MongoDB', 'Portal'],
+    image: incloudyPreview,
+    url: 'https://github.com/realtime-hackaton-2026/incloudy',
+    videoUrl: 'https://lnkd.in/p/dgagjf4A',
+    copy: {
+      es: {
+        tag: 'Realtime Hackathon 2026 · equipo',
+        problem: 'El seguimiento de un estudiante con necesidades educativas especiales se reparte entre docentes, especialistas y familias en notas y correos sueltos: el equipo pierde contexto y no sabe qué se decidió ni quién debe actuar.',
+        decision: 'Desarrollé el backend con FastAPI y MongoDB: API REST con JWT y bcrypt, credenciales de Portal con alcance mínimo por caso y webhooks firmados con HMAC-SHA256 que replican los eventos en MongoDB para auditoría.',
+        result: 'Salas privadas por caso para hasta cinco profesionales, con presencia, indicador de escritura y mensajes en tiempo real, y resúmenes pedagógicos con Gemini. Demo pública desplegada.',
+        flow: ['Cliente React', 'API FastAPI + JWT', 'Credenciales Portal', 'Webhooks HMAC', 'MongoDB'],
+      },
+      en: {
+        tag: 'Realtime Hackathon 2026 · team',
+        problem: 'Support for a student with special educational needs is split across teachers, specialists and families in scattered notes and emails: the team loses context and nobody knows what was decided or who acts next.',
+        decision: 'I built the backend with FastAPI and MongoDB: a REST API with JWT and bcrypt, least-privilege Portal credentials per case, and HMAC-SHA256 signed webhooks that replicate events into MongoDB for auditing.',
+        result: 'Private rooms per case for up to five professionals, with real-time presence, typing indicators and messages, plus pedagogical summaries with Gemini. Public demo deployed.',
+        flow: ['React client', 'FastAPI API + JWT', 'Portal credentials', 'HMAC webhooks', 'MongoDB'],
+      },
+    },
+  },
+  {
+    title: 'Michi Teach',
+    award: true,
+    ownSteps: [1, 2],
+    stack: ['Rust', 'Tauri', 'Convex', 'OpenAI'],
+    image: michiTeachPreview,
+    portrait: true,
+    url: 'https://github.com/0wex/michi-teach/tree/main',
+    webUrl: 'https://michi-teach.vercel.app/',
+    videoUrl: 'https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link',
+    copy: {
+      es: {
+        tag: '1.er lugar Perú · 2.º LATAM — The Next Craft Hackathon',
+        problem: 'Aprender Blender, DaVinci Resolve o Photoshop obliga a cambiar de ventana y buscar tutoriales que ya no coinciden con la interfaz. Hacía falta un asistente que entienda lo que el usuario ve y le responda sin sacarlo de su flujo.',
+        decision: 'Construí el cliente de escritorio en Rust/Tauri y lo conecté al backend Convex del equipo, con tokens de sesión y conversaciones aisladas por cuenta.',
+        result: '1.er lugar en Arequipa y Perú, y 2.º en LATAM. La app reconoce la herramienta en pantalla y responde con RAG sobre documentación oficial.',
+        flow: ['Pantalla', 'Cliente Rust/Tauri', 'Sesión por cuenta', 'Convex', 'OpenAI + RAG'],
+      },
+      en: {
+        tag: '1st place Peru · 2nd LATAM — The Next Craft Hackathon',
+        problem: 'Learning Blender, DaVinci Resolve or Photoshop means switching windows to find tutorials that no longer match the interface. It needed an assistant that understands what the user sees and answers without breaking their flow.',
+        decision: 'I built the Rust/Tauri desktop client and connected it to the team’s Convex backend, with session tokens and per-account isolated conversations.',
+        result: '1st place in Arequipa and Peru, and 2nd in LATAM. The app recognizes the tool on screen and answers with RAG over official documentation.',
+        flow: ['Screen', 'Rust/Tauri client', 'Per-account session', 'Convex', 'OpenAI + RAG'],
+      },
+    },
+  },
+]
+
+const contacts: Contact[] = [
+  { title: 'Correo', label: 'znkcristh@protonmail.com', href: 'mailto:znkcristh@protonmail.com', icon: 'mail' },
+  { title: 'LinkedIn', label: 'Cristhian Nunoncca Kuriaki', href: 'https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/', icon: 'linkedin' },
+  { title: 'GitHub', label: '@CristhAXe', href: 'https://github.com/CristhAXe', icon: 'github' },
+  { title: 'CV', label: 'PDF', href: '', icon: 'cv' },
+]
 
 const contactNotes = {
   es: {
-    mail: 'Para propuestas, proyectos y oportunidades.',
+    mail: 'Para oportunidades y propuestas.',
     linkedin: 'Trayectoria y una conversación más formal.',
     github: 'Código, proyectos y cómo trabajo.',
-    x: 'Notas, avances y lo que estoy construyendo.',
+    cv: 'Experiencia, estudios y stack en una página.',
   },
   en: {
-    mail: 'For proposals, projects and opportunities.',
+    mail: 'For opportunities and proposals.',
     linkedin: 'Background and a more formal conversation.',
     github: 'Code, projects and how I work.',
-    x: 'Notes, progress and what I am building.',
+    cv: 'Experience, studies and stack on one page.',
   },
 } as const
-
-const contacts: Contact[] = [
-  { number: '01', title: 'Correo', label: 'znkcristh@protonmail.com', href: 'mailto:znkcristh@protonmail.com', icon: 'mail' },
-  { number: '02', title: 'LinkedIn', label: 'Cristhian Nunoncca Kuriaki', href: 'https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/', icon: 'linkedin' },
-  { number: '03', title: 'GitHub', label: '@CristhAXe', href: 'https://github.com/CristhAXe', icon: 'github' },
-  { number: '04', title: 'X', label: '@KuCristh', href: 'https://x.com/KuCristh', icon: 'x' },
-]
 
 function ContactIcon({ icon }: { icon: Contact['icon'] }) {
   if (icon === 'github') {
@@ -79,150 +200,19 @@ function ContactIcon({ icon }: { icon: Contact['icon'] }) {
     )
   }
 
-  if (icon === 'x') {
-    return (
-      <svg aria-hidden="true" className="contact-card__brand-icon" viewBox="0 0 24 24">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    )
+  if (icon === 'cv') {
+    return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 15.5h6" /></svg>
   }
 
   return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 6.5h17v12h-17zM4 7l8 6 8-6" /></svg>
 }
 
-const projects: Project[] = [
-  {
-    number: '01',
-    title: 'Michi Teach',
-    category: 'The Next Craft Hackathon — 1.er lugar en Arequipa y Perú · 2.º lugar en LATAM',
-    text: 'App de escritorio que asiste al usuario en tiempo real con IA multimodal y RAG según su contexto visual. Creé el cliente de escritorio en Rust/Tauri y lo conecté al backend Convex del equipo, con tokens de sesión y conversaciones aisladas por cuenta.',
-    highlights: ['Asistente de aprendizaje contextual', 'App de escritorio multiplataforma en Rust/Tauri', 'Visión y RAG con conversaciones por cuenta'],
-    stack: ['JavaScript', 'Tauri', 'Convex', 'OpenAI', 'RAG', 'Vector Search', 'Tavily'],
-    image: michiTeachPreview,
-    url: 'https://github.com/0wex/michi-teach/tree/main',
-    demoUrl: 'https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link',
-    preview: 'michiteach',
-  },
-  {
-    number: '02',
-    title: 'AI Guestbook',
-    category: 'OPIT Summer Tech Bootcamp',
-    text: 'Libro de visitas full stack que almacena mensajes y detecta su sentimiento en tiempo real con servicios de AWS.',
-    highlights: ['Libro de visitas full stack', 'Almacenamiento de mensajes', 'Clasificación de sentimiento'],
-    stack: ['AWS Lambda', 'DynamoDB', 'Comprehend', 'Python'],
-    image: guestbookPreview,
-    url: 'https://github.com/CristhAXe/OPIT-summer-tech-Bootcamp-cloud-project',
-    preview: 'guestbook',
-  },
-  {
-    number: '03',
-    title: 'incloudy',
-    category: 'Realtime Hackathon 2026',
-    text: 'Plataforma de acompañamiento en tiempo real para estudiantes con necesidades educativas especiales. Desarrollé el backend FastAPI + MongoDB con API REST, autenticación JWT y webhooks firmados, e integré el Portal SDK para presencia y mensajería en tiempo real.',
-    highlights: ['Backend FastAPI + MongoDB con JWT', 'Presencia y mensajería en tiempo real', 'Webhooks firmados para auditar eventos'],
-    stack: ['Python', 'React', 'FastAPI', 'MongoDB', 'Portal', 'Gemini'],
-    image: incloudyPreview,
-    url: 'https://github.com/realtime-hackaton-2026/incloudy',
-    demoUrl: 'https://incloudy-lovat.vercel.app/#/login',
-    preview: 'incloudy',
-  },
-  {
-    number: '04',
-    title: 'MindVault',
-    category: 'IA local / RAG',
-    text: 'Espacio privado de conocimiento que indexa documentos y permite realizar búsquedas semánticas con IA local.',
-    highlights: ['Biblioteca privada de documentos', 'Consultas sobre contenido indexado', 'Procesamiento ejecutado localmente'],
-    stack: ['Ollama', 'Docker', 'Memorwise', 'Obsidian'],
-    image: mindVaultPreview,
-    url: 'https://github.com/CristhAXe/MindVault',
-    preview: 'mindvault',
-  },
-  {
-    number: '05',
-    title: 'Pig Save',
-    category: 'Producto / Finanzas',
-    text: 'Aplicación enfocada en organizar y visualizar finanzas personales mediante una experiencia clara y accesible.',
-    highlights: ['Organización de finanzas personales', 'Visualización clara de información', 'Experiencia simple y accesible'],
-    stack: ['Web App', 'UI/UX', 'Finanzas'],
-    image: pigSavePreview,
-    url: 'https://github.com/CristhAXe/Pig-Save',
-    preview: 'pigsave',
-  },
-]
-
-const pages: Record<ContentPage, PageContent> = {
-  'sobre-mi': {
-    index: '02',
-    eyebrow: 'Perfil / Trayectoria',
-    title: 'Sobre mí',
-    description: 'Software Engineer backend con Python y FastAPI. Llevo la IA —y el desarrollo con agentes— al producto para que cada entrega se note en el negocio.',
-    items: [],
-  },
-  proyectos: {
-    index: '03',
-    eyebrow: 'Selección / 2026',
-    title: 'Proyectos',
-    description:
-      'Una selección de aplicaciones web que construí para resolver necesidades de aprendizaje, organización y colaboración. Cada proyecto combina decisiones de producto, desarrollo y tecnología.',
-    items: [
-      { number: '01', title: 'Proyecto editorial', text: 'Landing page experimental construida con React y composición tipográfica.' },
-      { number: '02', title: 'Aplicación web', text: 'Panel responsivo con componentes reutilizables y datos dinámicos.' },
-      { number: '03', title: 'Próximo proyecto', text: 'Espacio reservado para tu siguiente caso de estudio.' },
-    ],
-  },
-  contacto: {
-    index: '04',
-    eyebrow: 'Contacto / Disponible',
-    title: 'Hablemos',
-    description:
-      '¿Tienes una idea, un proyecto o una oportunidad? Escríbeme y conversemos sobre cómo podemos construirla juntos.',
-    items: [
-      { number: '01', title: 'Correo', text: 'znkcristh@protonmail.com' },
-      { number: '02', title: 'LinkedIn', text: 'Cristhian Nunoncca Kuriaki' },
-      { number: '03', title: 'GitHub', text: '@CristhAXe' },
-    ],
-  },
-}
-
-const pagesEn: Record<ContentPage, PageContent> = {
-  'sobre-mi': {
-    index: '02', eyebrow: 'Profile / Background', title: 'About me',
-    description: 'Backend Software Engineer with Python and FastAPI. I bring AI —and agentic development— into the product so every release shows up in the business.',
-    items: [
-      { number: '01', title: 'Focus', text: 'Backend development, REST API design, business logic and service integrations.' },
-      { number: '02', title: 'Technologies', text: 'Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Docker and agentic development with Cursor and Claude Code.' },
-      { number: '03', title: 'Availability', text: 'Arequipa, Peru. Available for remote or hybrid opportunities and collaborations.' },
-    ],
-  },
-  proyectos: {
-    index: '03', eyebrow: 'Selected work / 2026', title: 'Projects',
-    description: 'A selection of web applications I built to solve learning, organization and collaboration needs. Each project combines product, development and technology decisions.',
-    items: [],
-  },
-  contacto: {
-    index: '04', eyebrow: 'Contact / Available', title: "Let's talk",
-    description: 'Have an idea, project or opportunity? Send me a message and let’s discuss how we can build it together.',
-    items: [],
-  },
-}
+const metric = (text: string) => <strong className="metric">{text}</strong>
 
 const aboutEs = [
   {
-    title: 'Propósito',
-    text: 'Llevo la inteligencia artificial al producto para que cada entrega se note en el negocio. Diseño la solución, uso la IA para acelerar y reviso cada cambio antes de que llegue a producción.',
-  },
-  {
-    title: 'Enfoque',
-    text: 'Backend. APIs que se pueden mantener, datos con integridad e IA aplicada —RAG y agentes— con una persona revisando el resultado.',
-  },
-  {
-    title: 'Qué ofrezco',
-    points: [
-      'APIs REST con autenticación, validación y tests.',
-      'Modelos de datos en PostgreSQL y MongoDB, con migraciones y cargas que no dejan información a medias.',
-      'IA aplicada al producto y al flujo de trabajo, sin soltar un cambio sin revisarlo.',
-      'Integración y despliegue con Docker y AWS.',
-    ],
+    title: 'Cómo trabajo',
+    text: 'Backend: APIs REST con autenticación, validación y tests; datos en PostgreSQL y MongoDB con migraciones y cargas que no dejan información a medias; IA aplicada —RAG y agentes— con una persona revisando el resultado. Diseño la solución, uso agentes para acelerar la implementación y reviso cada cambio antes de que llegue a producción.',
   },
   {
     title: 'Stack',
@@ -230,9 +220,9 @@ const aboutEs = [
       { label: 'Lenguajes. ', value: 'Python, SQL, JavaScript/TypeScript y Rust.' },
       { label: 'Backend. ', value: 'FastAPI, REST APIs, SQLAlchemy, Alembic y JWT.' },
       { label: 'Datos. ', value: 'PostgreSQL, MongoDB y ETL.' },
-      { label: 'Cloud. ', value: 'AWS (S3, Lambda, DynamoDB), Docker, Docker Compose, GitHub Actions, Railway y Vercel.' },
+      { label: 'Cloud. ', value: 'AWS S3 en producción; Lambda, DynamoDB y Comprehend en el bootcamp. Docker, Docker Compose, GitHub Actions, Railway y Vercel.' },
       { label: 'Testing. ', value: 'Pytest y tests de integración.' },
-      { label: 'Agentic. ', value: 'Desarrollo multiagente basado en contexto y skills, con Cursor y Claude Code.' },
+      { label: 'Agentes. ', value: 'Desarrollo multiagente basado en contexto y skills, con Cursor y Claude Code.' },
       { label: 'Frontend e IA. ', value: 'React, Tailwind CSS, RAG, OpenAI y Gemini.' },
     ],
   },
@@ -240,41 +230,24 @@ const aboutEs = [
     title: 'Experiencia',
     roles: [
       {
-        title: (
-          <>
-            <strong>Software Engineer (Backend)</strong>
-            {' · '}
-            <strong>JMR Consulting Association</strong>
-            {' · '}
-            <strong>NEX.IA</strong>
-            <span className="about__role-when">Desde septiembre de 2026</span>
-          </>
-        ),
+        title: <><strong>Software Engineer (Backend)</strong> · <strong>JMR Consulting Association</strong> · <strong>NEX.IA</strong></>,
+        when: 'Desde septiembre de 2026',
         points: [
-          <><strong>NEX.IA</strong> es un ERP multiempresa para pymes peruanas.</>,
-          <>Onboarding de datos de clientes con <strong>FastAPI</strong>, <strong>SQLAlchemy 2</strong> y <strong>PostgreSQL</strong>: plantilla Excel validada completa en dry-run, errores por hoja y fila, y carga transaccional idempotente. Habilité cargar el <strong>año contable de un cliente real</strong> desde Excel de SUNAT.</>,
-          <>Libros <strong>PLE de SUNAT (5.1, 5.3, 6.1, 8.1 y 14.1; R.S. 108-2020)</strong> aprobados por el validador <strong>al primer intento</strong>, trabajando con la contadora y el jefe contable para convertir requisitos contables en funcionalidades.</>,
-          <>Cerré la brecha de esquema con migraciones <strong>Alembic</strong> (<strong>34 tablas</strong> con PK, FK e índices; <strong>134 en total</strong>) y modelé casos borde multiempresa —notas sin factura, diferencia de cambio USD— con tests de integración.</>,
-          <>Endurecí el login (validación de entrada <strong>CWE-20</strong>, límite de bcrypt, rechazo de campos desconocidos) y recorrí <strong>45 pantallas y 455 consultas</strong> para corregir errores 500 y fallos silenciosos.</>,
-          <>Orquesté y delegué tareas a agentes (<strong>Claude</strong> y <strong>Cursor</strong>): <strong>57 PRs integrados en 10 semanas</strong> sobre una suite de <strong>1.143 tests</strong>.</>,
+          <>NEX.IA es un ERP multiempresa para pymes peruanas.</>,
+          <>Onboarding contable idempotente, libros PLE de SUNAT aprobados {metric('al primer intento')} y {metric('34 tablas')} migradas con Alembic: el detalle está en <a href="#proyectos">Proyectos</a>.</>,
+          <>Convertí con la contadora y el jefe contable los requisitos contables (R.S. 108-2020) en funcionalidades, y modelé casos borde multiempresa —notas sin factura, diferencia de cambio USD— con tests de integración.</>,
+          <>Endurecí el login (validación de entrada CWE-20, límite de bcrypt, rechazo de campos desconocidos) y recorrí {metric('45 pantallas y 455 consultas')} para corregir errores 500 y fallos silenciosos.</>,
+          <>Diseñé cada cambio y delegué la implementación a agentes (Claude y Cursor) con la suite de {metric('1.143 tests')} como filtro: {metric('57 PRs integrados en 10 semanas')}, todos revisados por mí antes del merge.</>,
         ],
       },
       {
-        title: (
-          <>
-            <strong>Software Developer Intern</strong>
-            {' · '}
-            <strong>Ruiz Santamaría & Asociados</strong>
-            {' · '}
-            <strong>Functional Neuro Lab</strong>
-            <span className="about__role-when">Marzo de 2026 a septiembre de 2026</span>
-          </>
-        ),
+        title: <><strong>Software Developer Intern</strong> · <strong>Ruiz Santamaría & Asociados</strong> · <strong>Functional Neuro Lab</strong></>,
+        when: 'Marzo de 2026 a septiembre de 2026',
         points: [
-          <><strong>Functional Neuro Lab</strong> es una plataforma en producción para el análisis del estrés laboral, con dashboards de métricas diarias y semanales.</>,
-          <>Endpoints REST con <strong>FastAPI</strong> y <strong>PostgreSQL</strong>, integrando la lógica de negocio de la plataforma en producción.</>,
-          <>Tiempo de carga de los dashboards de <strong>5 s a 0,1 s (98 %)</strong>, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</>,
-          <>Assets de la aplicación publicados en <strong>Amazon S3</strong> e integrados desde los servicios y componentes del sistema.</>,
+          <>Functional Neuro Lab es una plataforma en producción para el análisis del estrés laboral, con dashboards de métricas diarias y semanales.</>,
+          <>Endpoints REST con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</>,
+          <>Dashboards de {metric('5 s a 0,1 s (98 %)')} con tablas de agregación y un ETL nocturno: el detalle está en <a href="#proyectos">Proyectos</a>.</>,
+          <>Assets de la aplicación publicados en Amazon S3 e integrados desde los servicios y componentes del sistema.</>,
         ],
       },
     ],
@@ -283,7 +256,7 @@ const aboutEs = [
     title: 'Estudios',
     points: [
       'Carrera técnica en Desarrollo de Sistemas de Información en ISAM (Instituto Superior Antúnez de Mayolo), 2024–2026, en curso.',
-      'Summer Tech Bootcamp — AI Applications, Cloud Computing & Cybersecurity en OPIT (Open Institute of Technology), julio de 2026.',
+      'Summer Tech Bootcamp — AI Applications, Cloud Computing & Cybersecurity en OPIT (Open Institute of Technology), julio de 2026. Proyecto guiado: AI Guestbook con AWS Lambda, DynamoDB y Comprehend.',
       'Formación complementaria: Claude Code in Action (Anthropic) y AI Skills Fest 2026 (Microsoft).',
       'Certificaciones con examen programado: MongoDB Associate Developer (Python), enero de 2027, y AWS Certified Developer – Associate (DVA-C03), febrero de 2027.',
       'Idiomas: español nativo e inglés B1.',
@@ -297,21 +270,8 @@ const aboutEs = [
 
 const aboutEn = [
   {
-    title: 'Purpose',
-    text: 'I bring AI into the product so every release shows up in the business. I design the solution, use AI to move faster, and review every change before it reaches production.',
-  },
-  {
-    title: 'Focus',
-    text: 'Backend. APIs that stay maintainable, data with integrity, and applied AI —RAG and agents— with a person checking the result.',
-  },
-  {
-    title: 'What I offer',
-    points: [
-      'REST APIs with authentication, validation and tests.',
-      'Data models in PostgreSQL and MongoDB, with migrations and loads that do not leave records half-written.',
-      'AI applied to the product and to the workflow, with every change reviewed before it ships.',
-      'Integration and deployment with Docker and AWS.',
-    ],
+    title: 'How I work',
+    text: 'Backend: REST APIs with authentication, validation and tests; data in PostgreSQL and MongoDB with migrations and loads that never leave records half-written; applied AI —RAG and agents— with a person checking the result. I design the solution, use agents to speed up implementation, and review every change before it reaches production.',
   },
   {
     title: 'Stack',
@@ -319,9 +279,9 @@ const aboutEn = [
       { label: 'Languages. ', value: 'Python, SQL, JavaScript/TypeScript and Rust.' },
       { label: 'Backend. ', value: 'FastAPI, REST APIs, SQLAlchemy, Alembic and JWT.' },
       { label: 'Data. ', value: 'PostgreSQL, MongoDB and ETL.' },
-      { label: 'Cloud. ', value: 'AWS (S3, Lambda, DynamoDB), Docker, Docker Compose, GitHub Actions, Railway and Vercel.' },
+      { label: 'Cloud. ', value: 'AWS S3 in production; Lambda, DynamoDB and Comprehend in the bootcamp. Docker, Docker Compose, GitHub Actions, Railway and Vercel.' },
       { label: 'Testing. ', value: 'Pytest and integration tests.' },
-      { label: 'Agentic. ', value: 'Context-based multi-agent development and skills, with Cursor and Claude Code.' },
+      { label: 'Agents. ', value: 'Context-based multi-agent development and skills, with Cursor and Claude Code.' },
       { label: 'Frontend & AI. ', value: 'React, Tailwind CSS, RAG, OpenAI and Gemini.' },
     ],
   },
@@ -329,41 +289,24 @@ const aboutEn = [
     title: 'Experience',
     roles: [
       {
-        title: (
-          <>
-            <strong>Software Engineer (Backend)</strong>
-            {' · '}
-            <strong>JMR Consulting Association</strong>
-            {' · '}
-            <strong>NEX.IA</strong>
-            <span className="about__role-when">since September 2026</span>
-          </>
-        ),
+        title: <><strong>Software Engineer (Backend)</strong> · <strong>JMR Consulting Association</strong> · <strong>NEX.IA</strong></>,
+        when: 'Since September 2026',
         points: [
-          <><strong>NEX.IA</strong> is a multi-company ERP for Peruvian small businesses.</>,
-          <>Client data onboarding with <strong>FastAPI</strong>, <strong>SQLAlchemy 2</strong> and <strong>PostgreSQL</strong>: a fully validated Excel template in dry-run, per-sheet and per-row errors, and an idempotent transactional load. I enabled loading a <strong>real client's fiscal year</strong> from SUNAT Excel files.</>,
-          <><strong>SUNAT PLE books (5.1, 5.3, 6.1, 8.1 and 14.1; R.S. 108-2020)</strong> approved by the validator <strong>on the first attempt</strong>, working with the accountant and the head accountant to turn accounting requirements into features.</>,
-          <>Closed the schema gap with <strong>Alembic</strong> migrations (<strong>34 tables</strong> with PKs, FKs and indexes; <strong>134 in total</strong>) and modeled multi-company edge cases —notes without an invoice, USD exchange differences— with integration tests.</>,
-          <>Hardened the login (input validation <strong>CWE-20</strong>, bcrypt limit, rejection of unknown fields) and walked <strong>45 screens and 455 queries</strong> to fix 500 errors and silent failures.</>,
-          <>Orchestrated and delegated tasks to agents (<strong>Claude</strong> and <strong>Cursor</strong>): <strong>57 PRs merged in 10 weeks</strong> over a suite of <strong>1,143 tests</strong>.</>,
+          <>NEX.IA is a multi-company ERP for Peruvian small businesses.</>,
+          <>Idempotent accounting onboarding, SUNAT PLE books approved {metric('on the first attempt')} and {metric('34 tables')} migrated with Alembic: details in <a href="#proyectos">Projects</a>.</>,
+          <>Turned accounting requirements (R.S. 108-2020) into features with the accountant and the head accountant, and modeled multi-company edge cases —notes without an invoice, USD exchange differences— with integration tests.</>,
+          <>Hardened the login (input validation CWE-20, bcrypt limit, rejection of unknown fields) and walked {metric('45 screens and 455 queries')} to fix 500 errors and silent failures.</>,
+          <>I designed each change and delegated implementation to agents (Claude and Cursor) with the {metric('1,143-test')} suite as the gate: {metric('57 PRs merged in 10 weeks')}, all reviewed by me before merging.</>,
         ],
       },
       {
-        title: (
-          <>
-            <strong>Software Developer Intern</strong>
-            {' · '}
-            <strong>Ruiz Santamaría & Asociados</strong>
-            {' · '}
-            <strong>Functional Neuro Lab</strong>
-            <span className="about__role-when">March 2026 to September 2026</span>
-          </>
-        ),
+        title: <><strong>Software Developer Intern</strong> · <strong>Ruiz Santamaría & Asociados</strong> · <strong>Functional Neuro Lab</strong></>,
+        when: 'March 2026 to September 2026',
         points: [
-          <><strong>Functional Neuro Lab</strong> is a production platform for workplace-stress analysis, with daily and weekly metric dashboards.</>,
-          <>REST endpoints with <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, wiring the business logic of the platform in production.</>,
-          <>Dashboard load time from <strong>5s to 0.1s (98%)</strong>, using daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</>,
-          <>Application assets published on <strong>Amazon S3</strong> and served from the system services and components.</>,
+          <>Functional Neuro Lab is a production platform for workplace-stress analysis, with daily and weekly metric dashboards.</>,
+          <>REST endpoints with FastAPI and PostgreSQL, wiring the business logic of the platform in production.</>,
+          <>Dashboards from {metric('5s to 0.1s (98%)')} with aggregation tables and a nightly ETL: details in <a href="#proyectos">Projects</a>.</>,
+          <>Application assets published on Amazon S3 and served from the system services and components.</>,
         ],
       },
     ],
@@ -372,7 +315,7 @@ const aboutEn = [
     title: 'Studies',
     points: [
       'Technical degree in Information Systems Development at ISAM (Instituto Superior Antúnez de Mayolo), 2024–2026, in progress.',
-      'Summer Tech Bootcamp — AI Applications, Cloud Computing & Cybersecurity at OPIT (Open Institute of Technology), July 2026.',
+      'Summer Tech Bootcamp — AI Applications, Cloud Computing & Cybersecurity at OPIT (Open Institute of Technology), July 2026. Guided project: AI Guestbook with AWS Lambda, DynamoDB and Comprehend.',
       'Further training: Claude Code in Action (Anthropic) and AI Skills Fest 2026 (Microsoft).',
       'Certification exams scheduled: MongoDB Associate Developer (Python), January 2027, and AWS Certified Developer – Associate (DVA-C03), February 2027.',
       'Languages: native Spanish and B1 English.',
@@ -384,13 +327,50 @@ const aboutEn = [
   },
 ]
 
-const projectEnglish = [
-  { category: 'The Next Craft Hackathon — 1st place in Arequipa and Peru · 2nd place in LATAM', text: 'Desktop app that assists the user in real time with multimodal AI and RAG based on their visual context. I built the Rust/Tauri desktop client and connected it to the team Convex backend, with session tokens and per-account isolated conversations.', highlights: ['Contextual learning assistant', 'Cross-platform desktop app in Rust/Tauri', 'Vision and RAG with per-account conversations'] },
-  { category: 'OPIT Summer Tech Bootcamp', text: 'Full-stack guestbook that stores messages and detects their sentiment in real time using AWS services.', highlights: ['Full-stack guestbook', 'Message storage', 'Sentiment classification'] },
-  { category: 'Realtime Hackathon 2026', text: 'Real-time support platform for students with special educational needs. I built the FastAPI + MongoDB backend with a REST API, JWT authentication and signed webhooks, and integrated the Portal SDK for real-time presence and messaging.', highlights: ['FastAPI + MongoDB backend with JWT', 'Real-time presence and messaging', 'Signed webhooks to audit events'] },
-  { category: 'Local AI / RAG', text: 'Private knowledge workspace that indexes documents and enables semantic search with locally hosted AI.', highlights: ['Private document library', 'Queries over indexed content', 'Locally executed processing'] },
-  { category: 'Product / Finance', text: 'Application focused on organizing and visualizing personal finances through a clear and accessible experience.', highlights: ['Personal finance organization', 'Clear information visualization', 'Simple accessible experience'] },
-]
+function ProjectBand({ project, flip, language }: { project: Project; flip: boolean; language: Language }) {
+  const copy = project.copy[language]
+  const labels = caseLabels[language]
+  const viewRepo = language === 'es' ? 'Ver repositorio' : 'View repository'
+
+  return (
+    <article className={`project-band${project.image ? (flip ? ' project-band--flip' : '') : ' project-band--text'}`}>
+      <div className="project-band__copy">
+        <p className={`project-band__tag${project.award ? ' project-band__tag--award' : ''}`}>{copy.tag}</p>
+        <h3>{project.title}</h3>
+        <dl className="project-case">
+          <div><dt>{labels.problem}</dt><dd>{copy.problem}</dd></div>
+          <div><dt>{labels.decision}</dt><dd>{copy.decision}</dd></div>
+          <div><dt>{labels.result}</dt><dd>{copy.result}</dd></div>
+        </dl>
+        <ol className="project-flow" aria-label={`${labels.flow} · ${project.title}`}>
+          {copy.flow.map((step, index) => (
+            <li className={project.ownSteps.includes(index) ? 'is-own' : undefined} key={step}>{step}</li>
+          ))}
+        </ol>
+        <StackIcons names={project.stack} label={language === 'es' ? `Stack de ${project.title}` : `${project.title} stack`} />
+        {(project.url || project.noteSlug) && (
+          <div className="project-band__links">
+            {project.noteSlug && <a href={noteHref(project.noteSlug)}>{language === 'es' ? 'Leer la nota técnica' : 'Read the technical note'} <span aria-hidden="true">→</span></a>}
+            {project.webUrl && <a href={project.webUrl} target="_blank" rel="noreferrer">{language === 'es' ? 'Ver sitio del proyecto' : 'View project site'} <span aria-hidden="true">→</span></a>}
+            {project.videoUrl && <a href={project.videoUrl} target="_blank" rel="noreferrer">{language === 'es' ? 'Ver video' : 'Watch video'} <span aria-hidden="true">→</span></a>}
+            {project.url && <a href={project.url} target="_blank" rel="noreferrer">{viewRepo} <span aria-hidden="true">→</span></a>}
+          </div>
+        )}
+      </div>
+      {project.image && (
+        <div className="project-band__stage">
+          <figure className={`project-window${project.portrait ? ' project-window--portrait' : ''}`}>
+            <div className="project-window__bar" aria-hidden="true">
+              <span className="project-window__dots" />
+              <span className="project-window__title">{project.title}</span>
+            </div>
+            <img src={project.image} alt={language === 'es' ? `Vista de ${project.title}` : `Preview of ${project.title}`} />
+          </figure>
+        </div>
+      )}
+    </article>
+  )
+}
 
 type PageTemplateProps = {
   page: ContentPage
@@ -398,93 +378,54 @@ type PageTemplateProps = {
 }
 
 export function PageTemplate({ page, language }: PageTemplateProps) {
-  const content = (language === 'es' ? pages : pagesEn)[page]
-  const localizedProjects = projects.map((project, index) => (
-    language === 'en' ? { ...project, ...projectEnglish[index] } : project
-  ))
+  const content = pages[language][page]
 
   return (
-      <section
-        className={`page-template${page === 'proyectos' ? ' page-template--work' : ''}${page === 'sobre-mi' ? ' page-template--about' : ''}${page === 'contacto' ? ' page-template--contact' : ''}`}
-        aria-labelledby="page-title"
-        style={page === 'proyectos' ? { '--project-wallpaper': `url("${projectWallpaper}")` } as React.CSSProperties : undefined}
-      >
+    <section
+      id={page}
+      className={`page-template page-template--${page === 'proyectos' ? 'work' : page === 'sobre-mi' ? 'about' : 'contact'}`}
+      aria-labelledby={`${page}-title`}
+      style={page === 'proyectos' ? { '--project-wallpaper': `url("${projectWallpaper}")` } as React.CSSProperties : undefined}
+    >
       <div className="page-template__heading">
-        <h1 id="page-title">{content.title}</h1>
-        {page !== 'sobre-mi' && <p>{content.description}</p>}
+        <h2 id={`${page}-title`}>{content.title}</h2>
+        {content.description && <p>{content.description}</p>}
       </div>
 
       {page === 'proyectos' ? (
         <div className="project-bands">
-          {localizedProjects.map((project, index) => (
-            <article className={`project-band${index % 2 === 1 ? ' project-band--flip' : ''}`} key={project.number}>
-              <div className="project-band__copy">
-                <h2>{project.title}</h2>
-                <p>{project.text}</p>
-                <StackIcons names={project.stack} label={language === 'es' ? `Stack de ${project.title}` : `${project.title} stack`} />
-                <p className="project-band__meta">{project.category}</p>
-                <div className="project-band__links">
-                  {(project.demoUrl || project.url) && (
-                    <a href={project.demoUrl ?? project.url} target="_blank" rel="noreferrer">
-                      {project.demoUrl
-                        ? (language === 'es' ? 'Ver demo' : 'View demo')
-                        : (language === 'es' ? 'Ver repositorio' : 'View repository')}
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a href={project.url} target="_blank" rel="noreferrer">
-                      {language === 'es' ? 'Ver repositorio' : 'View repository'}
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-              <div className={`project-band__stage project-band__stage--${project.preview}${project.preview === 'michiteach' ? ' project-band__stage--portrait' : ''}`}>
-                <figure className={`project-window project-window--${project.preview}${project.preview === 'michiteach' ? ' project-window--portrait' : ''}`}>
-                  <div className="project-window__bar" aria-hidden="true">
-                    <span className="project-window__dots" />
-                    <span className="project-window__title">{project.title}</span>
-                  </div>
-                  <img
-                    src={project.image}
-                    alt={language === 'es' ? `Vista de ${project.title}` : `Preview of ${project.title}`}
-                  />
-                </figure>
-              </div>
-            </article>
+          {projects.map((project, index) => (
+            <ProjectBand project={project} flip={index % 2 === 1} language={language} key={project.title} />
           ))}
         </div>
       ) : page === 'sobre-mi' ? (
         <article className="about">
           <p className="about__role">
             {language === 'es'
-              ? 'Software Engineer · Backend Python · FastAPI · Agentic Software Development · Arequipa, Perú — remoto / híbrido'
-              : 'Software Engineer · Backend Python · FastAPI · Agentic Software Development · Arequipa, Peru — remote / hybrid'}
+              ? 'Software Engineer · Backend Python · FastAPI · IA aplicada · Arequipa, Perú — remoto / híbrido'
+              : 'Software Engineer · Backend Python · FastAPI · Applied AI · Arequipa, Peru — remote / hybrid'}
           </p>
           <div className="about__actions">
-            <a
-              className="about__cv-button"
-              href={cvUrls[language]}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {language === 'es' ? 'Ver CV' : 'View CV'} <span aria-hidden="true">↗</span>
+            <a className="about__cv-button" href={cvUrls[language]} target="_blank" rel="noopener noreferrer">
+              {language === 'es' ? 'Descargar CV (PDF)' : 'Download CV (PDF)'} <span aria-hidden="true">↓</span>
             </a>
           </div>
           {(language === 'es' ? aboutEs : aboutEn).map((section) => (
             <section key={section.title}>
-              <h2>{section.title}</h2>
+              <h3>{section.title}</h3>
               {section.text && <p>{section.text}</p>}
               {section.groups?.map((group) => (
                 <p key={group.label}>
-                  <strong>{group.label}</strong>
+                  <span className="about__label">{group.label}</span>
                   {group.value}
                 </p>
               ))}
-              {section.roles?.map((role, roleIndex) => (
-                <div className="about__job" key={roleIndex}>
-                  <p className="about__role-line">{role.title}</p>
+              {section.roles?.map((role) => (
+                <div className="about__job" key={role.when}>
+                  <p className="about__role-line">
+                    {role.title}
+                    <span className="about__role-when">{role.when}</span>
+                  </p>
                   <ul>
                     {role.points.map((point, pointIndex) => (
                       <li key={pointIndex}>{point}</li>
@@ -502,27 +443,22 @@ export function PageTemplate({ page, language }: PageTemplateProps) {
             </section>
           ))}
         </article>
-      ) : page === 'contacto' ? (
+      ) : (
         <div className="page-template__grid contact-grid">
           {contacts.map((contact) => (
-            <a className="page-card contact-card" href={contact.href} target="_blank" rel="noreferrer" key={contact.number}>
+            <a
+              className="page-card contact-card"
+              href={contact.icon === 'cv' ? cvUrls[language] : contact.href}
+              target="_blank"
+              rel="noreferrer"
+              key={contact.icon}
+            >
               <ContactIcon icon={contact.icon} />
-              {contact.icon !== 'x' && (
-                <h2>{language === 'en' && contact.icon === 'mail' ? 'Email' : contact.title}</h2>
-              )}
+              <h3>{language === 'en' && contact.icon === 'mail' ? 'Email' : contact.title}</h3>
               <p className="contact-card__note">{contactNotes[language][contact.icon]}</p>
               <p className="contact-card__label">{contact.label}</p>
               <span className="contact-card__arrow">↗</span>
             </a>
-          ))}
-        </div>
-      ) : (
-        <div className="page-template__grid">
-          {content.items.map((item) => (
-            <article className="page-card" key={item.number}>
-              <h2>{item.title}</h2>
-              <p>{item.text}</p>
-            </article>
           ))}
         </div>
       )}

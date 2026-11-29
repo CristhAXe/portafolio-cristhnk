@@ -18,7 +18,6 @@
 }
 
 .navbar a {
-  color: inherit;
   text-decoration: none;
 }
 
@@ -38,8 +37,7 @@
 }
 
 .navbar__link:hover,
-.navbar__link:focus-visible,
-.navbar__link.is-active {
+.navbar__link:focus-visible {
   color: #f7f7f4;
   outline: none;
 }
