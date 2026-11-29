@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 
 // Sitio estático multipágina: cada HTML de la raíz es una entrada.
-const pages = ['index', 'proyectos', 'sobre-mi', 'notas', 'nota-dashboards-5s']
+const pages = ['index', 'proyectos', 'sobre-mi', 'notas', 'nota-dashboards-5s', 'nota-carga-contable', '404']
 
 export default defineConfig({
   base: '/portafolio-cristhnk/',
