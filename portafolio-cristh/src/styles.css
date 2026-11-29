@@ -835,7 +835,7 @@ footer p {
   }
 }
 
-/* Figuras estilo periódico: blanco y negro, trama de puntos y pie de foto */
+/* Figuras estilo periódico con pie de foto */
 .figure {
   margin: 1.5rem 0;
   padding: 0.75rem 0;
@@ -845,37 +845,19 @@ footer p {
 
 .figure__frame {
   position: relative;
-  background: #e8e6df;
+  overflow: hidden;
 }
 
 .figure__frame img {
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(1) contrast(1.3) brightness(1.05);
-  mix-blend-mode: multiply;
-  transition: filter 280ms ease;
-}
-
-.figure__frame::after {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(rgb(0 0 0 / 22%) 0.6px, transparent 0.9px) 0 0 / 3px 3px;
-  content: '';
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  transition: opacity 280ms ease;
+  transition: transform 400ms ease;
 }
 
 .figure__frame:hover img,
 .figure__frame:focus-within img {
-  filter: none;
-  mix-blend-mode: normal;
-}
-
-.figure__frame:hover::after,
-.figure__frame:focus-within::after {
-  opacity: 0;
+  transform: scale(1.03);
 }
 
 .figure figcaption {
@@ -1561,20 +1543,6 @@ pre code {
   padding-left: 1.2rem;
 }
 
-/* Capturas: zoom suave además del paso a color */
-.figure__frame {
-  overflow: hidden;
-}
-
-.figure__frame img {
-  transition: filter 280ms ease, transform 400ms ease;
-}
-
-.figure__frame:hover img,
-.figure__frame:focus-within img {
-  transform: scale(1.03);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   /* Aparición al hacer scroll (la clase .reveal solo la pone JS) */
   .reveal {
@@ -1622,5 +1590,202 @@ pre code {
 
   .stats strong {
     font-size: 1.6rem;
+  }
+}
+
+/* Michi Teach: cómo funciona (3 pasos) y cómo está construido (capas) */
+.howto,
+.built {
+  clear: both;
+  margin: 1.5rem 0;
+}
+
+.howto__title {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font: 700 0.74rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.howto__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Línea que une los tres pasos */
+.howto__steps::before {
+  position: absolute;
+  top: 1.1rem;
+  right: 16%;
+  left: 1.1rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--line));
+  content: '';
+}
+
+.howto__steps li {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.howto__num {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--paper);
+  font: 700 0.8rem/1 ui-monospace, Consolas, monospace;
+}
+
+.howto__steps strong {
+  font-size: 1.1rem;
+}
+
+.howto__steps li > span:last-child {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.built__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.built__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--box);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.built__tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.built__tile strong {
+  font-size: 1.05rem;
+}
+
+.built__tile > span:not(.built__tag, .built__subs) {
+  color: var(--muted);
+}
+
+.built__tag {
+  align-self: flex-start;
+  color: var(--muted);
+  font: 0.7rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.built__tile--core {
+  grid-column: 1 / -1;
+  border-left: 4px solid var(--ink);
+}
+
+.built__subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.built__subs > span {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: 0.75rem/1.4 ui-monospace, Consolas, monospace;
+}
+
+.built__tile--mine {
+  border-color: var(--accent);
+}
+
+.built__tile--mine .built__tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--accent);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Los pasos y las capas entran en cascada cuando aparece la ficha */
+  .reveal :is(.howto__steps li, .built__tile) {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms ease, transform 500ms ease, border-color 200ms ease;
+  }
+
+  .reveal.is-visible :is(.howto__steps li, .built__tile) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal.is-visible .howto__steps li:nth-child(2),
+  .reveal.is-visible .built__tile:nth-child(2) { transition-delay: 0.15s; }
+  .reveal.is-visible .howto__steps li:nth-child(3),
+  .reveal.is-visible .built__tile:nth-child(3) { transition-delay: 0.3s; }
+  .reveal.is-visible .built__tile:nth-child(4) { transition-delay: 0.45s; }
+  .reveal.is-visible .built__tile:nth-child(5) { transition-delay: 0.6s; }
+
+  .reveal.is-visible .built__tile:hover {
+    transform: translateY(-3px);
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: 700px) {
+  .howto__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .howto__steps::before {
+    top: 1.1rem;
+    bottom: 1.1rem;
+    left: 1.1rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--accent), var(--line));
+  }
+
+  .howto__steps li {
+    padding-left: 3rem;
+  }
+
+  .howto__num {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .built__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

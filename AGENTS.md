@@ -24,7 +24,7 @@ Todos desde `portafolio-cristh/`:
 - `portafolio-cristh/*.html`: secciones (`index`, `proyectos`, `sobre-mi`, `notas` [Blog], `404`), notas técnicas (`nota-<slug>.html`) y posts largos (`post-<slug>.html`). Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
 - `portafolio-cristh/src/styles.css`: todos los estilos (paleta claro/oscuro con `:root[data-theme='dark']`, barra superior de una fila, pill de idioma, toggle de tema, infobox, `.toc` estilo Wikipedia, `.compare`, `.sidebar-note`, `.discuss`, figuras estilo periódico y trayectoria).
 - `portafolio-cristh/src/lang.js`: persiste idioma (`portfolio-language`) y tema (`portfolio-theme`) en `localStorage`, y habilita arrastre horizontal con mouse en bloques `<pre>`.
-- `portafolio-cristh/src/assets/previews/`: capturas de proyectos (se ven en blanco y negro por CSS).
+- `portafolio-cristh/src/assets/previews/`: capturas de proyectos a color (zoom suave al pasar el mouse).
 - `blog/notes/{spanish,english}/*.md`: versiones Markdown de las notas técnicas, separadas por idioma.
 - `blog/post/{spanish,english}/*.md`: versiones Markdown completas de los posts largos (con Mermaid y bloques de código), separadas por idioma y listas para reutilizar en Medium/LinkedIn/GitHub.
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.

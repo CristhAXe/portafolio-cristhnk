@@ -179,6 +179,45 @@
             <summary><span lang="es">Ver más detalles</span><span lang="en">More details</span></summary>
             <ul><li><span lang="es">Conecté el cliente al backend Convex del equipo con sesión por cuenta y conversaciones aisladas.</span><span lang="en">Connected the client to the team’s Convex backend with per-account sessions and isolated conversations.</span></li></ul>
           </details>
+          <section class="howto" aria-label="Cómo funciona / How it works">
+            <p class="howto__title"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></p>
+            <ol class="howto__steps">
+              <li><span class="howto__num">01</span><strong><span lang="es">Pregunta</span><span lang="en">Ask</span></strong><span><span lang="es">Describes lo que quieres lograr en lenguaje natural.</span><span lang="en">You describe what you want to achieve in plain language.</span></span></li>
+              <li><span class="howto__num">02</span><strong><span lang="es">Comprende</span><span lang="en">Understand</span></strong><span><span lang="es">Michi interpreta tu pantalla y recupera contexto confiable.</span><span lang="en">Michi reads your screen and retrieves reliable context.</span></span></li>
+              <li><span class="howto__num">03</span><strong><span lang="es">Aprende</span><span lang="en">Learn</span></strong><span><span lang="es">Recibes una guía corta, una referencia visual y apoyo por voz.</span><span lang="en">You get a short guide, a visual pointer and voice support.</span></span></li>
+            </ol>
+          </section>
+          <section class="built" aria-label="Cómo está construido / How it is built">
+            <p class="howto__title"><span lang="es">Cómo está construido</span><span lang="en">How it is built</span></p>
+            <ul class="built__grid">
+              <li class="built__tile built__tile--core">
+                <span class="built__tag"><span lang="es">Núcleo</span><span lang="en">Core</span></span>
+                <strong>Convex</strong>
+                <span><span lang="es">Recibe la pregunta y la captura, coordina la IA, guarda el historial y devuelve la guía en tiempo real.</span><span lang="en">Receives the question and the capture, coordinates the AI, stores the history and returns the guide in real time.</span></span>
+                <span class="built__subs"><span><span lang="es">Estado en tiempo real</span><span lang="en">Real-time state</span></span><span><span lang="es">Orquestación</span><span lang="en">Orchestration</span></span><span><span lang="es">Memoria de sesiones</span><span lang="en">Session memory</span></span></span>
+              </li>
+              <li class="built__tile built__tile--mine">
+                <span class="built__tag"><span lang="es">Mi parte</span><span lang="en">My part</span></span>
+                <strong>Tauri + Rust</strong>
+                <span><span lang="es">Captura la ventana activa de forma nativa, rápida y ligera.</span><span lang="en">Captures the active window natively, fast and lightweight.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag">UI</span>
+                <strong>Vite</strong>
+                <span><span lang="es">La interfaz que acompaña al usuario.</span><span lang="en">The interface that guides the user.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag"><span lang="es">Visión</span><span lang="en">Vision</span></span>
+                <strong>Vision AI</strong>
+                <span><span lang="es">Interpreta la pantalla y localiza el control relevante.</span><span lang="en">Reads the screen and locates the relevant control.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag"><span lang="es">Contexto</span><span lang="en">Context</span></span>
+                <strong>RAG + Tavily</strong>
+                <span><span lang="es">Respalda cada explicación con documentación actual.</span><span lang="en">Backs every answer with up-to-date documentation.</span></span>
+              </li>
+            </ul>
+          </section>
           <div class="arch" role="region" aria-label="Flujo interactivo de Michi Teach / Michi Teach interactive flow">
             <input type="radio" name="arch-michi" id="michi-step-1" checked />
             <input type="radio" name="arch-michi" id="michi-step-2" />
