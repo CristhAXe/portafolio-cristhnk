@@ -728,3 +728,9 @@ footer p {
     margin: 1.5rem auto;
   }
 }
+
+/* Los radios de idioma están ocultos: el foco de teclado se muestra en su etiqueta. */
+body:has(.lang-input:focus-visible) .top nav label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
