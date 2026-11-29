@@ -8,7 +8,10 @@ Portafolio personal de un software engineer especializado en backend, IA y cloud
 
 ## Características
 
-- Cuatro secciones: inicio, sobre mí, proyectos y contacto.
+- Una sola página: inicio, proyectos (casos con problema, solución, resultado y diagrama), notas técnicas, sobre mí y contacto.
+- Notas técnicas con comparaciones interactivas hechas solo con CSS.
+- Animaciones por scroll solo con CSS; sin movimiento si el sistema pide reducirlo.
+- Una versión alternativa sencilla, estilo blog, en `/alternativas/sencillo/`.
 - Bilingüe (español/inglés) con selector en la barra superior; la elección se recuerda.
 - Diseño responsive: el contenido nunca queda tapado por elementos decorativos en móvil.
 - Sitio estático rápido, sin backend.
@@ -31,7 +34,7 @@ pnpm install
 pnpm dev
 ```
 
-Abre la URL que muestra Vite (por defecto `http://localhost:5173`). Navega con los enlaces superiores o añadiendo `#proyectos`, `#sobre-mi` o `#contacto` a la URL.
+Abre la URL que muestra Vite (por defecto `http://localhost:5173`). Navega con los enlaces superiores o añadiendo `#proyectos`, `#notas`, `#sobre-mi` o `#contacto` a la URL.
 
 Para generar la versión publicable:
 

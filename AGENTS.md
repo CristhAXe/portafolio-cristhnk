@@ -20,8 +20,10 @@ Todos desde `portafolio-cristh/`:
 
 ## Mapa
 
-- `portafolio-cristh/src/components/`: `Navbar`, `Hero`, `PageTemplate`, `EditorialTitle`, `TextBlock`, `StackIcons`
-- `portafolio-cristh/src/App.tsx`: navegación por hash (`#inicio`, `#sobre-mi`, `#proyectos`, `#contacto`) e idioma (`es`/`en`, persistido en `localStorage`)
+- `portafolio-cristh/src/components/`: `Navbar`, `Hero`, `PageTemplate`, `Notes` (notas técnicas), `EditorialTitle`, `TextBlock`, `StackIcons`
+- `portafolio-cristh/src/App.tsx`: página única con anclas (`#inicio`, `#proyectos`, `#notas`, `#sobre-mi`, `#contacto`); `#notas/<slug>` abre una nota. Idioma `es`/`en` persistido en `localStorage`
+- `portafolio-cristh/public/alternativas/sencillo/`: versión alternativa en HTML/CSS estático (estilo blog), con el mismo contenido
+- `portafolio-cristh/src/scroll-animations.css`: animaciones por scroll solo con CSS (`animation-timeline`)
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`
 
 ## Reglas del proyecto
