@@ -4,7 +4,7 @@ Sitio estático multipágina, sin backend ni base de datos. Estilo blog antiguo 
 
 ## Páginas
 
-- `index.html`: foto a un costado (fija al hacer scroll en escritorio), bio en prosa y bloque de contacto (enlaces a la izquierda, formulario `mailto` a la derecha).
+- `index.html`: foto redonda flotando a la derecha (el texto la rodea con `shape-outside: circle()` y sigue por debajo), bio en prosa y bloque de contacto (enlaces a la izquierda, formulario `mailto` a la derecha).
 - `proyectos.html`: dos bloques, trabajo aplicado y proyectos en equipo y propios. Cada ficha abre con «Mi mayor aporte» (cita destacada) y sigue con problema, resultado, «También», stack, esquema de arquitectura (en negrita, mi parte) y figuras en blanco y negro estilo periódico.
 - `sobre-mi.html`: artículo estilo Wikipedia con infobox, índice y el diagrama de trayectoria (SVG que se dibuja al hacer scroll).
 - `404.html`: la sirve GitHub Pages en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
