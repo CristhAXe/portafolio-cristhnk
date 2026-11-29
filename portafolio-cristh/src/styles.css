@@ -83,9 +83,12 @@ body:has(#lang-en:checked) [lang='es'] {
 }
 
 .top nav > * + *::before {
+  /* inline-block corta el subrayado heredado; sin eventos, el punto no es clicable. */
+  display: inline-block;
   margin: 0 0.6rem;
   color: var(--line);
   content: '·';
+  pointer-events: none;
 }
 
 .top nav a[aria-current='page'] {
