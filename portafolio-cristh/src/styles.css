@@ -82,10 +82,15 @@ body:has(#lang-en:checked) [lang='es'] {
   font-size: 1rem;
 }
 
+.top nav > * + * {
+  position: relative;
+  margin-left: 1.3rem;
+}
+
+/* El punto va fuera de la caja del enlace: no se subraya ni es clicable. */
 .top nav > * + *::before {
-  /* inline-block corta el subrayado heredado; sin eventos, el punto no es clicable. */
-  display: inline-block;
-  margin: 0 0.6rem;
+  position: absolute;
+  left: -0.85rem;
   color: var(--line);
   content: '·';
   pointer-events: none;
