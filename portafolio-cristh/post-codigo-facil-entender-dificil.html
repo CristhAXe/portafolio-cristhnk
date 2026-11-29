@@ -245,8 +245,39 @@ class ReportRequest(BaseModel):
         </aside>
       </main>
       <footer>
-        <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>
-        <p><span lang="es">Arequipa, Perú · Última actualización: noviembre de 2026</span><span lang="en">Arequipa, Peru · Last updated: November 2026</span></p>
+        <div class="footer__info">
+          <div>
+            <p class="footer__col-title">Backend + Applied AI</p>
+            <nav class="footer__nav" aria-label="Footer">
+              <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+              <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+              <a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+              <a href="notas.html">Blog</a>
+            </nav>
+          </div>
+          <div>
+            <p class="footer__col-title"><span lang="es">Contacto</span><span lang="en">Contact</span></p>
+            <div class="footer__mail">
+              <a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a>
+              <button class="copy-btn" type="button" data-copy="znkcristh@protonmail.com"><span class="copy-btn__idle"><span lang="es">Copiar</span><span lang="en">Copy</span></span><span class="copy-btn__done"><span lang="es">Copiado ✓</span><span lang="en">Copied ✓</span></span></button>
+            </div>
+            <p class="footer__place"><span lang="es">Arequipa, Perú · © 2026</span><span lang="en">Arequipa, Peru · © 2026</span></p>
+          </div>
+          <div>
+            <div class="footer__col-head">
+              <p class="footer__col-title"><span lang="es">Redes</span><span lang="en">Social</span></p>
+              <a class="footer__top" href="#"><span lang="es">↑ Arriba</span><span lang="en">↑ Top</span></a>
+            </div>
+            <ul class="footer__list">
+              <li><a href="https://github.com/CristhAXe">↗ GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">↗ LinkedIn</a></li>
+              <li><a href="https://x.com/KuCristh">↗ X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__display">Let’s <button class="footer__word" type="button" data-words="build,ship,work,talk,create,scale">build</button><span class="footer__dot">.</span></p>
+        </div>
       </footer>
     </div>
     <script type="module" src="/src/lang.js"></script>
