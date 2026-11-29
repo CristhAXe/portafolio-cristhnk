@@ -734,3 +734,53 @@ body:has(.lang-input:focus-visible) .top nav label {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Secciones y fichas de proyecto */
+.project h3 {
+  margin: 2.75rem 0 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.toc ol ol {
+  margin-top: 0.15rem;
+}
+
+/* Mayor aporte: cita destacada estilo periódico */
+.highlight {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 5px solid var(--accent);
+}
+
+.highlight p {
+  margin: 0;
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.highlight strong {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.highlight .highlight__label {
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project dd ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.compare ol {
+  padding-left: 1.3rem;
+}
