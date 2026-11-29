@@ -40,7 +40,7 @@ strong {
 }
 
 .page {
-  width: min(100% - 2.5rem, 42rem);
+  width: min(100% - 3rem, 58rem);
   margin-inline: auto;
 }
 
@@ -789,4 +789,37 @@ code {
   padding: 0.05rem 0.3rem;
   background: var(--box);
   font: 0.9em ui-monospace, Consolas, monospace;
+}
+
+/* Inicio: foto a un costado y bio al otro, como en huyenchip.com */
+.home {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.home__photo {
+  position: sticky;
+  top: 2rem;
+  margin: 0.35rem 0 0;
+}
+
+.home__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .home {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .home__photo {
+    position: static;
+    width: 9rem;
+  }
 }
