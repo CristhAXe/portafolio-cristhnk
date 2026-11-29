@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cristhian Nunoncca Kuriaki — Software Engineer backend con Python, FastAPI e IA aplicada." />
+    <meta property="og:title" content="Cristhian Nunoncca — Software Engineer · Backend &amp; IA" />
+    <meta property="og:description" content="Backend con Python y FastAPI: un ERP contable para pymes y dashboards de 5 s a 0,1 s." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cristhaxe.github.io/portafolio-cristhnk/nota-carga-contable.html" />
+    <link rel="canonical" href="https://cristhaxe.github.io/portafolio-cristhnk/nota-carga-contable.html" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Cargar un año contable — Cristhian Nunoncca Kuriaki</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23c43e00%27 d=%27M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
+    <input class="lang-input" type="radio" name="lang" id="lang-en" />
+    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' }</script>
+    <div class="page">
+      <header class="top">
+        <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
+        <p class="top__tagline"><span lang="es">Software Engineer backend. Construyo sistemas en los que un negocio puede confiar.</span><span lang="en">Backend Software Engineer. I build systems a business can trust.</span></p>
+        <nav aria-label="Menú">
+          <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="notas.html"><span lang="es">Notas</span><span lang="en">Notes</span></a><a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a><a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a><label for="lang-en" lang="es">English</label><label for="lang-es" lang="en">Español</label>
+        </nav>
+      </header>
+      <main>
+        <p class="note-meta"><a href="notas.html"><span lang="es">← Notas</span><span lang="en">← Notes</span></a> · NEX.IA · <time datetime="2026-11-29">2026-11-29</time> · <span lang="es">5 min de lectura</span><span lang="en">5 min read</span></p>
+        <article lang="es">
+          <h1>Cargar un año contable sin dejar datos a medias</h1>
+          <p class="lede">Cómo diseñé la carga de datos de NEX.IA para que un error no deje la contabilidad rota y un reintento no duplique nada.</p>
+          <h2>Contexto</h2>
+          <p>NEX.IA es un ERP multiempresa para pymes peruanas. Para empezar a usarlo, cada cliente trae su año contable en archivos Excel con el formato de SUNAT. Esa primera carga es la base de todo lo demás: si entra mal, los libros que el sistema genere después también saldrán mal.</p>
+          <h2>El problema</h2>
+          <p>Una carga contable tiene dos formas de romperse. La primera: falla a mitad de camino y deja <strong>la contabilidad a medias</strong>. La segunda: alguien la vuelve a lanzar para arreglarla y <strong>duplica</strong> lo que ya había entrado. En datos contables, las dos son graves.</p>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="load" id="before-load" checked /><label for="before-load">Carga ingenua</label>
+              <input type="radio" name="load" id="after-load" /><label for="after-load">Carga segura</label>
+            </div>
+            <ol class="compare__path compare__path--before">
+              <li>Se leen las filas y se guardan una a una.</li>
+              <li>La fila con error falla a mitad de camino.</li>
+              <li><b>Resultado: contabilidad a medias. Reintentar duplica lo ya guardado.</b></li>
+            </ol>
+            <ol class="compare__path compare__path--after">
+              <li>Dry-run: se valida la plantilla entera y se listan los errores por hoja y fila. No se escribe nada.</li>
+              <li>Corregido el archivo, la carga corre en una sola transacción: entra todo o nada.</li>
+              <li><b>Resultado: datos completos. Repetir la carga con el mismo archivo no duplica nada.</b></li>
+            </ol>
+            <figcaption>Esquema simplificado: el código es privado.</figcaption>
+          </figure>
+          <h2>La decisión</h2>
+          <p>Separé la carga en tres garantías. Primero, un <strong>dry-run</strong> que valida la plantilla completa y devuelve todos los errores por hoja y fila, sin escribir nada: el usuario corrige todo de una vez. Segundo, la carga real corre en <strong>una transacción</strong>: o entra todo o no entra nada. Tercero, la carga es <strong>idempotente</strong>: repetirla con el mismo archivo deja el mismo resultado, así que reintentar es seguro.</p>
+          <h2>Los casos borde</h2>
+          <p>Con la contadora y el jefe contable convertimos los requisitos contables en reglas: notas sin factura de origen, diferencias de cambio en dólares y empresas distintas dentro del mismo sistema. Cada caso quedó cubierto por tests de integración.</p>
+          <h2>Resultado</h2>
+          <p>El año contable de un cliente real se cargó sin datos a medias, y los libros PLE de SUNAT (5.1, 5.3, 6.1, 8.1 y 14.1) pasaron el validador <strong>al primer intento</strong>.</p>
+          <h2>Lo que me llevo</h2>
+          <p>Con datos contables, la pregunta no es si la carga funciona, sino qué pasa cuando falla a la mitad o cuando alguien la repite.</p>
+        </article>
+        <article lang="en">
+          <h1>Loading a fiscal year without half-written data</h1>
+          <p class="lede">How I designed NEX.IA’s data load so an error doesn’t break the books and a retry doesn’t duplicate anything.</p>
+          <h2>Context</h2>
+          <p>NEX.IA is a multi-company ERP for Peruvian small businesses. To get started, each client brings their fiscal year in Excel files using SUNAT’s format. That first load is the foundation for everything else: if it goes in wrong, every book the system generates afterwards will be wrong too.</p>
+          <h2>The problem</h2>
+          <p>An accounting load can break in two ways. First: it fails halfway and leaves <strong>half-written books</strong>. Second: someone runs it again to fix it and <strong>duplicates</strong> what was already in. With accounting data, both are serious.</p>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="load-en" id="before-load-en" checked /><label for="before-load-en">Naive load</label>
+              <input type="radio" name="load-en" id="after-load-en" /><label for="after-load-en">Safe load</label>
+            </div>
+            <ol class="compare__path compare__path--before">
+              <li>Rows are read and saved one by one.</li>
+              <li>The faulty row fails halfway through.</li>
+              <li><b>Result: half-written books. Retrying duplicates what was already saved.</b></li>
+            </ol>
+            <ol class="compare__path compare__path--after">
+              <li>Dry-run: the whole template is validated and errors are listed per sheet and row. Nothing is written.</li>
+              <li>Once the file is fixed, the load runs in a single transaction: all or nothing.</li>
+              <li><b>Result: complete data. Repeating the load with the same file duplicates nothing.</b></li>
+            </ol>
+            <figcaption>Simplified diagram: the code is private.</figcaption>
+          </figure>
+          <h2>The decision</h2>
+          <p>I split the load into three guarantees. First, a <strong>dry-run</strong> that validates the whole template and returns every error per sheet and row, without writing anything: the user fixes everything at once. Second, the real load runs in <strong>one transaction</strong>: all or nothing. Third, the load is <strong>idempotent</strong>: repeating it with the same file leaves the same result, so retrying is safe.</p>
+          <h2>Edge cases</h2>
+          <p>With the accountant and the head accountant we turned accounting requirements into rules: notes without a source invoice, USD exchange differences and different companies within the same system. Every case was covered by integration tests.</p>
+          <h2>Result</h2>
+          <p>A real client’s fiscal year was loaded without half-written data, and the SUNAT PLE books (5.1, 5.3, 6.1, 8.1 and 14.1) passed the validator <strong>on the first attempt</strong>.</p>
+          <h2>What I take away</h2>
+          <p>With accounting data, the question isn’t whether the load works, but what happens when it fails halfway or someone runs it again.</p>
+        </article>
+      </main>
+      <footer>
+        <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>
+        <p><span lang="es">Arequipa, Perú · Última actualización: noviembre de 2026</span><span lang="en">Arequipa, Peru · Last updated: November 2026</span></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/lang.js"></script>
+  </body>
+</html>

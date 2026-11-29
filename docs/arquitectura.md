@@ -1,20 +1,26 @@
 # Arquitectura
 
-Sitio estático de una página (SPA) sin backend ni base de datos.
+Sitio estático multipágina, sin backend ni base de datos. Estilo blog antiguo / Wikipedia: una columna, serif, enlaces como prueba.
 
-## Componentes
+## Páginas
 
-- `App`: estado de página e idioma; escucha `hashchange` y persiste el idioma en `localStorage`.
-- `Navbar`: enlaces a las cuatro secciones y selector de idioma.
-- `Hero`: portada de `#inicio` (titular, statement, stack, botones y el oso de tiza).
-- `PageTemplate`: contenido de `#sobre-mi`, `#proyectos` y `#contacto`.
-- Piezas de apoyo: `EditorialTitle`, `TextBlock`, `StackIcons`.
+- `index.html`: foto redonda flotando a la derecha (el texto la rodea con `shape-outside: circle()` y sigue por debajo), bio en prosa y bloque de contacto (enlaces a la izquierda, formulario `mailto` a la derecha).
+- `proyectos.html`: dos bloques, trabajo aplicado y proyectos en equipo y propios. Cada ficha abre con «Mi mayor aporte» (cita destacada) y sigue con problema, resultado, «También», stack, esquema de arquitectura (en negrita, mi parte) y figuras en blanco y negro estilo periódico.
+- `sobre-mi.html`: artículo estilo Wikipedia con infobox, índice y el diagrama de trayectoria (SVG que se dibuja al hacer scroll).
+- `404.html`: la sirve GitHub Pages en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
+- `notas.html` y `nota-<slug>.html`: archivo de notas técnicas y cada nota, con la comparación antes/después hecha solo con CSS (radios + `:has`).
 
-## Flujo
+## Idioma
 
-1. El navegador carga el bundle generado por Vite.
-2. `App` lee el hash de la URL y renderiza `Hero` o `PageTemplate`.
-3. Cambiar de sección es cambiar el hash; no hay router ni peticiones de datos.
+Cada texto existe en `es` y `en` dentro de elementos con `lang`. Dos radios (`#lang-es`, `#lang-en`) muestran uno u otro con `body:has(...)`. `src/lang.js` sincroniza el radio con `localStorage` (`portfolio-language`) para que el idioma se mantenga entre páginas.
+
+## Build
+
+Vite procesa cada HTML listado en `pages` (`vite.config.js`), resuelve `/src/...` con la `base` `/portafolio-cristhnk/` y copia `public/` (og-image) a `dist/`.
+
+## Movimiento
+
+Las animaciones (dibujo de la trayectoria, estrellas, punto de la petición) van dentro de `prefers-reduced-motion: no-preference`; las ligadas al scroll, además, dentro de `@supports (animation-timeline: view())`.
 
 ## Deploy
 

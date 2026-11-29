@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cristhian Nunoncca Kuriaki — Software Engineer backend con Python, FastAPI e IA aplicada." />
+    <meta property="og:title" content="Cristhian Nunoncca — Software Engineer · Backend &amp; IA" />
+    <meta property="og:description" content="Backend con Python y FastAPI: un ERP contable para pymes y dashboards de 5 s a 0,1 s." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cristhaxe.github.io/portafolio-cristhnk/nota-dashboards-5s.html" />
+    <link rel="canonical" href="https://cristhaxe.github.io/portafolio-cristhnk/nota-dashboards-5s.html" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>De 5 s a 0,1 s — Cristhian Nunoncca Kuriaki</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23c43e00%27 d=%27M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <input class="lang-input" type="radio" name="lang" id="lang-es" checked />
+    <input class="lang-input" type="radio" name="lang" id="lang-en" />
+    <script>if (localStorage.getItem('portfolio-language') === 'en') { document.getElementById('lang-en').checked = true; document.documentElement.lang = 'en' }</script>
+    <div class="page">
+      <header class="top">
+        <a class="top__name" href="index.html">Cristhian Nunoncca Kuriaki</a>
+        <p class="top__tagline"><span lang="es">Software Engineer backend. Construyo sistemas en los que un negocio puede confiar.</span><span lang="en">Backend Software Engineer. I build systems a business can trust.</span></p>
+        <nav aria-label="Menú">
+          <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a><a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="sobre-mi.html"><span lang="es">Sobre mí</span><span lang="en">About</span></a><a href="notas.html"><span lang="es">Notas</span><span lang="en">Notes</span></a><a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a><a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a><label for="lang-en" lang="es">English</label><label for="lang-es" lang="en">Español</label>
+        </nav>
+      </header>
+      <main>
+        <p class="note-meta"><a href="notas.html"><span lang="es">← Notas</span><span lang="en">← Notes</span></a> · Functional Neuro Lab · <time datetime="2026-11-29">2026-11-29</time> · <span lang="es">4 min de lectura</span><span lang="en">4 min read</span></p>
+        <article lang="es">
+          <h1>De 5 s a 0,1 s: dejar de calcular en cada petición</h1>
+          <p class="lede">Por qué los dashboards tardaban 5 segundos y cómo un ETL nocturno con tablas de agregación los dejó en 0,1 s.</p>
+          <h2>Contexto</h2>
+          <p>Functional Neuro Lab es una plataforma en producción para analizar el estrés laboral. Sus dashboards muestran métricas diarias y semanales. Yo trabajaba en el backend: endpoints REST con FastAPI sobre PostgreSQL.</p>
+          <h2>El problema</h2>
+          <p>Abrir un dashboard tardaba <strong>5 segundos</strong>. Cada petición recalculaba las métricas desde cero con consultas de varios JOIN. El coste no dependía del usuario: era el precio de recalcularlo todo, cada vez.</p>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="compare" id="before" checked /><label for="before">Antes</label>
+              <input type="radio" name="compare" id="after" /><label for="after">Después</label>
+            </div>
+            <p class="compare__path compare__path--before">Dashboard → API FastAPI → <b>PostgreSQL: varios JOIN en cada petición</b></p>
+            <p class="compare__path compare__path--after">Dashboard → API FastAPI → <b>tablas de agregación ya calculadas</b></p>
+            <p class="compare__offline">Fuera de la petición: ETL nocturno → llena las tablas diarias y semanales</p>
+            <div class="compare__track" aria-hidden="true"><span class="compare__dot"></span></div>
+            <div class="compare__timing"><span class="compare__bar"></span><strong class="compare__time compare__time--before">5 s</strong><strong class="compare__time compare__time--after">0,1 s</strong></div>
+            <figcaption>Esquema simplificado: el código es privado. El punto representa una petición.</figcaption>
+          </figure>
+          <h2>La decisión</h2>
+          <p>En lugar de afinar la consulta, me pregunté si tenía que ejecutarse dentro de la petición. Un <strong>ETL nocturno</strong> procesa los datos y llena <strong>tablas de agregación diaria y semanal</strong>. Los endpoints FastAPI leen esas tablas ya calculadas: la petición pasa de calcular a leer.</p>
+          <h2>El trade-off</h2>
+          <p>Las tablas se actualizan una vez por noche, así que el dashboard muestra agregados hasta el último proceso del ETL. Para métricas que ya son diarias y semanales, esa frescura era suficiente, y a cambio cada petición se volvió barata y predecible.</p>
+          <h2>Resultado</h2>
+          <p>El tiempo de carga de los dashboards pasó de <strong>5 s a 0,1 s (98 % menos)</strong>.</p>
+          <h2>Lo que me llevo</h2>
+          <p>Antes de optimizar una consulta, pregúntate si tiene que ejecutarse en la petición. A menudo la consulta más rápida es la que calculaste anoche.</p>
+        </article>
+        <article lang="en">
+          <h1>From 5s to 0.1s: stop computing on every request</h1>
+          <p class="lede">Why the dashboards took 5 seconds and how a nightly ETL with aggregation tables brought them down to 0.1s.</p>
+          <h2>Context</h2>
+          <p>Functional Neuro Lab is a production platform for workplace-stress analysis. Its dashboards show daily and weekly metrics. I worked on the backend: REST endpoints with FastAPI over PostgreSQL.</p>
+          <h2>The problem</h2>
+          <p>Opening a dashboard took <strong>5 seconds</strong>. Every request recomputed the metrics from scratch with multi-JOIN queries. The cost did not depend on the user: it was the price of recomputing everything, every time.</p>
+          <figure class="compare">
+            <div class="compare__toggle">
+              <input type="radio" name="compare-en" id="before-en" checked /><label for="before-en">Before</label>
+              <input type="radio" name="compare-en" id="after-en" /><label for="after-en">After</label>
+            </div>
+            <p class="compare__path compare__path--before">Dashboard → API FastAPI → <b>PostgreSQL: multi-JOIN on every request</b></p>
+            <p class="compare__path compare__path--after">Dashboard → API FastAPI → <b>precomputed aggregation tables</b></p>
+            <p class="compare__offline">Outside the request: nightly ETL → fills the daily and weekly tables</p>
+            <div class="compare__track" aria-hidden="true"><span class="compare__dot"></span></div>
+            <div class="compare__timing"><span class="compare__bar"></span><strong class="compare__time compare__time--before">5 s</strong><strong class="compare__time compare__time--after">0.1s</strong></div>
+            <figcaption>Simplified diagram: the code is private. The dot represents a request.</figcaption>
+          </figure>
+          <h2>The decision</h2>
+          <p>Instead of tuning the query, I questioned whether it had to run inside the request at all. A <strong>nightly ETL</strong> processes the data and fills <strong>daily and weekly aggregation tables</strong>. The FastAPI endpoints read those precomputed tables: the request goes from computing to reading.</p>
+          <h2>The trade-off</h2>
+          <p>The tables are refreshed once per night, so the dashboard shows aggregates up to the last ETL run. For metrics that are already daily and weekly, that freshness was enough, and in exchange every request got cheap and predictable.</p>
+          <h2>Result</h2>
+          <p>Dashboard load time went from <strong>5s to 0.1s (98% less)</strong>.</p>
+          <h2>What I take away</h2>
+          <p>Before optimizing a query, ask whether it needs to run on the request path. Often the fastest query is the one you computed last night.</p>
+        </article>
+      </main>
+      <footer>
+        <p><a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a> · <a href="https://github.com/CristhAXe">GitHub</a> · <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a></p>
+        <p><span lang="es">Arequipa, Perú · Última actualización: noviembre de 2026</span><span lang="en">Arequipa, Peru · Last updated: November 2026</span></p>
+      </footer>
+    </div>
+    <script type="module" src="/src/lang.js"></script>
+  </body>
+</html>
