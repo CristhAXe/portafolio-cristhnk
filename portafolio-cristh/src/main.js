@@ -136,8 +136,10 @@ if (!reducedMotion) {
     const track = row.querySelector('.logos__track')
     for (const item of [...track.children]) {
       const copy = item.cloneNode(true)
+      // Sin `inert`: un elemento inert ignora el mouse y la copia no animaría al pasar por encima.
+      // Basta con ocultarla a lectores de pantalla y sacar su enlace del orden de tabulación.
       copy.setAttribute('aria-hidden', 'true')
-      copy.inert = true
+      copy.querySelectorAll('a').forEach((link) => { link.tabIndex = -1 })
       track.append(copy)
     }
     row.classList.add('is-running')
