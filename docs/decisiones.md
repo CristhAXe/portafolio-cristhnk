@@ -23,9 +23,3 @@
 - **Contexto**: la versión estilo blog (inspirada en huyenchip.com) comunica mejor quién es el autor; la revisión pedía recuperar las cifras concretas en los proyectos.
 - **Decisión**: el sitio pasa a HTML y CSS estáticos multipágina con Vite. Se elimina React (queda en el historial, commit `41ccb59`). Los proyectos recuperan las cifras, llevan esquema de arquitectura y capturas en blanco y negro estilo periódico; la nota técnica vive en el mismo sitio y estilo.
 - **Alternativas descartadas**: mantener las dos versiones (compiten entre sí y duplican contenido); mantener React solo para la nota (una dependencia grande para una página).
-
-## 2026-11-29 · Proyectos como panel de mercado
-
-- **Contexto**: la página de proyectos era mucho texto plano; un reclutador busca primero la cifra y el rol.
-- **Decisión**: cada proyecto es una tarjeta-cotización (indicador, variación, gráfico pequeño) y el texto largo pasa a pestañas dentro de «Abrir caso». Los gráficos solo usan datos verificables (antes/después, 5/5 libros, puestos, aforo); no se inventan series. Filtros y pestañas sin JS (`:has`), sin dependencias.
-- **Alternativas descartadas**: librería de gráficos (peso y dependencia para cuatro gráficos estáticos); estilo agencia con vídeo y WebGL tipo antfood.com (rompe la carga ligera del sitio).

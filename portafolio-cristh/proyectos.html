@@ -37,358 +37,264 @@
       </header>
       <main>
         <h1><span lang="es">Proyectos</span><span lang="en">Projects</span></h1>
-        <p class="lede"><span lang="es">Cada tarjeta muestra la cifra clave y mi mayor aporte; abre el caso para ver el problema, la arquitectura y el detalle.</span><span lang="en">Each card shows the key figure and my biggest contribution; open the case for the problem, the architecture and the details.</span></p>
-        <div class="marquee ticker" aria-label="Cifras clave / Key figures"><ul class="marquee__track"><li><a href="#nexia"><b>NEXIA</b><span class="ticker__arrow">▲</span><span lang="es">1.143 tests</span><span lang="en">1,143 tests</span></a></li><li><a href="#nexia"><b>NEXIA</b><span class="ticker__arrow">▲</span><span lang="es">5/5 PLE</span><span lang="en">5/5 PLE</span></a></li><li><a href="#fnl"><b>FNL</b><span class="ticker__arrow">▼</span><span lang="es">98 % latencia</span><span lang="en">98% latency</span></a></li><li><a href="#fnl"><b>FNL</b><span class="ticker__arrow">●</span><span lang="es">0,1 s por petición</span><span lang="en">0.1s per request</span></a></li><li><a href="#michi-teach"><b>MICHI</b><span class="ticker__arrow">▲</span><span lang="es">1.º Perú</span><span lang="en">1st Peru</span></a></li><li><a href="#michi-teach"><b>MICHI</b><span class="ticker__arrow">▲</span><span lang="es">2.º LATAM</span><span lang="en">2nd LATAM</span></a></li><li><a href="#incloudy"><b>INCL</b><span class="ticker__arrow">●</span>HMAC-SHA256</a></li><li><a href="#incloudy"><b>INCL</b><span class="ticker__arrow">●</span><span lang="es">5 por sala</span><span lang="en">5 per room</span></a></li></ul></div>
-        <div class="board">
-          <input type="radio" name="board-filter" id="filter-all" checked />
-          <input type="radio" name="board-filter" id="filter-prod" />
-          <input type="radio" name="board-filter" id="filter-hack" />
-          <div class="board__filters"><label for="filter-all"><span lang="es">Todos</span><span lang="en">All</span></label><label for="filter-prod"><span lang="es">En producción</span><span lang="en">In production</span></label><label for="filter-hack">Hackathon</label></div>
-          <div class="board__grid">
-            <article class="project dash" id="nexia" data-kind="prod">
-              <header class="dash__head">
-                <span class="dash__num">01</span>
-                <img class="company-logo" src="/src/assets/logos/jmr.jpg" alt="JMR Consulting Association" width="48" height="48" loading="lazy" decoding="async" />
-                <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">NEXIA · JMR Consulting</p><span class="dash__status dash__status--live"><span lang="es">En producción</span><span lang="en">In production</span></span></div>
-                  <h3>NEX.IA</h3>
-                  <p class="project__meta"><span lang="es">JMR Consulting Association · Software Engineer (backend) · desde septiembre de 2026</span><span lang="en">JMR Consulting Association · Software Engineer (backend) · since September 2026</span></p>
-                </div>
-              </header>
-              <div class="dash__quote">
-                <div class="dash__kpi">
-                  <p class="dash__label"><span lang="es">Tests en la suite</span><span lang="en">Tests in the suite</span></p>
-                  <p class="dash__value"><span lang="es"><span data-count>1.143</span></span><span lang="en"><span data-count>1,143</span></span></p>
-                  <p class="dash__delta">▲ <span lang="es">57 PRs en 10 semanas</span><span lang="en">57 PRs in 10 weeks</span></p>
-                </div>
-                <figure class="dash__chart">
-                  <ul class="viz-ple" aria-label="Libros PLE aprobados / Approved PLE books"><li><span class="viz-ple__bar"></span><b>5.1</b></li><li><span class="viz-ple__bar"></span><b>5.3</b></li><li><span class="viz-ple__bar"></span><b>6.1</b></li><li><span class="viz-ple__bar"></span><b>8.1</b></li><li><span class="viz-ple__bar"></span><b>14.1</b></li></ul>
-                  <figcaption><span lang="es">Libros PLE SUNAT: <b>5/5</b> aprobados al primer intento</span><span lang="en">SUNAT PLE books: <b>5/5</b> approved on the first attempt</span></figcaption>
-                </figure>
-              </div>
-              <blockquote class="highlight">
-                <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-                <p><span lang="es">Habilité cargar el año contable completo de un cliente real y que sus libros PLE de SUNAT pasaran el validador <strong>al primer intento</strong>.</span><span lang="en">I enabled loading a real client’s full fiscal year and got its SUNAT PLE books through the validator <strong>on the first attempt</strong>.</span></p>
-              </blockquote>
-              <ul class="stats"><li><strong data-count>34</strong><span lang="es">tablas migradas</span><span lang="en">tables migrated</span></li><li><strong data-count>455</strong><span lang="es">consultas revisadas</span><span lang="en">queries reviewed</span></li><li><strong data-count>45</strong><span lang="es">pantallas auditadas</span><span lang="en">screens audited</span></li></ul>
-              <ul class="chips" aria-label="Stack"><li><i class="ti ti--python" aria-hidden="true"></i>Python</li><li><i class="ti ti--fastapi" aria-hidden="true"></i>FastAPI</li><li><i class="ti ti--sqlalchemy" aria-hidden="true"></i>SQLAlchemy 2</li><li><i class="ti ti--postgresql" aria-hidden="true"></i>PostgreSQL</li><li><i class="ti ti--alembic" aria-hidden="true"></i>Alembic</li><li><i class="ti ti--pytest" aria-hidden="true"></i>Pytest</li></ul>
-              <details class="dash__case">
-                <summary><span class="dash__open"><span lang="es">Abrir caso</span><span lang="en">Open case</span> →</span><span class="dash__close"><span lang="es">Cerrar caso</span><span lang="en">Close case</span> ↑</span></summary>
-                <div class="tabs">
-                  <input type="radio" name="tabs-nexia" id="nexia-tab-1" checked />
-                  <input type="radio" name="tabs-nexia" id="nexia-tab-2" />
-                  <input type="radio" name="tabs-nexia" id="nexia-tab-3" />
-                  <div class="tabs__bar"><label for="nexia-tab-1"><span lang="es">Resumen</span><span lang="en">Summary</span></label><label for="nexia-tab-2"><span lang="es">Arquitectura</span><span lang="en">Architecture</span></label><label for="nexia-tab-3"><span lang="es">Detalle</span><span lang="en">Details</span></label></div>
-                  <div class="tabs__panel tabs__panel--1">
-                    <dl class="facts">
-                      <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">NEX.IA es un ERP multiempresa para pymes peruanas. Cada cliente llega con su contabilidad en Excel y necesita reportes que cumplan la normativa, sin errores.</span><span lang="en">NEX.IA is a multi-company ERP for Peruvian small businesses. Each client arrives with their accounting in Excel and needs compliant reports, without errors.</span></dd></div>
-                      <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Carga validada entera en dry-run, transaccional e idempotente, y libros PLE 5.1, 5.3, 6.1, 8.1 y 14.1 (R.S. 108-2020) aprobados a la primera.</span><span lang="en">A load fully validated in dry-run, transactional and idempotent, and PLE books 5.1, 5.3, 6.1, 8.1 and 14.1 (R.S. 108-2020) approved first time.</span></dd></div>
-                    </dl>
-                  </div>
-                  <div class="tabs__panel tabs__panel--2">
-                    <div class="arch" role="region" aria-label="Flujo interactivo de NEX.IA / NEX.IA interactive flow">
-                      <input type="radio" name="arch-nexia" id="nexia-step-1" checked />
-                      <input type="radio" name="arch-nexia" id="nexia-step-2" />
-                      <input type="radio" name="arch-nexia" id="nexia-step-3" />
-                      <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar mi parte:</span><span lang="en">Click any highlighted step to inspect my part:</span></p>
-                      <div class="arch__steps">
-                        <span class="arch__node"><span lang="es">Excel SUNAT</span><span lang="en">SUNAT Excel</span></span>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="nexia-step-1"><span lang="es">validación dry-run</span><span lang="en">dry-run validation</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="nexia-step-2"><span lang="es">carga idempotente</span><span lang="en">idempotent load</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <span class="arch__node">PostgreSQL</span>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="nexia-step-3"><span lang="es">libros PLE</span><span lang="en">PLE books</span></label>
-                      </div>
-                      <div class="arch__detail arch__detail--1">
-                        <p><span lang="es"><strong>Validación dry-run:</strong> analiza todo el año contable antes de escribir en base de datos. Detecta cuentas inexistentes, descuadres de debe/haber y notas sin factura sin dejar datos parciales.</span><span lang="en"><strong>Dry-run validation:</strong> checks the entire fiscal year before writing to the database. Catches missing accounts, debit/credit mismatches and orphan credit notes with zero partial writes.</span></p>
-                      </div>
-                      <div class="arch__detail arch__detail--2">
-                        <p><span lang="es"><strong>Carga idempotente:</strong> persiste el lote completo en una sola transacción con clave natural. Si el cliente reintenta el mismo Excel, el estado final es idéntico y nunca duplica asientos.</span><span lang="en"><strong>Idempotent load:</strong> persists the full batch in a single transaction keyed by natural keys. Re-uploading the same Excel produces the exact same state and never duplicates entries.</span></p>
-                      </div>
-                      <div class="arch__detail arch__detail--3">
-                        <p><span lang="es"><strong>Libros PLE SUNAT:</strong> genera los formatos 5.1, 5.3, 6.1, 8.1 y 14.1 (R.S. 108-2020) con reglas fiscales cubiertas por 1.143 tests, logrando validación aprobada al primer intento.</span><span lang="en"><strong>SUNAT PLE books:</strong> exports formats 5.1, 5.3, 6.1, 8.1 and 14.1 (R.S. 108-2020) backed by 1,143 tests, passing the official validator on the first attempt.</span></p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="tabs__panel tabs__panel--3">
-                      <ul><li><span lang="es">Cerré la brecha de esquema con migraciones Alembic: 34 tablas con PK, FK e índices (134 en total).</span><span lang="en">Closed the schema gap with Alembic migrations: 34 tables with PKs, FKs and indexes (134 in total).</span></li><li><span lang="es">Modelé casos borde multiempresa (notas sin factura, diferencia de cambio USD) con tests de integración, junto a la contadora y el jefe contable.</span><span lang="en">Modeled multi-company edge cases (notes without an invoice, USD exchange differences) with integration tests, together with the accountant and the head accountant.</span></li><li><span lang="es">Endurecí el login (CWE-20, límite de bcrypt, campos desconocidos) y recorrí 45 pantallas y 455 consultas para eliminar errores 500 y fallos silenciosos.</span><span lang="en">Hardened the login (CWE-20, bcrypt limit, unknown fields) and walked 45 screens and 455 queries to remove 500 errors and silent failures.</span></li><li><span lang="es">Diseñé y revisé cada cambio antes de llegar a producción —usando agentes de IA (Claude, Cursor) para acelerar la implementación— sobre una suite de 1.143 tests y PRs atómicos sin regresiones.</span><span lang="en">Designed and reviewed every change before production—using AI agents (Claude, Cursor) to speed up implementation—backed by a 1,143-test suite and atomic PRs with zero regressions.</span></li></ul>
-                    <p><a href="nota-carga-contable.html"><span lang="es">Leer la nota técnica</span><span lang="en">Read the technical note</span></a></p>
-                  </div>
-                </div>
-              </details>
-            </article>
-            <article class="project dash" id="fnl" data-kind="prod">
-              <header class="dash__head">
-                <span class="dash__num">02</span>
-                <img class="company-logo" src="/src/assets/logos/ruiz.jpg" alt="Ruiz Santamaría &amp; Asociados" width="48" height="48" loading="lazy" decoding="async" />
-                <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">FNL · Ruiz Santamaría</p><span class="dash__status"><span lang="es">Entregado · 7 meses</span><span lang="en">Shipped · 7 months</span></span></div>
-                  <h3>Functional Neuro Lab</h3>
-                  <p class="project__meta"><span lang="es">Ruiz Santamaría &amp; Asociados · Software Developer Intern · marzo a septiembre de 2026 (7 meses)</span><span lang="en">Ruiz Santamaría &amp; Asociados · Software Developer Intern · March to September 2026 (7 months)</span></p>
-                </div>
-              </header>
-              <div class="dash__quote">
-                <div class="dash__kpi">
-                  <p class="dash__label"><span lang="es">Carga del dashboard</span><span lang="en">Dashboard load</span></p>
-                  <p class="dash__value"><span lang="es">0,1 s</span><span lang="en">0.1s</span></p>
-                  <p class="dash__delta">▼ <span lang="es">98 % frente a 5 s</span><span lang="en">98% vs 5s</span></p>
-                </div>
-                <figure class="dash__chart">
-                  <svg class="viz-line" viewBox="0 0 220 90" role="img" aria-label="Latencia de 5 s a 0,1 s / Latency from 5s to 0.1s">
-                    <path class="viz-line__area" d="M10 16 H90 L130 74 H210 V84 H10 Z" />
-                    <path class="viz-line__path" d="M10 16 H90 L130 74 H210" pathLength="1" />
-                    <circle class="viz-line__dot" cx="10" cy="16" r="3.5" /><circle class="viz-line__dot" cx="210" cy="74" r="3.5" />
-                    <text x="10" y="10">5 s</text><text x="210" y="66" text-anchor="end">0,1 s</text>
-                  </svg>
-                  <figcaption><span lang="es">Antes: JOIN en cada petición · Después: ETL nocturno</span><span lang="en">Before: JOINs on every request · After: nightly ETL</span></figcaption>
-                </figure>
-              </div>
-              <blockquote class="highlight">
-                <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-                <p><span lang="es">Bajé la carga de los dashboards de <strong>5 s a 0,1 s (98 %)</strong> sacando el cálculo de la petición.</span><span lang="en">I cut dashboard load time from <strong>5s to 0.1s (98%)</strong> by moving the computation out of the request.</span></p>
-              </blockquote>
-              <ul class="stats"><li><strong><span lang="es">5 s → 0,1 s</span><span lang="en">5s → 0.1s</span></strong><span lang="es">antes → después</span><span lang="en">before → after</span></li><li><strong data-count>2</strong><span lang="es">tablas de agregación</span><span lang="en">aggregation tables</span></li><li><strong>ETL</strong><span lang="es">nocturno, fuera de la petición</span><span lang="en">nightly, off the request</span></li></ul>
-              <ul class="chips" aria-label="Stack"><li><i class="ti ti--python" aria-hidden="true"></i>Python</li><li><i class="ti ti--fastapi" aria-hidden="true"></i>FastAPI</li><li><i class="ti ti--postgresql" aria-hidden="true"></i>PostgreSQL</li><li><i class="ti ti--etl" aria-hidden="true"></i>ETL</li><li><i class="ti ti--amazons3" aria-hidden="true"></i>AWS S3</li></ul>
-              <details class="dash__case">
-                <summary><span class="dash__open"><span lang="es">Abrir caso</span><span lang="en">Open case</span> →</span><span class="dash__close"><span lang="es">Cerrar caso</span><span lang="en">Close case</span> ↑</span></summary>
-                <div class="tabs">
-                  <input type="radio" name="tabs-fnl" id="fnl-tab-1" checked />
-                  <input type="radio" name="tabs-fnl" id="fnl-tab-2" />
-                  <input type="radio" name="tabs-fnl" id="fnl-tab-3" />
-                  <div class="tabs__bar"><label for="fnl-tab-1"><span lang="es">Resumen</span><span lang="en">Summary</span></label><label for="fnl-tab-2"><span lang="es">Arquitectura</span><span lang="en">Architecture</span></label><label for="fnl-tab-3"><span lang="es">Detalle</span><span lang="en">Details</span></label></div>
-                  <div class="tabs__panel tabs__panel--1">
-                    <dl class="facts">
-                      <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Una plataforma en producción para analizar el estrés laboral recalculaba sus métricas diarias y semanales con varios JOIN en cada petición.</span><span lang="en">A production platform for workplace-stress analysis recomputed its daily and weekly metrics with multi-JOIN queries on every request.</span></dd></div>
-                      <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un ETL nocturno llena tablas de agregación diaria y semanal; la API solo las lee. Cada petición pasó a ser barata y predecible.</span><span lang="en">A nightly ETL fills daily and weekly aggregation tables; the API only reads them. Every request became cheap and predictable.</span></dd></div>
-                    </dl>
-                  </div>
-                  <div class="tabs__panel tabs__panel--2">
-                    <figure class="compare compare--compact">
-                      <div class="compare__toggle">
-                        <input type="radio" name="compare-fnl" id="before-fnl" checked /><label for="before-fnl"><span lang="es">Antes (5 s)</span><span lang="en">Before (5s)</span></label>
-                        <input type="radio" name="compare-fnl" id="after-fnl" /><label for="after-fnl"><span lang="es">Después (0,1 s)</span><span lang="en">After (0.1s)</span></label>
-                      </div>
-                      <p class="compare__path compare__path--before"><span lang="es">Dashboard → API FastAPI → <b>PostgreSQL: varios JOIN en cada petición</b></span><span lang="en">Dashboard → FastAPI API → <b>PostgreSQL: multi-JOIN on every request</b></span></p>
-                      <p class="compare__path compare__path--after"><span lang="es">Dashboard → API FastAPI → <b>tablas de agregación ya calculadas</b></span><span lang="en">Dashboard → FastAPI API → <b>precomputed aggregation tables</b></span></p>
-                      <p class="compare__offline"><span lang="es">Fuera de la petición: ETL nocturno → llena las tablas diarias y semanales</span><span lang="en">Off the request path: nightly ETL → fills daily and weekly tables</span></p>
-                      <div class="compare__track" aria-hidden="true"><span class="compare__dot"></span></div>
-                      <div class="compare__timing"><span class="compare__bar"></span><strong class="compare__time compare__time--before"><span lang="es">5 s</span><span lang="en">5s</span></strong><strong class="compare__time compare__time--after"><span lang="es">0,1 s</span><span lang="en">0.1s</span></strong></div>
-                      <figcaption><span lang="es">Alterna entre Antes y Después para comparar el tiempo de respuesta de una petición.</span><span lang="en">Toggle Before and After to compare a single request’s response time.</span></figcaption>
-                    </figure>
-                  </div>
-                  <div class="tabs__panel tabs__panel--3">
-                      <ul><li><span lang="es">Endpoints REST con FastAPI y PostgreSQL con la lógica de negocio de la plataforma en producción.</span><span lang="en">REST endpoints with FastAPI and PostgreSQL carrying the production platform’s business logic.</span></li><li><span lang="es">Assets de la aplicación publicados en Amazon S3 e integrados desde los servicios.</span><span lang="en">Application assets published on Amazon S3 and served from the services.</span></li></ul>
-                    <p><a href="nota-dashboards-5s.html"><span lang="es">Leer la nota técnica</span><span lang="en">Read the technical note</span></a></p>
-                  </div>
-                </div>
-              </details>
-            </article>
-            <article class="project dash" id="michi-teach" data-kind="hack">
-              <header class="dash__head">
-                <span class="dash__num">03</span>
-                <span class="dash__mono" aria-hidden="true">MT</span>
-                <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">MICHI · The Next Craft</p><span class="dash__status"><span lang="es">Hackathon · ganador</span><span lang="en">Hackathon · winner</span></span></div>
-                  <h3>Michi Teach</h3>
-                  <p class="project__meta"><span lang="es">The Next Craft Hackathon · equipo · 1.er lugar Perú, 2.º LATAM</span><span lang="en">The Next Craft Hackathon · team · 1st place Peru, 2nd LATAM</span></p>
-                </div>
-              </header>
-              <div class="dash__quote">
-                <div class="dash__kpi">
-                  <p class="dash__label">The Next Craft Hackathon</p>
-                  <p class="dash__value"><span lang="es">1.º Perú</span><span lang="en">1st Peru</span></p>
-                  <p class="dash__delta">▲ <span lang="es">2.º en LATAM</span><span lang="en">2nd in LATAM</span></p>
-                </div>
-                <figure class="dash__chart">
-                  <ol class="viz-podium" aria-label="Ranking">
-                    <li style="--h: 100%"><b><span lang="es">1.º</span><span lang="en">1st</span></b><span>Arequipa</span></li>
-                    <li style="--h: 100%"><b><span lang="es">1.º</span><span lang="en">1st</span></b><span><span lang="es">Perú</span><span lang="en">Peru</span></span></li>
-                    <li style="--h: 72%"><b><span lang="es">2.º</span><span lang="en">2nd</span></b><span>LATAM</span></li>
-                  </ol>
-                  <figcaption><span lang="es">Puesto por ronda del hackathon</span><span lang="en">Placement per hackathon round</span></figcaption>
-                </figure>
-              </div>
-              <blockquote class="highlight">
-                <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-                <p><span lang="es">Construí el cliente de escritorio en Rust/Tauri del proyecto que ganó el <strong>1.er lugar en Perú y el 2.º en LATAM</strong>.</span><span lang="en">I built the Rust/Tauri desktop client of the project that won <strong>1st place in Peru and 2nd in LATAM</strong>.</span></p>
-              </blockquote>
-              <ul class="stats"><li><strong>Rust</strong><span lang="es">cliente nativo</span><span lang="en">native client</span></li><li><strong>CI</strong><span lang="es">Windows en GitHub Actions</span><span lang="en">Windows on GitHub Actions</span></li><li><strong>RAG</strong><span lang="es">+ visión sobre la pantalla</span><span lang="en">+ vision over the screen</span></li></ul>
-              <ul class="chips" aria-label="Stack"><li><i class="ti ti--rust" aria-hidden="true"></i>Rust</li><li><i class="ti ti--tauri" aria-hidden="true"></i>Tauri</li><li><i class="ti ti--convex" aria-hidden="true"></i>Convex</li><li><i class="ti ti--openai" aria-hidden="true"></i>OpenAI</li><li><i class="ti ti--rag" aria-hidden="true"></i>RAG</li></ul>
-              <details class="dash__case">
-                <summary><span class="dash__open"><span lang="es">Abrir caso</span><span lang="en">Open case</span> →</span><span class="dash__close"><span lang="es">Cerrar caso</span><span lang="en">Close case</span> ↑</span></summary>
-                <div class="tabs">
-                  <input type="radio" name="tabs-michi-teach" id="michi-teach-tab-1" checked />
-                  <input type="radio" name="tabs-michi-teach" id="michi-teach-tab-2" />
-                  <input type="radio" name="tabs-michi-teach" id="michi-teach-tab-3" />
-                  <div class="tabs__bar"><label for="michi-teach-tab-1"><span lang="es">Resumen</span><span lang="en">Summary</span></label><label for="michi-teach-tab-2"><span lang="es">Arquitectura</span><span lang="en">Architecture</span></label><label for="michi-teach-tab-3"><span lang="es">Detalle</span><span lang="en">Details</span></label></div>
-                  <div class="tabs__panel tabs__panel--1">
-                    <dl class="facts">
-                      <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Aprender software profesional obliga a salir de la app a buscar tutoriales que ya no coinciden con la interfaz.</span><span lang="en">Learning professional software means leaving the app to find tutorials that no longer match the interface.</span></dd></div>
-                      <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un tutor que reconoce la herramienta en pantalla y responde con RAG sobre documentación oficial, sin sacarte de tu flujo.</span><span lang="en">A tutor that recognizes the tool on screen and answers with RAG over official documentation, without breaking your flow.</span></dd></div>
-                    </dl>
-                    <figure class="figure figure--portrait">
-                      <div class="figure__frame"><img src="/src/assets/previews/michi-teach.webp" alt="Vista de Michi Teach" width="487" height="709" loading="lazy" decoding="async" /></div>
-                      <figcaption><span lang="es"><strong>Fig. 1</strong> — Michi Teach, la ventana flotante del tutor.</span><span lang="en"><strong>Fig. 1</strong> — Michi Teach, the tutor’s floating window.</span></figcaption>
-                    </figure>
-                  </div>
-                  <div class="tabs__panel tabs__panel--2">
-                    <section class="howto" aria-label="Cómo funciona / How it works">
-                      <p class="howto__title"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></p>
-                      <ol class="howto__steps">
-                        <li><span class="howto__num">01</span><strong><span lang="es">Pregunta</span><span lang="en">Ask</span></strong><span><span lang="es">Describes lo que quieres lograr en lenguaje natural.</span><span lang="en">You describe what you want to achieve in plain language.</span></span></li>
-                        <li><span class="howto__num">02</span><strong><span lang="es">Comprende</span><span lang="en">Understand</span></strong><span><span lang="es">Michi interpreta tu pantalla y recupera contexto confiable.</span><span lang="en">Michi reads your screen and retrieves reliable context.</span></span></li>
-                        <li><span class="howto__num">03</span><strong><span lang="es">Aprende</span><span lang="en">Learn</span></strong><span><span lang="es">Recibes una guía corta, una referencia visual y apoyo por voz.</span><span lang="en">You get a short guide, a visual pointer and voice support.</span></span></li>
-                      </ol>
-                    </section>
-                    <section class="built" aria-label="Cómo está construido / How it is built">
-                      <p class="howto__title"><span lang="es">Cómo está construido</span><span lang="en">How it is built</span></p>
-                      <ul class="built__grid">
-                        <li class="built__tile built__tile--core">
-                          <span class="built__tag"><span lang="es">Núcleo</span><span lang="en">Core</span></span>
-                          <strong>Convex</strong>
-                          <span><span lang="es">Recibe la pregunta y la captura, coordina la IA, guarda el historial y devuelve la guía en tiempo real.</span><span lang="en">Receives the question and the capture, coordinates the AI, stores the history and returns the guide in real time.</span></span>
-                          <span class="built__subs"><span><span lang="es">Estado en tiempo real</span><span lang="en">Real-time state</span></span><span><span lang="es">Orquestación</span><span lang="en">Orchestration</span></span><span><span lang="es">Memoria de sesiones</span><span lang="en">Session memory</span></span></span>
-                        </li>
-                        <li class="built__tile built__tile--mine">
-                          <span class="built__tag"><span lang="es">Mi parte</span><span lang="en">My part</span></span>
-                          <strong>Tauri + Rust</strong>
-                          <span><span lang="es">Captura la ventana activa de forma nativa, rápida y ligera.</span><span lang="en">Captures the active window natively, fast and lightweight.</span></span>
-                        </li>
-                        <li class="built__tile">
-                          <span class="built__tag">UI</span>
-                          <strong>Vite</strong>
-                          <span><span lang="es">La interfaz que acompaña al usuario.</span><span lang="en">The interface that guides the user.</span></span>
-                        </li>
-                        <li class="built__tile">
-                          <span class="built__tag"><span lang="es">Visión</span><span lang="en">Vision</span></span>
-                          <strong>Vision AI</strong>
-                          <span><span lang="es">Interpreta la pantalla y localiza el control relevante.</span><span lang="en">Reads the screen and locates the relevant control.</span></span>
-                        </li>
-                        <li class="built__tile">
-                          <span class="built__tag"><span lang="es">Contexto</span><span lang="en">Context</span></span>
-                          <strong>RAG + Tavily</strong>
-                          <span><span lang="es">Respalda cada explicación con documentación actual.</span><span lang="en">Backs every answer with up-to-date documentation.</span></span>
-                        </li>
-                      </ul>
-                    </section>
-                    <div class="arch" role="region" aria-label="Flujo interactivo de Michi Teach / Michi Teach interactive flow">
-                      <input type="radio" name="arch-michi" id="michi-step-1" checked />
-                      <input type="radio" name="arch-michi" id="michi-step-2" />
-                      <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar mi parte:</span><span lang="en">Click any highlighted step to inspect my part:</span></p>
-                      <div class="arch__steps">
-                        <span class="arch__node"><span lang="es">Pantalla</span><span lang="en">Screen</span></span>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="michi-step-1"><span lang="es">cliente Rust/Tauri</span><span lang="en">Rust/Tauri client</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="michi-step-2"><span lang="es">sesión por cuenta</span><span lang="en">per-account session</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <span class="arch__node">Convex</span>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <span class="arch__node">OpenAI + RAG</span>
-                      </div>
-                      <div class="arch__detail arch__detail--1">
-                        <p><span lang="es"><strong>Cliente Rust/Tauri:</strong> la ventana flotante del tutor, que reconoce la herramienta en pantalla y responde sin sacarte de tu flujo.</span><span lang="en"><strong>Rust/Tauri client:</strong> the tutor’s floating window, which recognizes the tool on screen and answers without breaking your flow.</span></p>
-                      </div>
-                      <div class="arch__detail arch__detail--2">
-                        <p><span lang="es"><strong>Sesión por cuenta:</strong> conecta el cliente al backend Convex del equipo con conversaciones aisladas por usuario.</span><span lang="en"><strong>Per-account session:</strong> connects the client to the team’s Convex backend with conversations isolated per user.</span></p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="tabs__panel tabs__panel--3">
-                      <ul><li><span lang="es">Conecté el cliente al backend Convex del equipo con sesión por cuenta y conversaciones aisladas.</span><span lang="en">Connected the client to the team’s Convex backend with per-account sessions and isolated conversations.</span></li></ul>
-                    <p><a href="https://michi-teach.vercel.app/"><span lang="es">Sitio del proyecto</span><span lang="en">Project site</span></a> · <a href="https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/0wex/michi-teach"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
-                  </div>
-                </div>
-              </details>
-            </article>
-            <article class="project dash" id="incloudy" data-kind="hack">
-              <header class="dash__head">
-                <span class="dash__num">04</span>
-                <span class="dash__mono" aria-hidden="true">IN</span>
-                <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">INCL · Realtime Hackathon</p><span class="dash__status"><span lang="es">Hackathon</span><span lang="en">Hackathon</span></span></div>
-                  <h3>incloudy</h3>
-                  <p class="project__meta"><span lang="es">Realtime Hackathon 2026 · equipo · backend</span><span lang="en">Realtime Hackathon 2026 · team · backend</span></p>
-                </div>
-              </header>
-              <div class="dash__quote">
-                <div class="dash__kpi">
-                  <p class="dash__label"><span lang="es">Webhooks auditados</span><span lang="en">Audited webhooks</span></p>
-                  <p class="dash__value dash__value--sm">HMAC-SHA256</p>
-                  <p class="dash__delta">● <span lang="es">cada evento firmado en MongoDB</span><span lang="en">every event signed in MongoDB</span></p>
-                </div>
-                <figure class="dash__chart">
-                  <ul class="viz-seats" aria-label="5 profesionales por sala / 5 professionals per room"><li></li><li></li><li></li><li></li><li></li></ul>
-                  <figcaption><span lang="es">Hasta <b>5</b> profesionales por sala privada</span><span lang="en">Up to <b>5</b> professionals per private room</span></figcaption>
-                </figure>
-              </div>
-              <blockquote class="highlight">
-                <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-                <p><span lang="es">Construí el backend en tiempo real: credenciales de Portal con <strong>acceso mínimo por caso</strong> y webhooks firmados con <strong>HMAC-SHA256</strong> que auditan cada evento en MongoDB.</span><span lang="en">I built the real-time backend: Portal credentials with <strong>least-privilege access per case</strong> and <strong>HMAC-SHA256</strong> signed webhooks that audit every event in MongoDB.</span></p>
-              </blockquote>
-              <ul class="stats"><li><strong>JWT</strong><span lang="es">+ bcrypt en la API</span><span lang="en">+ bcrypt in the API</span></li><li><strong>REST</strong><span lang="es">FastAPI + MongoDB</span><span lang="en">FastAPI + MongoDB</span></li><li><strong><span lang="es">Tiempo real</span><span lang="en">Real time</span></strong><span lang="es">presencia y mensajes</span><span lang="en">presence and messages</span></li></ul>
-              <ul class="chips" aria-label="Stack"><li><i class="ti ti--python" aria-hidden="true"></i>Python</li><li><i class="ti ti--fastapi" aria-hidden="true"></i>FastAPI</li><li><i class="ti ti--mongodb" aria-hidden="true"></i>MongoDB</li><li>Portal SDK</li><li><i class="ti ti--googlegemini" aria-hidden="true"></i>Gemini</li></ul>
-              <details class="dash__case">
-                <summary><span class="dash__open"><span lang="es">Abrir caso</span><span lang="en">Open case</span> →</span><span class="dash__close"><span lang="es">Cerrar caso</span><span lang="en">Close case</span> ↑</span></summary>
-                <div class="tabs">
-                  <input type="radio" name="tabs-incloudy" id="incloudy-tab-1" checked />
-                  <input type="radio" name="tabs-incloudy" id="incloudy-tab-2" />
-                  <input type="radio" name="tabs-incloudy" id="incloudy-tab-3" />
-                  <div class="tabs__bar"><label for="incloudy-tab-1"><span lang="es">Resumen</span><span lang="en">Summary</span></label><label for="incloudy-tab-2"><span lang="es">Arquitectura</span><span lang="en">Architecture</span></label><label for="incloudy-tab-3"><span lang="es">Detalle</span><span lang="en">Details</span></label></div>
-                  <div class="tabs__panel tabs__panel--1">
-                    <dl class="facts">
-                      <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">El seguimiento de estudiantes con necesidades educativas especiales se reparte en notas y correos sueltos, y el equipo pierde contexto.</span><span lang="en">Support for students with special educational needs is scattered across notes and emails, and the team loses context.</span></dd></div>
-                      <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Salas privadas por caso para hasta cinco profesionales, con presencia y mensajes en tiempo real, y un historial auditable.</span><span lang="en">Private rooms per case for up to five professionals, with real-time presence and messages, and an auditable history.</span></dd></div>
-                    </dl>
-                    <figure class="figure">
-                      <div class="figure__frame"><img src="/src/assets/previews/incloudy.webp" alt="Vista de incloudy" width="1200" height="614" loading="lazy" decoding="async" /></div>
-                      <figcaption><span lang="es"><strong>Fig. 2</strong> — incloudy: el recorrido pedagógico de un caso. La interfaz es del equipo; el backend, mío.</span><span lang="en"><strong>Fig. 2</strong> — incloudy: a case’s learning journey. The interface is the team’s; the backend is mine.</span></figcaption>
-                    </figure>
-                  </div>
-                  <div class="tabs__panel tabs__panel--2">
-                    <div class="arch" role="region" aria-label="Flujo interactivo de incloudy / incloudy interactive flow">
-                      <input type="radio" name="arch-incloudy" id="incloudy-step-1" checked />
-                      <input type="radio" name="arch-incloudy" id="incloudy-step-2" />
-                      <input type="radio" name="arch-incloudy" id="incloudy-step-3" />
-                      <input type="radio" name="arch-incloudy" id="incloudy-step-4" />
-                      <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar el backend:</span><span lang="en">Click any highlighted step to inspect the backend:</span></p>
-                      <div class="arch__steps">
-                        <span class="arch__node"><span lang="es">Cliente React</span><span lang="en">React client</span></span>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="incloudy-step-1"><span lang="es">API FastAPI + JWT</span><span lang="en">FastAPI API + JWT</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="incloudy-step-2"><span lang="es">credenciales Portal</span><span lang="en">Portal credentials</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="incloudy-step-3"><span lang="es">webhooks HMAC</span><span lang="en">HMAC webhooks</span></label>
-                        <span class="arch__arrow" aria-hidden="true">→</span>
-                        <label class="arch__btn" for="incloudy-step-4">MongoDB</label>
-                      </div>
-                      <div class="arch__detail arch__detail--1">
-                        <p><span lang="es"><strong>API FastAPI + JWT:</strong> gestiona cuentas con contraseñas en bcrypt y valida permisos por rol antes de exponer cualquier sala de un estudiante.</span><span lang="en"><strong>FastAPI API + JWT:</strong> handles accounts with bcrypt hashes and enforces role checks before exposing any student case room.</span></p>
-                      </div>
-                      <div class="arch__detail arch__detail--2">
-                        <p><span lang="es"><strong>Credenciales Portal (acceso mínimo):</strong> emite tokens efímeros acotados solo a la sala del caso asignado; ningún cliente recibe llaves globales.</span><span lang="en"><strong>Portal credentials (least privilege):</strong> issues short-lived tokens scoped strictly to the assigned case room; no client ever sees global keys.</span></p>
-                      </div>
-                      <div class="arch__detail arch__detail--3">
-                        <p><span lang="es"><strong>Webhooks HMAC-SHA256:</strong> cada evento entrante de presencia o mensaje verifica su firma criptográfica antes de aceptarse, evitando payloads falsificados.</span><span lang="en"><strong>HMAC-SHA256 webhooks:</strong> every incoming presence or message event has its cryptographic signature verified before processing, rejecting spoofed payloads.</span></p>
-                      </div>
-                      <div class="arch__detail arch__detail--4">
-                        <p><span lang="es"><strong>Auditoría en MongoDB:</strong> registra la línea de tiempo completa de intervenciones y mensajes por caso para trazabilidad del equipo pedagógico.</span><span lang="en"><strong>MongoDB audit log:</strong> stores the full timeline of interventions and messages per case so the support team keeps traceable history.</span></p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="tabs__panel tabs__panel--3">
-                      <ul><li><span lang="es">API REST con FastAPI y MongoDB, autenticación con JWT y bcrypt.</span><span lang="en">REST API with FastAPI and MongoDB, authentication with JWT and bcrypt.</span></li></ul>
-                    <p><a href="https://lnkd.in/p/dgagjf4A"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/realtime-hackaton-2026/incloudy"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
-                  </div>
-                </div>
-              </details>
-            </article>
+        <p class="lede"><span lang="es">En cada uno, primero mi mayor aporte; después el problema, el resultado y el resto de lo que hice. En el esquema, en negrita, mi parte.</span><span lang="en">For each one, my biggest contribution first; then the problem, the result and the rest of what I did. In the diagram, my part is in bold.</span></p>
+        <nav class="pgrid" aria-label="Proyectos / Projects">
+          <a class="pcard" href="#nexia">
+            <span class="pcard__kicker"><span lang="es">Trabajo aplicado</span><span lang="en">Applied work</span></span>
+            <span class="pcard__name">NEX.IA</span>
+            <strong class="pcard__metric"><span lang="es"><span data-count>1.143</span> tests</span><span lang="en"><span data-count>1,143</span> tests</span></strong>
+            <span class="pcard__desc"><span lang="es">ERP contable; libros PLE SUNAT aprobados a la primera.</span><span lang="en">Accounting ERP; SUNAT PLE books approved first try.</span></span>
+            <span class="pcard__go" aria-hidden="true">→</span>
+          </a>
+          <a class="pcard" href="#fnl">
+            <span class="pcard__kicker"><span lang="es">Trabajo aplicado</span><span lang="en">Applied work</span></span>
+            <span class="pcard__name">Functional Neuro Lab</span>
+            <strong class="pcard__metric"><span lang="es">−<span data-count>98</span> %</span><span lang="en">−<span data-count>98</span>%</span></strong>
+            <span class="pcard__desc"><span lang="es">Dashboards de 5 s a 0,1 s con un ETL nocturno.</span><span lang="en">Dashboards from 5s to 0.1s with a nightly ETL.</span></span>
+            <span class="pcard__go" aria-hidden="true">→</span>
+          </a>
+          <a class="pcard" href="#michi-teach">
+            <span class="pcard__kicker"><span lang="es">En equipo</span><span lang="en">Team</span></span>
+            <span class="pcard__name">Michi Teach</span>
+            <strong class="pcard__metric"><span lang="es">1.º Perú · 2.º LATAM</span><span lang="en">1st Peru · 2nd LATAM</span></strong>
+            <span class="pcard__desc"><span lang="es">Cliente de escritorio en Rust/Tauri para un tutor con RAG.</span><span lang="en">Rust/Tauri desktop client for a RAG tutor.</span></span>
+            <span class="pcard__go" aria-hidden="true">→</span>
+          </a>
+          <a class="pcard" href="#incloudy">
+            <span class="pcard__kicker"><span lang="es">En equipo</span><span lang="en">Team</span></span>
+            <span class="pcard__name">incloudy</span>
+            <strong class="pcard__metric">HMAC-SHA256</strong>
+            <span class="pcard__desc"><span lang="es">Backend en tiempo real con webhooks firmados y auditados.</span><span lang="en">Real-time backend with signed, audited webhooks.</span></span>
+            <span class="pcard__go" aria-hidden="true">→</span>
+          </a>
+        </nav>
+        <h2 id="trabajo"><span lang="es">Trabajo aplicado</span><span lang="en">Applied work</span></h2>
+        <p><span lang="es">Software en producción, para empresas y clientes reales.</span><span lang="en">Production software, for real companies and clients.</span></p>
+        <article class="project" id="nexia">
+          <div class="project__head">
+            <img class="company-logo" src="/src/assets/logos/jmr.jpg" alt="JMR Consulting Association" width="48" height="48" loading="lazy" decoding="async" />
+            <div>
+              <h3>NEX.IA</h3>
+              <p class="project__meta"><span lang="es">JMR Consulting Association · Software Engineer (backend) · desde septiembre de 2026</span><span lang="en">JMR Consulting Association · Software Engineer (backend) · since September 2026</span></p>
+            </div>
           </div>
-        </div>
+          <blockquote class="highlight">
+            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
+            <p><span lang="es">Habilité cargar el año contable completo de un cliente real y que sus libros PLE de SUNAT pasaran el validador <strong>al primer intento</strong>.</span><span lang="en">I enabled loading a real client’s full fiscal year and got its SUNAT PLE books through the validator <strong>on the first attempt</strong>.</span></p>
+          </blockquote>
+          <ul class="stats"><li><strong><span lang="es" data-count>1.143</span><span lang="en" data-count>1,143</span></strong><span>tests</span></li><li><strong data-count>34</strong><span lang="es">tablas migradas</span><span lang="en">tables migrated</span></li><li><strong data-count>455</strong><span lang="es">consultas revisadas</span><span lang="en">queries reviewed</span></li><li><strong data-count>5</strong><span lang="es">libros PLE</span><span lang="en">PLE books</span></li></ul>
+          <dl class="facts">
+            <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">NEX.IA es un ERP multiempresa para pymes peruanas. Cada cliente llega con su contabilidad en Excel y necesita reportes que cumplan la normativa, sin errores.</span><span lang="en">NEX.IA is a multi-company ERP for Peruvian small businesses. Each client arrives with their accounting in Excel and needs compliant reports, without errors.</span></dd></div>
+            <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Carga validada entera en dry-run, transaccional e idempotente, y libros PLE 5.1, 5.3, 6.1, 8.1 y 14.1 (R.S. 108-2020) aprobados a la primera.</span><span lang="en">A load fully validated in dry-run, transactional and idempotent, and PLE books 5.1, 5.3, 6.1, 8.1 and 14.1 (R.S. 108-2020) approved first time.</span></dd></div>
+          </dl>
+          <ul class="chips" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>SQLAlchemy 2</li><li>PostgreSQL</li><li>Alembic</li><li>Pytest</li></ul>
+          <details class="more">
+            <summary><span lang="es">Ver más detalles</span><span lang="en">More details</span></summary>
+            <ul><li><span lang="es">Cerré la brecha de esquema con migraciones Alembic: 34 tablas con PK, FK e índices (134 en total).</span><span lang="en">Closed the schema gap with Alembic migrations: 34 tables with PKs, FKs and indexes (134 in total).</span></li><li><span lang="es">Modelé casos borde multiempresa (notas sin factura, diferencia de cambio USD) con tests de integración, junto a la contadora y el jefe contable.</span><span lang="en">Modeled multi-company edge cases (notes without an invoice, USD exchange differences) with integration tests, together with the accountant and the head accountant.</span></li><li><span lang="es">Endurecí el login (CWE-20, límite de bcrypt, campos desconocidos) y recorrí 45 pantallas y 455 consultas para eliminar errores 500 y fallos silenciosos.</span><span lang="en">Hardened the login (CWE-20, bcrypt limit, unknown fields) and walked 45 screens and 455 queries to remove 500 errors and silent failures.</span></li><li><span lang="es">Diseñé y revisé cada cambio antes de llegar a producción —usando agentes de IA (Claude, Cursor) para acelerar la implementación— sobre una suite de 1.143 tests y PRs atómicos sin regresiones.</span><span lang="en">Designed and reviewed every change before production—using AI agents (Claude, Cursor) to speed up implementation—backed by a 1,143-test suite and atomic PRs with zero regressions.</span></li></ul>
+          </details>
+          <div class="arch" role="region" aria-label="Flujo interactivo de NEX.IA / NEX.IA interactive flow">
+            <input type="radio" name="arch-nexia" id="nexia-step-1" checked />
+            <input type="radio" name="arch-nexia" id="nexia-step-2" />
+            <input type="radio" name="arch-nexia" id="nexia-step-3" />
+            <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar mi parte:</span><span lang="en">Click any highlighted step to inspect my part:</span></p>
+            <div class="arch__steps">
+              <span class="arch__node"><span lang="es">Excel SUNAT</span><span lang="en">SUNAT Excel</span></span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="nexia-step-1"><span lang="es">validación dry-run</span><span lang="en">dry-run validation</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="nexia-step-2"><span lang="es">carga idempotente</span><span lang="en">idempotent load</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <span class="arch__node">PostgreSQL</span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="nexia-step-3"><span lang="es">libros PLE</span><span lang="en">PLE books</span></label>
+            </div>
+            <div class="arch__detail arch__detail--1">
+              <p><span lang="es"><strong>Validación dry-run:</strong> analiza todo el año contable antes de escribir en base de datos. Detecta cuentas inexistentes, descuadres de debe/haber y notas sin factura sin dejar datos parciales.</span><span lang="en"><strong>Dry-run validation:</strong> checks the entire fiscal year before writing to the database. Catches missing accounts, debit/credit mismatches and orphan credit notes with zero partial writes.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--2">
+              <p><span lang="es"><strong>Carga idempotente:</strong> persiste el lote completo en una sola transacción con clave natural. Si el cliente reintenta el mismo Excel, el estado final es idéntico y nunca duplica asientos.</span><span lang="en"><strong>Idempotent load:</strong> persists the full batch in a single transaction keyed by natural keys. Re-uploading the same Excel produces the exact same state and never duplicates entries.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--3">
+              <p><span lang="es"><strong>Libros PLE SUNAT:</strong> genera los formatos 5.1, 5.3, 6.1, 8.1 y 14.1 (R.S. 108-2020) con reglas fiscales cubiertas por 1.143 tests, logrando validación aprobada al primer intento.</span><span lang="en"><strong>SUNAT PLE books:</strong> exports formats 5.1, 5.3, 6.1, 8.1 and 14.1 (R.S. 108-2020) backed by 1,143 tests, passing the official validator on the first attempt.</span></p>
+            </div>
+          </div>
+          <p><a href="nota-carga-contable.html"><span lang="es">Leer la nota técnica</span><span lang="en">Read the technical note</span></a></p>
+        </article>
+        <article class="project" id="fnl">
+          <div class="project__head">
+            <img class="company-logo" src="/src/assets/logos/ruiz.jpg" alt="Ruiz Santamaría &amp; Asociados" width="48" height="48" loading="lazy" decoding="async" />
+            <div>
+              <h3>Functional Neuro Lab</h3>
+              <p class="project__meta"><span lang="es">Ruiz Santamaría &amp; Asociados · Software Developer Intern · marzo a septiembre de 2026 (7 meses)</span><span lang="en">Ruiz Santamaría &amp; Asociados · Software Developer Intern · March to September 2026 (7 months)</span></p>
+            </div>
+          </div>
+          <blockquote class="highlight">
+            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
+            <p><span lang="es">Bajé la carga de los dashboards de <strong>5 s a 0,1 s (98 %)</strong> sacando el cálculo de la petición.</span><span lang="en">I cut dashboard load time from <strong>5s to 0.1s (98%)</strong> by moving the computation out of the request.</span></p>
+          </blockquote>
+          <ul class="stats"><li><strong><span lang="es">5 s → 0,1 s</span><span lang="en">5s → 0.1s</span></strong><span lang="es">por petición</span><span lang="en">per request</span></li><li><strong><span lang="es">−<span data-count>98</span> %</span><span lang="en">−<span data-count>98</span>%</span></strong><span lang="es">de latencia</span><span lang="en">latency</span></li><li><strong data-count>7</strong><span lang="es">meses de práctica</span><span lang="en">months as intern</span></li></ul>
+          <dl class="facts">
+            <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Una plataforma en producción para analizar el estrés laboral recalculaba sus métricas diarias y semanales con varios JOIN en cada petición.</span><span lang="en">A production platform for workplace-stress analysis recomputed its daily and weekly metrics with multi-JOIN queries on every request.</span></dd></div>
+            <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un ETL nocturno llena tablas de agregación diaria y semanal; la API solo las lee. Cada petición pasó a ser barata y predecible.</span><span lang="en">A nightly ETL fills daily and weekly aggregation tables; the API only reads them. Every request became cheap and predictable.</span></dd></div>
+          </dl>
+          <ul class="chips" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>ETL</li><li>AWS S3</li></ul>
+          <details class="more">
+            <summary><span lang="es">Ver más detalles</span><span lang="en">More details</span></summary>
+            <ul><li><span lang="es">Endpoints REST con FastAPI y PostgreSQL con la lógica de negocio de la plataforma en producción.</span><span lang="en">REST endpoints with FastAPI and PostgreSQL carrying the production platform’s business logic.</span></li><li><span lang="es">Assets de la aplicación publicados en Amazon S3 e integrados desde los servicios.</span><span lang="en">Application assets published on Amazon S3 and served from the services.</span></li></ul>
+          </details>
+          <figure class="compare compare--compact">
+            <div class="compare__toggle">
+              <input type="radio" name="compare-fnl" id="before-fnl" checked /><label for="before-fnl"><span lang="es">Antes (5 s)</span><span lang="en">Before (5s)</span></label>
+              <input type="radio" name="compare-fnl" id="after-fnl" /><label for="after-fnl"><span lang="es">Después (0,1 s)</span><span lang="en">After (0.1s)</span></label>
+            </div>
+            <p class="compare__path compare__path--before"><span lang="es">Dashboard → API FastAPI → <b>PostgreSQL: varios JOIN en cada petición</b></span><span lang="en">Dashboard → FastAPI API → <b>PostgreSQL: multi-JOIN on every request</b></span></p>
+            <p class="compare__path compare__path--after"><span lang="es">Dashboard → API FastAPI → <b>tablas de agregación ya calculadas</b></span><span lang="en">Dashboard → FastAPI API → <b>precomputed aggregation tables</b></span></p>
+            <p class="compare__offline"><span lang="es">Fuera de la petición: ETL nocturno → llena las tablas diarias y semanales</span><span lang="en">Off the request path: nightly ETL → fills daily and weekly tables</span></p>
+            <div class="compare__track" aria-hidden="true"><span class="compare__dot"></span></div>
+            <div class="compare__timing"><span class="compare__bar"></span><strong class="compare__time compare__time--before"><span lang="es">5 s</span><span lang="en">5s</span></strong><strong class="compare__time compare__time--after"><span lang="es">0,1 s</span><span lang="en">0.1s</span></strong></div>
+            <figcaption><span lang="es">Alterna entre Antes y Después para comparar el tiempo de respuesta de una petición.</span><span lang="en">Toggle Before and After to compare a single request’s response time.</span></figcaption>
+          </figure>
+          <p><a href="nota-dashboards-5s.html"><span lang="es">Leer la nota técnica</span><span lang="en">Read the technical note</span></a></p>
+        </article>
+        <h2 id="propios"><span lang="es">Proyectos en equipo</span><span lang="en">Team projects</span></h2>
+        <p><span lang="es">Hackathons en equipo donde asumí la arquitectura backend o el cliente nativo.</span><span lang="en">Team hackathons where I owned the backend architecture or the native client.</span></p>
+        <article class="project" id="michi-teach">
+          <h3>Michi Teach</h3>
+          <p class="project__meta"><span lang="es">The Next Craft Hackathon · equipo · 1.er lugar Perú, 2.º LATAM</span><span lang="en">The Next Craft Hackathon · team · 1st place Peru, 2nd LATAM</span></p>
+          <figure class="figure figure--portrait">
+            <div class="figure__frame"><img src="/src/assets/previews/michi-teach.webp" alt="Vista de Michi Teach" width="487" height="709" loading="lazy" decoding="async" /></div>
+            <figcaption><span lang="es"><strong>Fig. 1</strong> — Michi Teach, la ventana flotante del tutor.</span><span lang="en"><strong>Fig. 1</strong> — Michi Teach, the tutor’s floating window.</span></figcaption>
+          </figure>
+          <blockquote class="highlight">
+            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
+            <p><span lang="es">Construí el cliente de escritorio en Rust/Tauri del proyecto que ganó el <strong>1.er lugar en Perú y el 2.º en LATAM</strong>.</span><span lang="en">I built the Rust/Tauri desktop client of the project that won <strong>1st place in Peru and 2nd in LATAM</strong>.</span></p>
+          </blockquote>
+          <ul class="stats"><li><strong><span lang="es">1.º</span><span lang="en">1st</span></strong><span lang="es">Perú</span><span lang="en">Peru</span></li><li><strong><span lang="es">2.º</span><span lang="en">2nd</span></strong><span>LATAM</span></li><li><strong>Rust</strong><span lang="es">cliente nativo</span><span lang="en">native client</span></li></ul>
+          <dl class="facts">
+            <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Aprender software profesional obliga a salir de la app a buscar tutoriales que ya no coinciden con la interfaz.</span><span lang="en">Learning professional software means leaving the app to find tutorials that no longer match the interface.</span></dd></div>
+            <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un tutor que reconoce la herramienta en pantalla y responde con RAG sobre documentación oficial, sin sacarte de tu flujo.</span><span lang="en">A tutor that recognizes the tool on screen and answers with RAG over official documentation, without breaking your flow.</span></dd></div>
+          </dl>
+          <ul class="chips" aria-label="Stack"><li>Rust</li><li>Tauri</li><li>Convex</li><li>OpenAI</li><li>RAG</li></ul>
+          <details class="more">
+            <summary><span lang="es">Ver más detalles</span><span lang="en">More details</span></summary>
+            <ul><li><span lang="es">Conecté el cliente al backend Convex del equipo con sesión por cuenta y conversaciones aisladas.</span><span lang="en">Connected the client to the team’s Convex backend with per-account sessions and isolated conversations.</span></li></ul>
+          </details>
+          <section class="howto" aria-label="Cómo funciona / How it works">
+            <p class="howto__title"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></p>
+            <ol class="howto__steps">
+              <li><span class="howto__num">01</span><strong><span lang="es">Pregunta</span><span lang="en">Ask</span></strong><span><span lang="es">Describes lo que quieres lograr en lenguaje natural.</span><span lang="en">You describe what you want to achieve in plain language.</span></span></li>
+              <li><span class="howto__num">02</span><strong><span lang="es">Comprende</span><span lang="en">Understand</span></strong><span><span lang="es">Michi interpreta tu pantalla y recupera contexto confiable.</span><span lang="en">Michi reads your screen and retrieves reliable context.</span></span></li>
+              <li><span class="howto__num">03</span><strong><span lang="es">Aprende</span><span lang="en">Learn</span></strong><span><span lang="es">Recibes una guía corta, una referencia visual y apoyo por voz.</span><span lang="en">You get a short guide, a visual pointer and voice support.</span></span></li>
+            </ol>
+          </section>
+          <section class="built" aria-label="Cómo está construido / How it is built">
+            <p class="howto__title"><span lang="es">Cómo está construido</span><span lang="en">How it is built</span></p>
+            <ul class="built__grid">
+              <li class="built__tile built__tile--core">
+                <span class="built__tag"><span lang="es">Núcleo</span><span lang="en">Core</span></span>
+                <strong>Convex</strong>
+                <span><span lang="es">Recibe la pregunta y la captura, coordina la IA, guarda el historial y devuelve la guía en tiempo real.</span><span lang="en">Receives the question and the capture, coordinates the AI, stores the history and returns the guide in real time.</span></span>
+                <span class="built__subs"><span><span lang="es">Estado en tiempo real</span><span lang="en">Real-time state</span></span><span><span lang="es">Orquestación</span><span lang="en">Orchestration</span></span><span><span lang="es">Memoria de sesiones</span><span lang="en">Session memory</span></span></span>
+              </li>
+              <li class="built__tile built__tile--mine">
+                <span class="built__tag"><span lang="es">Mi parte</span><span lang="en">My part</span></span>
+                <strong>Tauri + Rust</strong>
+                <span><span lang="es">Captura la ventana activa de forma nativa, rápida y ligera.</span><span lang="en">Captures the active window natively, fast and lightweight.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag">UI</span>
+                <strong>Vite</strong>
+                <span><span lang="es">La interfaz que acompaña al usuario.</span><span lang="en">The interface that guides the user.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag"><span lang="es">Visión</span><span lang="en">Vision</span></span>
+                <strong>Vision AI</strong>
+                <span><span lang="es">Interpreta la pantalla y localiza el control relevante.</span><span lang="en">Reads the screen and locates the relevant control.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag"><span lang="es">Contexto</span><span lang="en">Context</span></span>
+                <strong>RAG + Tavily</strong>
+                <span><span lang="es">Respalda cada explicación con documentación actual.</span><span lang="en">Backs every answer with up-to-date documentation.</span></span>
+              </li>
+            </ul>
+          </section>
+          <div class="arch" role="region" aria-label="Flujo interactivo de Michi Teach / Michi Teach interactive flow">
+            <input type="radio" name="arch-michi" id="michi-step-1" checked />
+            <input type="radio" name="arch-michi" id="michi-step-2" />
+            <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar mi parte:</span><span lang="en">Click any highlighted step to inspect my part:</span></p>
+            <div class="arch__steps">
+              <span class="arch__node"><span lang="es">Pantalla</span><span lang="en">Screen</span></span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="michi-step-1"><span lang="es">cliente Rust/Tauri</span><span lang="en">Rust/Tauri client</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="michi-step-2"><span lang="es">sesión por cuenta</span><span lang="en">per-account session</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <span class="arch__node">Convex</span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <span class="arch__node">OpenAI + RAG</span>
+            </div>
+            <div class="arch__detail arch__detail--1">
+              <p><span lang="es"><strong>Cliente Rust/Tauri:</strong> la ventana flotante del tutor, que reconoce la herramienta en pantalla y responde sin sacarte de tu flujo.</span><span lang="en"><strong>Rust/Tauri client:</strong> the tutor’s floating window, which recognizes the tool on screen and answers without breaking your flow.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--2">
+              <p><span lang="es"><strong>Sesión por cuenta:</strong> conecta el cliente al backend Convex del equipo con conversaciones aisladas por usuario.</span><span lang="en"><strong>Per-account session:</strong> connects the client to the team’s Convex backend with conversations isolated per user.</span></p>
+            </div>
+          </div>
+          <p><a href="https://michi-teach.vercel.app/"><span lang="es">Sitio del proyecto</span><span lang="en">Project site</span></a> · <a href="https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/0wex/michi-teach"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
+        </article>
+        <article class="project" id="incloudy">
+          <h3>incloudy</h3>
+          <p class="project__meta"><span lang="es">Realtime Hackathon 2026 · equipo · backend</span><span lang="en">Realtime Hackathon 2026 · team · backend</span></p>
+          <figure class="figure">
+            <div class="figure__frame"><img src="/src/assets/previews/incloudy.webp" alt="Vista de incloudy" width="1200" height="614" loading="lazy" decoding="async" /></div>
+            <figcaption><span lang="es"><strong>Fig. 2</strong> — incloudy: el recorrido pedagógico de un caso. La interfaz es del equipo; el backend, mío.</span><span lang="en"><strong>Fig. 2</strong> — incloudy: a case’s learning journey. The interface is the team’s; the backend is mine.</span></figcaption>
+          </figure>
+          <blockquote class="highlight">
+            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
+            <p><span lang="es">Construí el backend en tiempo real: credenciales de Portal con <strong>acceso mínimo por caso</strong> y webhooks firmados con <strong>HMAC-SHA256</strong> que auditan cada evento en MongoDB.</span><span lang="en">I built the real-time backend: Portal credentials with <strong>least-privilege access per case</strong> and <strong>HMAC-SHA256</strong> signed webhooks that audit every event in MongoDB.</span></p>
+          </blockquote>
+          <ul class="stats"><li><strong data-count>5</strong><span lang="es">profesionales por sala, máx.</span><span lang="en">professionals per room, max</span></li><li><strong>HMAC</strong><span lang="es">webhooks firmados</span><span lang="en">signed webhooks</span></li><li><strong>JWT</strong><span lang="es">+ bcrypt en la API</span><span lang="en">+ bcrypt in the API</span></li></ul>
+          <dl class="facts">
+            <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">El seguimiento de estudiantes con necesidades educativas especiales se reparte en notas y correos sueltos, y el equipo pierde contexto.</span><span lang="en">Support for students with special educational needs is scattered across notes and emails, and the team loses context.</span></dd></div>
+            <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Salas privadas por caso para hasta cinco profesionales, con presencia y mensajes en tiempo real, y un historial auditable.</span><span lang="en">Private rooms per case for up to five professionals, with real-time presence and messages, and an auditable history.</span></dd></div>
+          </dl>
+          <ul class="chips" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>MongoDB</li><li>Portal SDK</li><li>Gemini</li></ul>
+          <details class="more">
+            <summary><span lang="es">Ver más detalles</span><span lang="en">More details</span></summary>
+            <ul><li><span lang="es">API REST con FastAPI y MongoDB, autenticación con JWT y bcrypt.</span><span lang="en">REST API with FastAPI and MongoDB, authentication with JWT and bcrypt.</span></li></ul>
+          </details>
+          <div class="arch" role="region" aria-label="Flujo interactivo de incloudy / incloudy interactive flow">
+            <input type="radio" name="arch-incloudy" id="incloudy-step-1" checked />
+            <input type="radio" name="arch-incloudy" id="incloudy-step-2" />
+            <input type="radio" name="arch-incloudy" id="incloudy-step-3" />
+            <input type="radio" name="arch-incloudy" id="incloudy-step-4" />
+            <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar el backend:</span><span lang="en">Click any highlighted step to inspect the backend:</span></p>
+            <div class="arch__steps">
+              <span class="arch__node"><span lang="es">Cliente React</span><span lang="en">React client</span></span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="incloudy-step-1"><span lang="es">API FastAPI + JWT</span><span lang="en">FastAPI API + JWT</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="incloudy-step-2"><span lang="es">credenciales Portal</span><span lang="en">Portal credentials</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="incloudy-step-3"><span lang="es">webhooks HMAC</span><span lang="en">HMAC webhooks</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="incloudy-step-4">MongoDB</label>
+            </div>
+            <div class="arch__detail arch__detail--1">
+              <p><span lang="es"><strong>API FastAPI + JWT:</strong> gestiona cuentas con contraseñas en bcrypt y valida permisos por rol antes de exponer cualquier sala de un estudiante.</span><span lang="en"><strong>FastAPI API + JWT:</strong> handles accounts with bcrypt hashes and enforces role checks before exposing any student case room.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--2">
+              <p><span lang="es"><strong>Credenciales Portal (acceso mínimo):</strong> emite tokens efímeros acotados solo a la sala del caso asignado; ningún cliente recibe llaves globales.</span><span lang="en"><strong>Portal credentials (least privilege):</strong> issues short-lived tokens scoped strictly to the assigned case room; no client ever sees global keys.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--3">
+              <p><span lang="es"><strong>Webhooks HMAC-SHA256:</strong> cada evento entrante de presencia o mensaje verifica su firma criptográfica antes de aceptarse, evitando payloads falsificados.</span><span lang="en"><strong>HMAC-SHA256 webhooks:</strong> every incoming presence or message event has its cryptographic signature verified before processing, rejecting spoofed payloads.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--4">
+              <p><span lang="es"><strong>Auditoría en MongoDB:</strong> registra la línea de tiempo completa de intervenciones y mensajes por caso para trazabilidad del equipo pedagógico.</span><span lang="en"><strong>MongoDB audit log:</strong> stores the full timeline of interventions and messages per case so the support team keeps traceable history.</span></p>
+            </div>
+          </div>
+          <p><a href="https://lnkd.in/p/dgagjf4A"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/realtime-hackaton-2026/incloudy"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></p>
+        </article>
       </main>
       <footer>
         <div class="footer__info">
