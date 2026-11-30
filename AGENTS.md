@@ -30,7 +30,11 @@ Todos desde `portafolio-cristh/`:
 - Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
 - `portafolio-cristh/src/styles.css`: todos los estilos. Arriba están la paleta, la escala tipográfica y los componentes.
 - `portafolio-cristh/src/main.js`: todo el JS. Cada bloque comprueba que su elemento exista antes de activarse.
-- `portafolio-cristh/src/assets/`: `logos/` (empresas y hackathons), `previews/` (capturas y el GIF del gato), `stack/` (iconos SVG) y `cristhian.webp`.
+- `portafolio-cristh/src/assets/`: una carpeta por sección donde se usa cada archivo.
+  - `sobre-mi/`: retrato y fotos del carrusel de Sobre mí (programas y eventos, JPG ≤ 1100 px).
+  - `proyectos/logos/`: logos de empresas y hackathons (carrusel de la home, índice y detalle de proyectos).
+  - `proyectos/capturas/`: capturas de los proyectos y el GIF del gato de Michi Teach.
+  - `stack/`: iconos SVG de la sección Stack.
 - `blog/notes/{spanish,english}/*.md` y `blog/post/{spanish,english}/*.md`: versiones Markdown de cada artículo, separadas por idioma.
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.
 
@@ -41,6 +45,7 @@ Todos desde `portafolio-cristh/`:
 - **Escala tipográfica:** usa siempre `--fs-xs`, `--fs-sm`, `--fs-base`, `--fs-md`, `--fs-lg` y `--fs-xl`. No pongas `font-size` sueltos. Solo los textos de gran formato tienen tamaño propio: titular del hero, cifras grandes, «Let's improve.» y títulos de página.
 - **Botones y etiquetas:** las acciones son botones blancos sólidos (`.pill`), y los enlaces llevan `→`. Las etiquetas de tipo son icono + texto (`.slide__kind`: maletín para «Trabajo», personas para «Proyecto en equipo»). No uses bordes blancos finos de 1 px en cápsulas: se pixelan.
 - **Barra superior:** en escritorio, el nombre a la izquierda («Cristhian Nunoncca» en blanco y «Kuriaki» en gris) y, a la derecha, el menú y el botón de idioma sobre cristal oscuro. En móvil (`≤ 700px`), solo el nombre, la cápsula «Menú» (abre el menú a pantalla completa) y el globo de idioma.
+- **Carruseles con barra:** los proyectos y los momentos de Sobre mí usan el mismo componente (`.slider[data-duration]` + `.slider__pages` dentro de la imagen); el de momentos lleva una línea de contexto bajo cada foto.
 - **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla; los carruseles del stack sí se pausan con el mouse.
 - **Móvil:** nada puede desbordar horizontalmente (`docScrollW === innerWidth`). En las tarjetas del carrusel, los diagramas completos se sustituyen por `.mflow` (3 pasos grandes) y la cifra va en una sola línea.
 
