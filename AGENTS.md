@@ -30,11 +30,12 @@ Todos desde `portafolio-cristh/`:
 - Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
 - `portafolio-cristh/src/styles.css`: todos los estilos. Arriba están la paleta, la escala tipográfica y los componentes.
 - `portafolio-cristh/src/main.js`: todo el JS. Cada bloque comprueba que su elemento exista antes de activarse.
-- `portafolio-cristh/src/assets/`: una carpeta por sección donde se usa cada archivo.
+- `portafolio-cristh/src/assets/`: una carpeta por sección donde se usa cada archivo; todas las imágenes en WebP y los iconos en SVG.
   - `sobre-mi/`: retrato y fotos del carrusel de Sobre mí (programas y eventos, WebP ≤ 1100 px).
   - `proyectos/logos/`: logos de empresas y hackathons (carrusel de la home, índice y detalle de proyectos).
   - `proyectos/capturas/`: capturas de los proyectos y el GIF del gato de Michi Teach.
   - `stack/`: iconos SVG de la sección Stack.
+- `portafolio-cristh/public/compartir/og-image.png`: imagen de vista previa al compartir el enlace (PNG a propósito: LinkedIn y WhatsApp no siempre muestran WebP).
 - `blog/notes/{spanish,english}/*.md` y `blog/post/{spanish,english}/*.md`: versiones Markdown de cada artículo, separadas por idioma.
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.
 
