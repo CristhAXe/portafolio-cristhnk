@@ -1,5 +1,6 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-const whenVisible = (el, onChange, threshold = 0) => new IntersectionObserver(([entry]) => onChange(entry.isIntersecting), { threshold }).observe(el)
+const whenVisible = (el, onChange, threshold = 0) =>
+  new IntersectionObserver(([entry]) => onChange(entry.isIntersecting && entry.intersectionRatio >= threshold), { threshold }).observe(el)
 
 // Idioma: comparte la clave con la versión clásica.
 document.getElementById('lang-toggle').addEventListener('click', () => {
@@ -113,10 +114,10 @@ for (const slider of document.querySelectorAll('.slider[data-duration]')) {
     if (!reducedMotion) page.addEventListener('animationend', () => show(current + 1))
   })
 
-  // Sigue corriendo con el mouse encima; solo avanza mientras su sección está en pantalla
-  // (la de Sobre mí, cuando al menos un tercio de la sección se ve).
-  const area = slider.closest('.about') ?? slider
-  whenVisible(area, (visible) => slider.classList.toggle('is-paused', reducedMotion || !visible), area === slider ? 0 : 0.3)
+  // Sigue corriendo con el mouse encima; solo avanza mientras se ve
+  // (las fotos de Sobre mí, cuando al menos el 40 % de la foto está en pantalla).
+  const threshold = slider.classList.contains('gallery') ? 0.4 : 0
+  whenVisible(slider, (visible) => slider.classList.toggle('is-paused', reducedMotion || !visible), threshold)
 
   // Píldora "Ver proyecto" que sigue al cursor (solo en el carrusel de proyectos).
   const stage = slider.querySelector('.slider__stage')
