@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Implementé el ETL nocturno, las tablas de agregación y los endpoints REST que las leen." />
+    <meta name="description" content="Endpoints REST, un ETL nocturno que bajó los dashboards de 5 s a 0,1 s y assets en Amazon S3." />
     <meta property="og:title" content="Cristhian Nunoncca — Software Engineer · Backend + IA + Cloud" />
     <meta property="og:description" content="Mejoras continuas en producción: un ERP contable con 1.143 tests y dashboards de 5 s a 0,1 s." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/compartir/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <title>Functional Neuro Lab — Cristhian Nunoncca Kuriaki</title>
@@ -46,7 +46,7 @@
       <div class="slider pd__hero">
         <div class="slide is-active">
           <div class="slide__visual slide__visual--logo" style="--tint: #0f6fa8" aria-hidden="true">
-                  <div class="company"><img class="company__logo" src="/src/assets/logos/ruiz.jpg" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
+                  <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/ruiz.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
                   <p class="company-note"><span lang="es">Plataforma en producción que analiza el estrés laboral.</span><span lang="en">Production platform that analyzes workplace stress.</span></p>
                   <p class="big-metric big-metric--side big-metric--compact">−98%<small><span lang="es">menos latencia</span><span lang="en">less latency</span><span lang="es">en los dashboards</span><span lang="en">across dashboards</span></small></p>
                   <ol class="mflow"><li>5 s</li><li><span lang="es">ETL nocturno</span><span lang="en">nightly ETL</span></li><li><span lang="es">0,1 s</span><span lang="en">0.1s</span></li></ol>
@@ -96,7 +96,7 @@
         </aside>
         <div class="pd__body prose">
           <blockquote class="highlight">
-            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
+            <p class="highlight__label"><span lang="es">Logro destacado</span><span lang="en">Key achievement</span></p>
             <p><span lang="es">Bajé la carga de los dashboards de <strong>5 s a 0,1 s (98 %)</strong> sacando el cálculo de la petición.</span><span lang="en">I cut dashboard load time from <strong>5s to 0.1s (98%)</strong> by moving the computation out of the request.</span></p>
           </blockquote>
           <ul class="stats"><li><strong><span lang="es">5 s → 0,1 s</span><span lang="en">5s → 0.1s</span></strong><span lang="es">por petición</span><span lang="en">per request</span></li><li><strong><span lang="es">−<span>98</span> %</span><span lang="en">−<span>98</span>%</span></strong><span lang="es">de latencia</span><span lang="en">latency</span></li><li><strong>7</strong><span lang="es">meses de práctica</span><span lang="en">months as intern</span></li></ul>
@@ -104,8 +104,8 @@
             <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Una plataforma en producción para analizar el estrés laboral recalculaba sus métricas diarias y semanales con varios JOIN en cada petición.</span><span lang="en">A production platform for workplace-stress analysis recomputed its daily and weekly metrics with multi-JOIN queries on every request.</span></dd></div>
             <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un ETL nocturno llena tablas de agregación diaria y semanal; la API solo las lee. Cada petición pasó a ser barata y predecible.</span><span lang="en">A nightly ETL fills daily and weekly aggregation tables; the API only reads them. Every request became cheap and predictable.</span></dd></div>
           </dl>
-          <section class="pd__did"><h2><span lang="es">Lo que hice</span><span lang="en">What I did</span></h2>
-            <ul><li><span lang="es">Endpoints REST con FastAPI y PostgreSQL con la lógica de negocio de la plataforma en producción.</span><span lang="en">REST endpoints with FastAPI and PostgreSQL carrying the production platform’s business logic.</span></li><li><span lang="es">Assets de la aplicación publicados en Amazon S3 e integrados desde los servicios.</span><span lang="en">Application assets published on Amazon S3 and served from the services.</span></li></ul>
+          <section class="pd__did"><h2><span lang="es">Responsabilidades y logros</span><span lang="en">Responsibilities &amp; achievements</span></h2>
+            <ul><li><span lang="es">Desarrollé endpoints REST con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</span><span lang="en">Built REST endpoints with FastAPI and PostgreSQL, carrying the business logic of the production platform.</span></li><li><span lang="es">Reduje en un 98 % el tiempo de carga de los dashboards, de 5 a 0,1 segundos, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</span><span lang="en">Cut dashboard load time by 98%, from 5 to 0.1 seconds, with daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</span></li><li><span lang="es">Organicé y publiqué los assets de la aplicación en Amazon S3, integrando su acceso desde los servicios y componentes del sistema.</span><span lang="en">Organized and published the application assets on Amazon S3, wiring their access from the system’s services and components.</span></li></ul>
           </section>
           <figure class="compare compare--compact">
             <div class="compare__toggle">

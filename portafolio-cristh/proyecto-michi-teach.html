@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Implementé el cliente nativo que captura la pantalla y la sesión por cuenta con Convex." />
+    <meta name="description" content="Refactoricé la UI y construí la app multiplataforma con Tauri, Rust y GitHub Actions." />
     <meta property="og:title" content="Cristhian Nunoncca — Software Engineer · Backend + IA + Cloud" />
     <meta property="og:description" content="Mejoras continuas en producción: un ERP contable con 1.143 tests y dashboards de 5 s a 0,1 s." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/compartir/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <title>Michi Teach — Cristhian Nunoncca Kuriaki</title>
@@ -46,10 +46,10 @@
       <div class="slider pd__hero">
         <div class="slide is-active">
           <div class="slide__visual slide__visual--logo slide__visual--michi" style="--tint: #6f7f6c" aria-hidden="true">
-                  <div class="company"><img class="company__logo" src="/src/assets/logos/the-next-craft.avif" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
+                  <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/the-next-craft.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
                   <p class="company-note"><span lang="es">Competencia latinoamericana de Crafter Station en 5 ciudades.</span><span lang="en">Crafter Station’s Latin American competition across 5 cities.</span></p>
                   <p class="big-metric big-metric--side"><span lang="es">1.º</span><span lang="en">1st</span><small><span lang="es">Lugar en Arequipa y Perú</span><span lang="en">Place in Arequipa &amp; Peru</span><span lang="es">2.º en LATAM</span><span lang="en">2nd in LATAM</span></small></p>
-                  <figure class="michi-shot"><img class="michi-shot__img" src="/src/assets/previews/michi-teach.webp" alt="" width="487" height="709" loading="lazy" decoding="async" /><span class="michi-shot__scan"></span><span class="michi-shot__ping"></span><img class="michi-shot__cat" src="/src/assets/previews/michi-cat.gif" alt="" width="200" height="175" loading="lazy" decoding="async" /></figure>
+                  <figure class="michi-shot"><img class="michi-shot__img" src="/src/assets/proyectos/capturas/michi-teach.webp" alt="" width="487" height="709" loading="lazy" decoding="async" /><span class="michi-shot__scan"></span><span class="michi-shot__ping"></span><img class="michi-shot__cat" src="/src/assets/proyectos/capturas/michi-cat.webp" alt="" width="200" height="175" loading="lazy" decoding="async" /></figure>
                   <ol class="mflow"><li><span lang="es">Pantalla</span><span lang="en">Screen</span></li><li>Rust · RAG</li><li><span lang="es">Guía ✓</span><span lang="en">Guide ✓</span></li></ol>
                   <svg class="fx" viewBox="0 0 600 300" fill="none">
                     <g class="an" style="--a:pop"><rect class="node" x="0" y="20" width="210" height="160" rx="10"/><path class="wire" d="M0 44H210"/><circle class="dot" cx="16" cy="32" r="3"/><circle class="dot" cx="28" cy="32" r="3"/><rect class="ghost" x="16" y="60" width="90" height="10" rx="3"/><rect class="ghost" x="16" y="80" width="140" height="10" rx="3"/><rect class="ghost" x="16" y="100" width="70" height="10" rx="3"/><rect class="ghost" x="120" y="124" width="70" height="40" rx="6"/></g>
@@ -77,28 +77,28 @@
         <aside class="pd__aside">
           <dl>
             <div><dt>Hackathon</dt><dd>The Next Craft Hackathon · Crafter Station</dd></div>
-            <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Cliente de escritorio Rust/Tauri</span><span lang="en">Rust/Tauri desktop client</span></dd></div>
+            <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">UI, app Tauri/Rust y CI</span><span lang="en">UI, Tauri/Rust app and CI</span></dd></div>
             <div><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">1.º Perú · 2.º LATAM</span><span lang="en">1st Peru · 2nd LATAM</span></dd></div>
-            <div><dt>Stack</dt><dd><ul class="pd__chips"><li>Rust</li><li>Tauri</li><li>Convex</li><li>OpenAI</li><li>RAG</li></ul></dd></div>
+            <div><dt>Stack</dt><dd><ul class="pd__chips"><li>Rust</li><li>Tauri</li><li>Vite</li><li>GitHub Actions</li></ul></dd></div>
             <div><dt><span lang="es">Enlaces</span><span lang="en">Links</span></dt><dd class="pd__links"><a href="https://michi-teach.vercel.app/"><span lang="es">Sitio del proyecto</span><span lang="en">Project site</span></a> · <a href="https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/0wex/michi-teach"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></dd></div>
           </dl>
         </aside>
         <div class="pd__body prose">
-          <figure class="figure figure--portrait">
-            <div class="figure__frame"><img src="/src/assets/previews/michi-teach.webp" alt="Vista de Michi Teach" width="487" height="709" loading="lazy" decoding="async" /></div>
-            <figcaption><span lang="es"><strong>Fig. 1</strong> — Michi Teach, la ventana flotante del tutor.</span><span lang="en"><strong>Fig. 1</strong> — Michi Teach, the tutor’s floating window.</span></figcaption>
+          <figure class="figure">
+            <div class="figure__frame"><img src="/src/assets/proyectos/capturas/michi-hackathon.webp" alt="Collage de The Next Craft Hackathon: el salón al inicio, la presentación de Órbita, la entrega final y el correo del 2.º puesto / The Next Craft Hackathon collage: the room at the start, the Órbita talk, the final delivery and the 2nd-place email" width="1071" height="1100" loading="lazy" decoding="async" /></div>
+            <figcaption><span lang="es">Empezamos en un salón de la Universidad Católica de Santa María, en Arequipa, y terminamos como <strong>1.er lugar en el Perú y 2.º a nivel general</strong>, con un premio de USD 500 otorgado por Convex.</span><span lang="en">We started in a classroom at Universidad Católica de Santa María, in Arequipa, and finished <strong>1st in Peru and 2nd overall</strong>, with a USD 500 prize awarded by Convex.</span></figcaption>
           </figure>
           <blockquote class="highlight">
             <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
-            <p><span lang="es">Construí el cliente de escritorio en Rust/Tauri del proyecto que ganó el <strong>1.er lugar en Perú y el 2.º en LATAM</strong>.</span><span lang="en">I built the Rust/Tauri desktop client of the project that won <strong>1st place in Peru and 2nd in LATAM</strong>.</span></p>
+            <p><span lang="es">Refactoricé la UI y construí la app <strong>multiplataforma con Tauri y Rust</strong>, en el proyecto que ganó el <strong>1.er lugar en Perú y el 2.º en LATAM</strong>.</span><span lang="en">I refactored the UI and built the <strong>cross-platform app with Tauri and Rust</strong>, in the project that won <strong>1st place in Peru and 2nd in LATAM</strong>.</span></p>
           </blockquote>
-          <ul class="stats"><li><strong><span lang="es">1.º</span><span lang="en">1st</span></strong><span lang="es">Perú</span><span lang="en">Peru</span></li><li><strong><span lang="es">2.º</span><span lang="en">2nd</span></strong><span>LATAM</span></li><li><strong>Rust</strong><span lang="es">cliente nativo</span><span lang="en">native client</span></li></ul>
+          <ul class="stats"><li><strong><span lang="es">1.º</span><span lang="en">1st</span></strong><span lang="es">Perú</span><span lang="en">Peru</span></li><li><strong><span lang="es">2.º</span><span lang="en">2nd</span></strong><span>LATAM</span></li><li><strong>Rust</strong><span lang="es">app multiplataforma</span><span lang="en">cross-platform app</span></li></ul>
           <dl class="facts">
             <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Aprender software profesional obliga a salir de la app a buscar tutoriales que ya no coinciden con la interfaz.</span><span lang="en">Learning professional software means leaving the app to find tutorials that no longer match the interface.</span></dd></div>
             <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un tutor que reconoce la herramienta en pantalla y responde con RAG sobre documentación oficial, sin sacarte de tu flujo.</span><span lang="en">A tutor that recognizes the tool on screen and answers with RAG over official documentation, without breaking your flow.</span></dd></div>
           </dl>
           <section class="pd__did"><h2><span lang="es">Lo que hice</span><span lang="en">What I did</span></h2>
-            <ul><li><span lang="es">Conecté el cliente al backend Convex del equipo con sesión por cuenta y conversaciones aisladas.</span><span lang="en">Connected the client to the team’s Convex backend with per-account sessions and isolated conversations.</span></li></ul>
+            <ul><li><span lang="es">Hice un refactor de la UI: la ventana flotante del tutor y sus flujos.</span><span lang="en">Refactored the UI: the tutor’s floating window and its flows.</span></li><li><span lang="es">Formateé la entrada y la salida de texto del chat, con una experiencia parecida a interfaces como ChatGPT.</span><span lang="en">Formatted the chat’s text input and output, with an experience similar to interfaces like ChatGPT.</span></li><li><span lang="es">Construí la app de escritorio multiplataforma con Tauri y Rust, con captura nativa de la ventana activa.</span><span lang="en">Built the cross-platform desktop app with Tauri and Rust, with native capture of the active window.</span></li><li><span lang="es">Automaticé el build de la app con GitHub Actions.</span><span lang="en">Automated the app build with GitHub Actions.</span></li></ul>
           </section>
           <section class="howto" aria-label="Cómo funciona / How it works">
             <p class="howto__title"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></p>
@@ -118,11 +118,11 @@
                 <span class="built__subs"><span><span lang="es">Estado en tiempo real</span><span lang="en">Real-time state</span></span><span><span lang="es">Orquestación</span><span lang="en">Orchestration</span></span><span><span lang="es">Memoria de sesiones</span><span lang="en">Session memory</span></span></span>
               </li>
               <li class="built__tile built__tile--mine">
-                <span class="built__tag"><span lang="es">Mi parte</span><span lang="en">My part</span></span>
+                <span class="built__tag"><span lang="es">App de escritorio</span><span lang="en">Desktop app</span></span>
                 <strong>Tauri + Rust</strong>
-                <span><span lang="es">Captura la ventana activa de forma nativa, rápida y ligera.</span><span lang="en">Captures the active window natively, fast and lightweight.</span></span>
+                <span><span lang="es">App multiplataforma que captura la ventana activa de forma nativa, rápida y ligera.</span><span lang="en">Cross-platform app that captures the active window natively, fast and lightweight.</span></span>
               </li>
-              <li class="built__tile">
+              <li class="built__tile built__tile--mine">
                 <span class="built__tag">UI</span>
                 <strong>Vite</strong>
                 <span><span lang="es">La interfaz que acompaña al usuario.</span><span lang="en">The interface that guides the user.</span></span>
@@ -142,13 +142,13 @@
           <div class="arch" role="region" aria-label="Flujo interactivo de Michi Teach / Michi Teach interactive flow">
             <input type="radio" name="arch-michi" id="michi-step-1" checked />
             <input type="radio" name="arch-michi" id="michi-step-2" />
-            <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar mi parte:</span><span lang="en">Click any highlighted step to inspect my part:</span></p>
+            <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para ver cómo funciona:</span><span lang="en">Click any highlighted step to see how it works:</span></p>
             <div class="arch__steps">
               <span class="arch__node"><span lang="es">Pantalla</span><span lang="en">Screen</span></span>
               <span class="arch__arrow" aria-hidden="true">→</span>
               <label class="arch__btn" for="michi-step-1"><span lang="es">cliente Rust/Tauri</span><span lang="en">Rust/Tauri client</span></label>
               <span class="arch__arrow" aria-hidden="true">→</span>
-              <label class="arch__btn" for="michi-step-2"><span lang="es">sesión por cuenta</span><span lang="en">per-account session</span></label>
+              <label class="arch__btn" for="michi-step-2"><span lang="es">chat</span><span lang="en">chat</span></label>
               <span class="arch__arrow" aria-hidden="true">→</span>
               <span class="arch__node">Convex</span>
               <span class="arch__arrow" aria-hidden="true">→</span>
@@ -158,7 +158,7 @@
               <p><span lang="es"><strong>Cliente Rust/Tauri:</strong> la ventana flotante del tutor, que reconoce la herramienta en pantalla y responde sin sacarte de tu flujo.</span><span lang="en"><strong>Rust/Tauri client:</strong> the tutor’s floating window, which recognizes the tool on screen and answers without breaking your flow.</span></p>
             </div>
             <div class="arch__detail arch__detail--2">
-              <p><span lang="es"><strong>Sesión por cuenta:</strong> conecta el cliente al backend Convex del equipo con conversaciones aisladas por usuario.</span><span lang="en"><strong>Per-account session:</strong> connects the client to the team’s Convex backend with conversations isolated per user.</span></p>
+              <p><span lang="es"><strong>Chat:</strong> entrada y salida de texto con formato, al estilo de interfaces como ChatGPT.</span><span lang="en"><strong>Chat:</strong> formatted text input and output, in the style of interfaces like ChatGPT.</span></p>
             </div>
           </div>
         </div>

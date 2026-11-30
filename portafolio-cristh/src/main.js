@@ -1,5 +1,5 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-const whenVisible = (el, onChange) => new IntersectionObserver(([entry]) => onChange(entry.isIntersecting)).observe(el)
+const whenVisible = (el, onChange, threshold = 0) => new IntersectionObserver(([entry]) => onChange(entry.isIntersecting), { threshold }).observe(el)
 
 // Idioma: comparte la clave con la versión clásica.
 document.getElementById('lang-toggle').addEventListener('click', () => {
@@ -91,9 +91,8 @@ if (log) {
   }
 }
 
-// Proyectos: autoplay; cuando la barra del número activo se llena, pasa al siguiente.
-const slider = document.querySelector('.slider[data-duration]')
-if (slider) {
+// Carruseles con autoplay (proyectos y momentos): cuando la barra del slide activo se llena, pasa al siguiente.
+for (const slider of document.querySelectorAll('.slider[data-duration]')) {
   const slides = [...slider.querySelectorAll('.slide')]
   const pages = [...slider.querySelectorAll('.page')]
   let current = 0
@@ -114,17 +113,21 @@ if (slider) {
     if (!reducedMotion) page.addEventListener('animationend', () => show(current + 1))
   })
 
-  // Sigue corriendo con el mouse encima; solo se pausa fuera de pantalla.
-  whenVisible(slider, (visible) => slider.classList.toggle('is-paused', reducedMotion || !visible))
+  // Sigue corriendo con el mouse encima; solo avanza mientras su sección está en pantalla
+  // (la de Sobre mí, cuando al menos un tercio de la sección se ve).
+  const area = slider.closest('.about') ?? slider
+  whenVisible(area, (visible) => slider.classList.toggle('is-paused', reducedMotion || !visible), area === slider ? 0 : 0.3)
 
-  // Píldora "Ver proyecto" que sigue al cursor sobre el slide.
+  // Píldora "Ver proyecto" que sigue al cursor (solo en el carrusel de proyectos).
   const stage = slider.querySelector('.slider__stage')
   const cursorPill = stage.querySelector('.cursor-pill')
-  stage.addEventListener('pointermove', (event) => {
-    const rect = stage.getBoundingClientRect()
-    cursorPill.style.setProperty('--x', `${event.clientX - rect.left}px`)
-    cursorPill.style.setProperty('--y', `${event.clientY - rect.top}px`)
-  })
+  if (cursorPill) {
+    stage.addEventListener('pointermove', (event) => {
+      const rect = stage.getBoundingClientRect()
+      cursorPill.style.setProperty('--x', `${event.clientX - rect.left}px`)
+      cursorPill.style.setProperty('--y', `${event.clientY - rect.top}px`)
+    })
+  }
 }
 
 // Stack: duplica cada fila para que el carrusel gire sin cortes; la copia no es enfocable.
