@@ -40,19 +40,43 @@
         <p class="lede"><span lang="es">Cada tarjeta muestra la cifra clave y mi mayor aporte; abre el caso para ver el problema, la arquitectura y el detalle.</span><span lang="en">Each card shows the key figure and my biggest contribution; open the case for the problem, the architecture and the details.</span></p>
         <div class="marquee ticker" aria-label="Cifras clave / Key figures"><ul class="marquee__track"><li><a href="#nexia"><b>NEXIA</b><span class="ticker__arrow">▲</span><span lang="es">1.143 tests</span><span lang="en">1,143 tests</span></a></li><li><a href="#nexia"><b>NEXIA</b><span class="ticker__arrow">▲</span><span lang="es">5/5 PLE</span><span lang="en">5/5 PLE</span></a></li><li><a href="#fnl"><b>FNL</b><span class="ticker__arrow">▼</span><span lang="es">98 % latencia</span><span lang="en">98% latency</span></a></li><li><a href="#fnl"><b>FNL</b><span class="ticker__arrow">●</span><span lang="es">0,1 s por petición</span><span lang="en">0.1s per request</span></a></li><li><a href="#michi-teach"><b>MICHI</b><span class="ticker__arrow">▲</span><span lang="es">1.º Perú</span><span lang="en">1st Peru</span></a></li><li><a href="#michi-teach"><b>MICHI</b><span class="ticker__arrow">▲</span><span lang="es">2.º LATAM</span><span lang="en">2nd LATAM</span></a></li><li><a href="#incloudy"><b>INCL</b><span class="ticker__arrow">●</span>HMAC-SHA256</a></li><li><a href="#incloudy"><b>INCL</b><span class="ticker__arrow">●</span><span lang="es">5 por sala</span><span lang="en">5 per room</span></a></li></ul></div>
         <div class="board">
+          <input type="radio" name="board-view" id="view-panel" checked />
+          <input type="radio" name="board-view" id="view-list" />
           <input type="radio" name="board-filter" id="filter-all" checked />
           <input type="radio" name="board-filter" id="filter-prod" />
           <input type="radio" name="board-filter" id="filter-hack" />
-          <div class="board__filters"><label for="filter-all"><span lang="es">Todos</span><span lang="en">All</span></label><label for="filter-prod"><span lang="es">En producción</span><span lang="en">In production</span></label><label for="filter-hack">Hackathon</label></div>
+          <div class="board__toolbar">
+            <div class="board__filters"><label for="filter-all"><span lang="es">Todos</span><span lang="en">All</span></label><label for="filter-prod"><span lang="es">En producción</span><span lang="en">In production</span></label><label for="filter-hack">Hackathon</label></div>
+            <div class="board__views"><label for="view-panel"><span lang="es">Panel</span><span lang="en">Panel</span></label><label for="view-list"><span lang="es">Lista</span><span lang="en">List</span></label></div>
+          </div>
+          <ol class="plist">
+            <li class="plist__row" data-kind="prod">
+              <a href="#nexia"><span class="plist__num">01</span><span class="plist__client">JMR Consulting</span><span class="plist__title"><b>NEX.IA</b> · <span lang="es">ERP contable multiempresa</span><span lang="en">multi-company accounting ERP</span></span><span class="plist__tags"><span lang="es">Backend · Datos · SUNAT</span><span lang="en">Backend · Data · SUNAT</span></span><span class="plist__go" aria-hidden="true">→</span></a>
+              <div class="plist__preview" aria-hidden="true"><p class="dash__label"><span lang="es">Tests en la suite</span><span lang="en">Tests in the suite</span></p><p class="plist__value"><span lang="es">1.143</span><span lang="en">1,143</span></p><p class="dash__delta">▲ <span lang="es">5/5 libros PLE a la primera</span><span lang="en">5/5 PLE books first try</span></p></div>
+            </li>
+            <li class="plist__row" data-kind="prod">
+              <a href="#fnl"><span class="plist__num">02</span><span class="plist__client">Ruiz Santamaría &amp; Asociados</span><span class="plist__title"><b>Functional Neuro Lab</b> · <span lang="es">dashboards de 5 s a 0,1 s</span><span lang="en">dashboards from 5s to 0.1s</span></span><span class="plist__tags"><span lang="es">Rendimiento · ETL · AWS</span><span lang="en">Performance · ETL · AWS</span></span><span class="plist__go" aria-hidden="true">→</span></a>
+              <div class="plist__preview" aria-hidden="true"><p class="dash__label"><span lang="es">Carga del dashboard</span><span lang="en">Dashboard load</span></p><p class="plist__value"><span lang="es">0,1 s</span><span lang="en">0.1s</span></p><p class="dash__delta">▼ <span lang="es">98 % frente a 5 s</span><span lang="en">98% vs 5s</span></p></div>
+            </li>
+            <li class="plist__row" data-kind="hack">
+              <a href="#michi-teach"><span class="plist__num">03</span><span class="plist__client">The Next Craft Hackathon</span><span class="plist__title"><b>Michi Teach</b> · <span lang="es">tutor de software con IA</span><span lang="en">AI software tutor</span></span><span class="plist__tags"><span lang="es">Escritorio · IA · Rust</span><span lang="en">Desktop · AI · Rust</span></span><span class="plist__go" aria-hidden="true">→</span></a>
+              <div class="plist__preview plist__preview--media" aria-hidden="true"><img src="/src/assets/previews/michi-teach.webp" alt="" width="487" height="709" loading="lazy" decoding="async" /><p class="dash__label">The Next Craft</p><p class="plist__value"><span lang="es">1.º Perú</span><span lang="en">1st Peru</span></p><p class="dash__delta">▲ <span lang="es">2.º LATAM</span><span lang="en">2nd LATAM</span></p></div>
+            </li>
+            <li class="plist__row" data-kind="hack">
+              <a href="#incloudy"><span class="plist__num">04</span><span class="plist__client">Realtime Hackathon 2026</span><span class="plist__title"><b>incloudy</b> · <span lang="es">salas privadas en tiempo real</span><span lang="en">private real-time rooms</span></span><span class="plist__tags"><span lang="es">Tiempo real · Seguridad · APIs</span><span lang="en">Real time · Security · APIs</span></span><span class="plist__go" aria-hidden="true">→</span></a>
+              <div class="plist__preview plist__preview--media" aria-hidden="true"><img src="/src/assets/previews/incloudy.webp" alt="" width="1200" height="614" loading="lazy" decoding="async" /><p class="dash__label"><span lang="es">Webhooks auditados</span><span lang="en">Audited webhooks</span></p><p class="plist__value">HMAC-SHA256</p><p class="dash__delta">● <span lang="es">cada evento firmado</span><span lang="en">every event signed</span></p></div>
+            </li>
+          </ol>
           <div class="board__grid">
             <article class="project dash" id="nexia" data-kind="prod">
               <header class="dash__head">
                 <span class="dash__num">01</span>
                 <img class="company-logo" src="/src/assets/logos/jmr.jpg" alt="JMR Consulting Association" width="48" height="48" loading="lazy" decoding="async" />
                 <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">NEXIA · JMR Consulting</p><span class="dash__status dash__status--live"><span lang="es">En producción</span><span lang="en">In production</span></span></div>
-                  <h3>NEX.IA</h3>
-                  <p class="project__meta"><span lang="es">JMR Consulting Association · Software Engineer (backend) · desde septiembre de 2026</span><span lang="en">JMR Consulting Association · Software Engineer (backend) · since September 2026</span></p>
+                  <div class="dash__topline"><p class="dash__ticker">NEXIA</p><span class="dash__status dash__status--live"><span lang="es">En producción</span><span lang="en">In production</span></span></div>
+                  <h3>JMR Consulting</h3>
+                  <p class="dash__product"><b>NEX.IA</b> · <span lang="es">ERP contable multiempresa</span><span lang="en">multi-company accounting ERP</span></p>
+                  <p class="project__meta"><span lang="es">Software Engineer (backend) · desde septiembre de 2026</span><span lang="en">Software Engineer (backend) · since September 2026</span></p>
                 </div>
               </header>
               <div class="dash__quote">
@@ -125,9 +149,10 @@
                 <span class="dash__num">02</span>
                 <img class="company-logo" src="/src/assets/logos/ruiz.jpg" alt="Ruiz Santamaría &amp; Asociados" width="48" height="48" loading="lazy" decoding="async" />
                 <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">FNL · Ruiz Santamaría</p><span class="dash__status"><span lang="es">Entregado · 7 meses</span><span lang="en">Shipped · 7 months</span></span></div>
-                  <h3>Functional Neuro Lab</h3>
-                  <p class="project__meta"><span lang="es">Ruiz Santamaría &amp; Asociados · Software Developer Intern · marzo a septiembre de 2026 (7 meses)</span><span lang="en">Ruiz Santamaría &amp; Asociados · Software Developer Intern · March to September 2026 (7 months)</span></p>
+                  <div class="dash__topline"><p class="dash__ticker">FNL</p><span class="dash__status"><span lang="es">Entregado · 7 meses</span><span lang="en">Shipped · 7 months</span></span></div>
+                  <h3>Ruiz Santamaría &amp; Asociados</h3>
+                  <p class="dash__product"><b>Functional Neuro Lab</b> · <span lang="es">análisis del estrés laboral</span><span lang="en">workplace-stress analysis</span></p>
+                  <p class="project__meta"><span lang="es">Software Developer Intern · marzo a septiembre de 2026</span><span lang="en">Software Developer Intern · March to September 2026</span></p>
                 </div>
               </header>
               <div class="dash__quote">
@@ -191,9 +216,10 @@
                 <span class="dash__num">03</span>
                 <span class="dash__mono" aria-hidden="true">MT</span>
                 <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">MICHI · The Next Craft</p><span class="dash__status"><span lang="es">Hackathon · ganador</span><span lang="en">Hackathon · winner</span></span></div>
-                  <h3>Michi Teach</h3>
-                  <p class="project__meta"><span lang="es">The Next Craft Hackathon · equipo · 1.er lugar Perú, 2.º LATAM</span><span lang="en">The Next Craft Hackathon · team · 1st place Peru, 2nd LATAM</span></p>
+                  <div class="dash__topline"><p class="dash__ticker">MICHI</p><span class="dash__status"><span lang="es">Hackathon · ganador</span><span lang="en">Hackathon · winner</span></span></div>
+                  <h3>The Next Craft Hackathon</h3>
+                  <p class="dash__product"><b>Michi Teach</b> · <span lang="es">tutor de software con IA</span><span lang="en">AI software tutor</span></p>
+                  <p class="project__meta"><span lang="es">Equipo · cliente de escritorio en Rust/Tauri</span><span lang="en">Team · Rust/Tauri desktop client</span></p>
                 </div>
               </header>
               <div class="dash__quote">
@@ -309,9 +335,10 @@
                 <span class="dash__num">04</span>
                 <span class="dash__mono" aria-hidden="true">IN</span>
                 <div class="dash__id">
-                  <div class="dash__topline"><p class="dash__ticker">INCL · Realtime Hackathon</p><span class="dash__status"><span lang="es">Hackathon</span><span lang="en">Hackathon</span></span></div>
-                  <h3>incloudy</h3>
-                  <p class="project__meta"><span lang="es">Realtime Hackathon 2026 · equipo · backend</span><span lang="en">Realtime Hackathon 2026 · team · backend</span></p>
+                  <div class="dash__topline"><p class="dash__ticker">INCL</p><span class="dash__status"><span lang="es">Hackathon</span><span lang="en">Hackathon</span></span></div>
+                  <h3>Realtime Hackathon 2026</h3>
+                  <p class="dash__product"><b>incloudy</b> · <span lang="es">salas privadas en tiempo real</span><span lang="en">private real-time rooms</span></p>
+                  <p class="project__meta"><span lang="es">Equipo · backend</span><span lang="en">Team · backend</span></p>
                 </div>
               </header>
               <div class="dash__quote">
@@ -389,6 +416,35 @@
             </article>
           </div>
         </div>
+        <section class="closing" aria-label="Capacidades y equipos / Capabilities and teams">
+          <div>
+            <p class="dash__label"><span lang="es">Capacidades</span><span lang="en">Capabilities</span></p>
+            <ul>
+              <li><span lang="es">APIs backend con FastAPI</span><span lang="en">Backend APIs with FastAPI</span></li>
+              <li><span lang="es">Modelado de datos y migraciones</span><span lang="en">Data modeling and migrations</span></li>
+              <li><span lang="es">Rendimiento de consultas</span><span lang="en">Query performance</span></li>
+              <li><span lang="es">Integraciones y webhooks seguros</span><span lang="en">Integrations and secure webhooks</span></li>
+              <li><span lang="es">Orquestación del desarrollo con IA</span><span lang="en">Orchestrating development with AI</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dash__label"><span lang="es">Con quién</span><span lang="en">Who with</span></p>
+            <ul>
+              <li>JMR Consulting Association</li>
+              <li>Ruiz Santamaría &amp; Asociados</li>
+              <li>The Next Craft Hackathon</li>
+              <li>Realtime Hackathon 2026</li>
+            </ul>
+          </div>
+          <div>
+            <p class="dash__label"><span lang="es">Cómo pienso</span><span lang="en">How I think</span></p>
+            <ul>
+              <li><a href="nota-carga-contable.html"><span lang="es">Cargar un año contable sin dejar datos a medias</span><span lang="en">Loading a fiscal year without half-written data</span></a></li>
+              <li><a href="nota-dashboards-5s.html"><span lang="es">De 5 s a 0,1 s: dejar de calcular en cada petición</span><span lang="en">From 5s to 0.1s: stop computing on every request</span></a></li>
+              <li><a href="notas.html"><span lang="es">Todo el blog →</span><span lang="en">The whole blog →</span></a></li>
+            </ul>
+          </div>
+        </section>
       </main>
       <footer>
         <div class="footer__info">

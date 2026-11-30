@@ -133,6 +133,22 @@ if (!reducedMotion) {
   }
 }
 
+// Proyectos, vista Lista: la vista previa sigue al cursor y cada fila abre su tarjeta en el panel.
+const projectList = document.querySelector('.plist')
+if (projectList) {
+  projectList.addEventListener('pointermove', (event) => {
+    const rect = projectList.getBoundingClientRect()
+    projectList.style.setProperty('--x', `${event.clientX - rect.left}px`)
+    projectList.style.setProperty('--y', `${event.clientY - rect.top}px`)
+  })
+
+  for (const link of projectList.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener('click', () => {
+      document.getElementById('view-panel').checked = true
+    })
+  }
+}
+
 // "Let's build.": al hacer clic, la palabra se borra y se escribe la siguiente, como si alguien la tecleara.
 const wordBtn = document.querySelector('.footer__word')
 if (wordBtn) {
