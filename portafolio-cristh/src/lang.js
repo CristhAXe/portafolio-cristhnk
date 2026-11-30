@@ -119,6 +119,20 @@ if (!reducedMotion && revealItems.length && 'IntersectionObserver' in window) {
   }
 }
 
+// Inicio: duplica cada fila del stack para que el carrusel gire sin cortes; la copia no es enfocable.
+if (!reducedMotion) {
+  for (const marquee of document.querySelectorAll('.marquee')) {
+    const track = marquee.querySelector('.marquee__track')
+    for (const item of [...track.children]) {
+      const copy = item.cloneNode(true)
+      copy.setAttribute('aria-hidden', 'true')
+      copy.inert = true
+      track.append(copy)
+    }
+    marquee.classList.add('is-running')
+  }
+}
+
 // "Let's build.": al hacer clic, la palabra se borra y se escribe la siguiente, como si alguien la tecleara.
 const wordBtn = document.querySelector('.footer__word')
 if (wordBtn) {

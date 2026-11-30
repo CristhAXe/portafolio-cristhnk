@@ -486,17 +486,6 @@ footer p {
   margin: 0;
 }
 
-.stack-line {
-  font: 0.88rem/1.6 ui-monospace, Consolas, monospace;
-  color: var(--muted);
-}
-
-.stack-line span {
-  margin-right: 0.45rem;
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .footer__col-head {
   display: flex;
   align-items: center;
@@ -1788,4 +1777,167 @@ pre code {
   .built__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Inicio: roles que busco y stack en carrusel infinito (la copia del carrusel la añade JS) */
+.stackbar {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.stackbar__roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.stackbar__label {
+  margin: 0;
+  color: var(--muted);
+  font: 0.74rem/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stackbar > .stackbar__label {
+  margin-bottom: 0.6rem;
+}
+
+.stackbar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stackbar__chips li {
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.marquee {
+  overflow: hidden;
+  padding: 0.45rem 0;
+}
+
+.marquee__track {
+  display: flex;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee__track li {
+  margin: 0 0.7rem 0.4rem 0;
+}
+
+.marquee__track > li > :is(a, .ti__pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.1rem 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--box);
+  font: 600 1rem/1.2 ui-monospace, Consolas, monospace;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.marquee__track small {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.marquee__track a:hover,
+.marquee__track a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.5);
+}
+
+/* Iconos del stack: la forma viene del SVG (máscara) y el color de la marca; los monocromos siguen el tema */
+.ti {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--brand, var(--ink));
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.ti--python { --icon: url('./assets/stack/python.svg'); --brand: #3776ab; }
+.ti--fastapi { --icon: url('./assets/stack/fastapi.svg'); --brand: #009688; }
+.ti--sqlalchemy { --icon: url('./assets/stack/sqlalchemy.svg'); --brand: #d71f00; width: 2.6rem; mask-size: 2.6rem; }
+.ti--alembic { --icon: url('./assets/stack/alembic.svg'); }
+.ti--postgresql { --icon: url('./assets/stack/postgresql.svg'); --brand: #4169e1; }
+.ti--pytest { --icon: url('./assets/stack/pytest.svg'); --brand: #0a9edc; }
+.ti--rest { --icon: url('./assets/stack/rest.svg'); }
+.ti--etl { --icon: url('./assets/stack/etl.svg'); }
+.ti--jsonwebtokens { --icon: url('./assets/stack/jsonwebtokens.svg'); }
+.ti--mongodb { --icon: url('./assets/stack/mongodb.svg'); --brand: #47a248; }
+.ti--sql { --icon: url('./assets/stack/sql.svg'); }
+.ti--docker { --icon: url('./assets/stack/docker.svg'); --brand: #2496ed; }
+.ti--claude { --icon: url('./assets/stack/claude.svg'); --brand: #d97757; }
+.ti--cursor { --icon: url('./assets/stack/cursor.svg'); }
+.ti--amazons3 { --icon: url('./assets/stack/amazons3.svg'); --brand: #569a31; }
+.ti--awslambda { --icon: url('./assets/stack/awslambda.svg'); --brand: #ff9900; }
+.ti--amazondynamodb { --icon: url('./assets/stack/amazondynamodb.svg'); --brand: #4053d6; }
+.ti--githubactions { --icon: url('./assets/stack/githubactions.svg'); --brand: #2088ff; }
+.ti--rust { --icon: url('./assets/stack/rust.svg'); }
+.ti--tauri { --icon: url('./assets/stack/tauri.svg'); --brand: #24c8d8; }
+.ti--convex { --icon: url('./assets/stack/convex.svg'); --brand: #ee342f; }
+.ti--rag { --icon: url('./assets/stack/rag.svg'); }
+.ti--openai { --icon: url('./assets/stack/openai.svg'); }
+.ti--tavily { --icon: url('./assets/stack/tavily.svg'); }
+.ti--googlegemini { --icon: url('./assets/stack/googlegemini.svg'); --brand: #8e75b2; }
+.ti--typescript { --icon: url('./assets/stack/typescript.svg'); --brand: #3178c6; }
+.ti--react { --icon: url('./assets/stack/react.svg'); --brand: #61dafb; }
+.ti--tailwindcss { --icon: url('./assets/stack/tailwindcss.svg'); --brand: #06b6d4; }
+.ti--railway { --icon: url('./assets/stack/railway.svg'); }
+.ti--vercel { --icon: url('./assets/stack/vercel.svg'); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee.is-running {
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .marquee.is-running .marquee__track {
+    flex-wrap: nowrap;
+    max-width: none;
+    animation: marquee 45s linear infinite;
+  }
+
+  .marquee--reverse.is-running .marquee__track {
+    animation-direction: reverse;
+    animation-duration: 55s;
+  }
+
+  .marquee.is-running:is(:hover, :focus-within) .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
