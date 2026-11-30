@@ -595,6 +595,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .prose figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--fs-sm); }
 .prose figure img { border-radius: 0.5rem; }
 .prose .figure--portrait img { max-width: 18rem; }
+/* Captura y collage lado a lado: columnas proporcionales a cada imagen para que midan lo mismo de alto. */
+.prose .figure-pair { display: grid; grid-template-columns: 687fr 974fr; gap: 1rem; align-items: start; margin: 2rem 0; }
+.prose .figure-pair figure { margin: 0; }
+.prose .figure-pair img { width: 100%; max-width: none; }
 
 /* Comparador Antes / Después (radios + :has, sin JS). */
 .prose .compare { padding: 1.25rem; border-radius: 0.5rem; background: var(--charcoal); }
@@ -657,6 +661,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .built__tag { color: var(--muted); font-size: var(--fs-sm); }
 .built__subs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .built__subs > span { padding: 0.25rem 0.6rem; border-radius: 999px; background: #ffffff14; font-size: var(--fs-sm); }
+/* Las listas de componentes no llevan la sangría ni el espaciado de las listas de texto. */
+.prose .howto__steps, .prose .built__grid { padding: 0; }
+.prose .howto__steps li, .prose .built__grid li { margin-top: 0; }
 
 /* ---------- Stack (dos carruseles de logos en sentidos opuestos) ---------- */
 .stack { padding-left: 0; padding-right: 0; }
@@ -847,7 +854,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .about__cols { grid-template-columns: 1fr; gap: 2rem; }
   .tiles { grid-template-columns: 1fr; }
   .pd__aside, .pd__body { grid-column: 1 / -1; position: static; }
-  .prose .facts, .howto__steps, .built__grid { grid-template-columns: 1fr; }
+  .prose .facts, .howto__steps, .built__grid, .prose .figure-pair { grid-template-columns: 1fr; }
   .doc__banner { aspect-ratio: 16 / 9; }
   .about__facts { gap: 0.75rem; }
   .about__facts dd { font-size: var(--fs-sm); }
