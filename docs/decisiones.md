@@ -23,3 +23,21 @@
 - **Contexto**: la versión estilo blog (inspirada en huyenchip.com) comunica mejor quién es el autor; la revisión pedía recuperar las cifras concretas en los proyectos.
 - **Decisión**: el sitio pasa a HTML y CSS estáticos multipágina con Vite. Se elimina React (queda en el historial, commit `41ccb59`). Los proyectos recuperan las cifras, llevan esquema de arquitectura y capturas en blanco y negro estilo periódico; la nota técnica vive en el mismo sitio y estilo.
 - **Alternativas descartadas**: mantener las dos versiones (compiten entre sí y duplican contenido); mantener React solo para la nota (una dependencia grande para una página).
+
+## 2026-11-30 · Versión 2 estilo estudio (antfood.com), en paralelo
+
+- **Contexto**: la versión estilo Wikipedia/blog comunica bien el criterio, pero no impacta a primera vista a un recruiter.
+- **Decisión**: una página nueva `v2.html` (con `src/v2.css` y `src/v2.js`) inspirada en antfood.com: fondo negro, tipografía grotesca (Inter Tight), hero con log de peticiones en vivo, carrusel de proyectos con barras de duración, rejilla de stack tipo "Highlighted Clients" y footer de columnas. Solo modo oscuro. Vive junto a la versión clásica hasta decidir cuál es la principal.
+- **Alternativas descartadas**: reescribir `index.html` y `styles.css` (rompería notas y posts que dependen de ellos); librerías de carrusel como Swiper (lo resuelven ~40 líneas de JS y una animación CSS).
+
+## 2026-11-30 · Versión 2: índice y detalle de proyectos y artículos
+
+- **Contexto**: la home v2 enlazaba a las páginas clásicas (estilo Wikipedia) para ver un proyecto o leer una nota.
+- **Decisión**: páginas v2 propias (`v2-proyectos.html`, `v2-proyecto-*.html`, `v2-blog.html`, `v2-nota-*.html`, `v2-post-*.html`) con cuadrícula filtrable y detalle estilo antfood. El contenido se portó completo desde la versión clásica una sola vez; los componentes (comparador, flujo, toc, arch) se reestilaron en `src/v2.css`.
+- **Alternativas descartadas**: un router o plantillas con build (dependencias para 11 páginas estáticas); enlazar a las páginas clásicas (rompe el estilo al navegar).
+
+## 2026-11-30 · El estilo estudio pasa a ser el sitio principal
+
+- **Contexto**: la versión v2 (estilo antfood) ya cubría home, proyectos, blog y artículos completos; mantener dos versiones duplicaba contenido.
+- **Decisión**: la v2 es el sitio. Se borra la versión clásica (queda en el historial de git) y las páginas pasan a nombres limpios: `index.html`, `proyectos.html`, `proyecto-<slug>.html`, `blog.html`, `nota-<slug>.html`, `post-<slug>.html`, con `src/styles.css` y `src/main.js`. Se quita el enlace «Versión clásica» del footer y el 404 adopta el estilo nuevo. Las reglas de `AGENTS.md` y `docs/arquitectura.md` se reescriben para este estilo.
+- **Alternativas descartadas**: mantener la clásica en una ruta aparte (dos sitios que actualizar); conservar los nombres `v2-*` (URLs feas y temporales).

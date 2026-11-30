@@ -1,12 +1,12 @@
 # Portafolio de Cristhian Nunoncca Kuriaki
 
-Portafolio personal publicado en GitHub Pages, estilo blog: inicio (bio y contacto), proyectos, sobre mí, notas técnicas; en español e inglés.
+Portafolio personal publicado en GitHub Pages, con estilo de estudio inspirado en [antfood.com](https://www.antfood.com/): fondo negro, tipografía grotesca grande, carrusel de proyectos animado, stack en carruseles de logos, blog y páginas de detalle; en español e inglés.
 
 ## Stack
 
-- HTML y CSS estáticos, multipágina, construidos con Vite 8 (en `portafolio-cristh/`). Sin framework de UI.
-- Tipografía editorial `'Lora', Georgia, serif` (Google Fonts con `display=swap`) para texto y `ui-monospace, Consolas, monospace` para código y diagramas.
-- JavaScript mínimo: `src/lang.js` (idioma `es`/`en`, tema `light`/`dark` y arrastre horizontal en `<pre>`) y `src/contact.js` (formulario `mailto`).
+- HTML y CSS estáticos, multipágina, construidos con Vite 8 (en `portafolio-cristh/`). Sin framework de UI ni dependencias de runtime.
+- Tipografía `'Inter Tight'` (Google Fonts con `display=swap`) para texto y `ui-monospace, Consolas, monospace` para código, diagramas y el log del hero.
+- JavaScript mínimo en `src/main.js`: idioma, menú móvil, historial de commits del hero, carrusel de proyectos, carruseles del stack, arrastre de tarjetas, filtros, copiar correo, aparición al hacer scroll y la palabra animada del footer.
 - Lint con Oxlint; deploy con GitHub Actions a GitHub Pages.
 
 ## Comandos
@@ -17,55 +17,81 @@ Todos desde `portafolio-cristh/`:
 - Dev: `npm run dev`
 - Build: `npm run build`
 - Lint: `npm run lint`
-- Test: no hay suite automatizada; se verifica con `npm run lint`, `npm run build` y revisión visual (desktop y móvil `375px`).
+- Test: no hay suite automatizada; se verifica con `npm run lint`, `npm run build` y revisión visual en escritorio (`1440px`) y móvil (`375px`).
 
 ## Mapa
 
-- `portafolio-cristh/*.html`: secciones (`index`, `proyectos`, `sobre-mi`, `notas` [Blog], `404`), notas técnicas (`nota-<slug>.html`) y posts largos (`post-<slug>.html`). Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
-- `portafolio-cristh/src/styles.css`: todos los estilos (paleta claro/oscuro con `:root[data-theme='dark']`, barra superior de una fila, pill de idioma, toggle de tema, infobox, `.toc` estilo Wikipedia, `.compare`, `.sidebar-note`, `.discuss`, figuras estilo periódico y trayectoria).
-- `portafolio-cristh/src/lang.js`: persiste idioma (`portfolio-language`) y tema (`portfolio-theme`) en `localStorage`, y habilita arrastre horizontal con mouse en bloques `<pre>`.
-- `portafolio-cristh/src/assets/previews/`: capturas de proyectos a color (zoom suave al pasar el mouse).
-- `blog/notes/{spanish,english}/*.md`: versiones Markdown de las notas técnicas, separadas por idioma.
-- `blog/post/{spanish,english}/*.md`: versiones Markdown completas de los posts largos (con Mermaid y bloques de código), separadas por idioma y listas para reutilizar en Medium/LinkedIn/GitHub.
+- `portafolio-cristh/index.html`: home. Hero con historial de commits personal, cinta de roles, carrusel «Mejoras que se notan», Sobre mí, Blog y Stack.
+- `portafolio-cristh/proyectos.html`: índice de proyectos en cuadrícula filtrable.
+- `portafolio-cristh/proyecto-<slug>.html`: detalle de cada proyecto, con portada animada, ficha lateral y contenido completo.
+- `portafolio-cristh/blog.html`: índice del blog en cuadrícula filtrable.
+- `portafolio-cristh/nota-<slug>.html` y `post-<slug>.html`: artículos completos.
+- `portafolio-cristh/404.html`: GitHub Pages la sirve en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
+- Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
+- `portafolio-cristh/src/styles.css`: todos los estilos. Arriba están la paleta, la escala tipográfica y los componentes.
+- `portafolio-cristh/src/main.js`: todo el JS. Cada bloque comprueba que su elemento exista antes de activarse.
+- `portafolio-cristh/src/assets/`: `logos/` (empresas y hackathons), `previews/` (capturas y el GIF del gato), `stack/` (iconos SVG) y `cristhian.webp`.
+- `blog/notes/{spanish,english}/*.md` y `blog/post/{spanish,english}/*.md`: versiones Markdown de cada artículo, separadas por idioma.
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.
 
-## Reglas del proyecto
+## Reglas de diseño
+
+- **Paleta:** solo modo oscuro. Variables `--bg #000`, `--fg #fff`, `--muted #878787`, `--line`, `--line-soft`, `--charcoal #151515`, `--glass` y `--accent #f00`. El rojo es el único acento global (punto del footer, cursor, errores y hover de «Leer…»). Nada de colores sueltos fuera de las variables, salvo los `--brand` de los iconos.
+- **Color por proyecto:** cada proyecto o artículo define `--tint` con el color de su logo: JMR `#286955`, Ruiz Santamaría `#0f6fa8`, The Next Craft `#6f7f6c` y Realtime `#f74d03`. De ahí salen el fondo de su tarjeta, el brillo del logo y `--hue`, que colorea los diagramas. Un diagrama nunca usa colores que desentonen con su logo.
+- **Escala tipográfica:** usa siempre `--fs-xs`, `--fs-sm`, `--fs-base`, `--fs-md`, `--fs-lg` y `--fs-xl`. No pongas `font-size` sueltos. Solo los textos de gran formato tienen tamaño propio: titular del hero, cifras grandes, «Let's improve.» y títulos de página.
+- **Botones y etiquetas:** las acciones son botones blancos sólidos (`.pill`), y los enlaces llevan `→`. Las etiquetas de tipo son icono + texto (`.slide__kind`: maletín para «Trabajo», personas para «Proyecto en equipo»). No uses bordes blancos finos de 1 px en cápsulas: se pixelan.
+- **Barra superior:** en escritorio, el nombre a la izquierda («Cristhian Nunoncca» en blanco y «Kuriaki» en gris) y, a la derecha, el menú y el botón de idioma sobre cristal oscuro. En móvil (`≤ 700px`), solo el nombre, la cápsula «Menú» (abre el menú a pantalla completa) y el globo de idioma.
+- **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla; los carruseles del stack sí se pausan con el mouse.
+- **Móvil:** nada puede desbordar horizontalmente (`docScrollW === innerWidth`). En las tarjetas del carrusel, los diagramas completos se sustituyen por `.mflow` (3 pasos grandes) y la cifra va en una sola línea.
+
+## Reglas de contenido
 
 - Sin dependencias nuevas sin justificar: el sitio es HTML y CSS propios.
-- Todo texto visible va dentro de `<span lang="es">…</span><span lang="en">…</span>` (o bloques con `lang`), siempre en ambos idiomas (`es`/`en`).
-- **Tono y voz (estilo editorial sobrio tipo Chip Huyen):**
-  - Cercano, tranquilo y directo (desarrollador de software, enfoque backend). Evitar negritas de marketing en la Home; dejar que los enlaces verificables guíen la lectura.
-  - No incluir edad, etiquetas CEFR como `B1` ni promesas futuras (ej. exámenes aún no rendidos). Mostrar solo trabajo entregado y verificable.
-  - En `proyectos.html`, mantener solo proyectos terminados o con ingeniería propia defendible, destacando primero "Mi mayor aporte" y la parte propia en negrita en el diagrama `.flow`.
-- **Cabecera y navegación:**
-  - Barra superior limpia en una sola fila: nombre a la izquierda (enlace a `index.html`) y a la derecha `Proyectos · Sobre mí · Blog · CV · 🌐 English/Español (pill) · tema claro/oscuro`.
-  - En móvil (`≤ 700px`), el menú `<nav>` debe mantenerse **siempre en una sola fila horizontal** (`flex-wrap: nowrap; overflow-x: auto`) sin que ningún botón caiga a una segunda línea ni desborde la página.
-- **Modo oscuro y responsive:**
-  - Toda nueva componente debe usar variables CSS (`--paper`, `--ink`, `--muted`, `--line`, `--box`, `--surface`, `--accent`) para verse bien en claro y oscuro sin colores hardcodeados.
-  - En móvil nada puede tapar contenido ni desbordar horizontalmente (`docScrollW === innerWidth`). Los `.compare__toggle label` nunca deben partirse en dos líneas (`display: inline-block; white-space: nowrap`) y los `<pre>` deben permitir scroll horizontal táctil y arrastre con mouse.
+- Todo texto visible va dentro de `<span lang="es">…</span><span lang="en">…</span>` (o bloques con `lang`), siempre en ambos idiomas. El idioma se cambia con el atributo `lang` de `<html>` y se guarda en `localStorage` (`portfolio-language`).
+- **Tono:** cercano, directo y sobrio. El enfoque es mejora continua e implementaciones cuidadas, no «backend perfecto». Muestra solo trabajo entregado y verificable, sin edad, etiquetas CEFR ni promesas futuras.
+- **Cargo:** Software Engineer, que es el cargo actual. «Software Developer Intern» solo para Functional Neuro Lab.
+- **Roles buscados:** como máximo 2–3 y coherentes con la marca: Backend Engineer, Software Engineer (Python) y AI Engineer (IA aplicada).
+- **Sin repeticiones:** dentro de cada proyecto, cada dato aparece una sola vez. La descripción dice qué es, la cifra el resultado, el título la mejora concreta y la línea de fecha tu rol.
+
+## Proyectos
+
+- Para añadir un proyecto:
+  - añade su tarjeta (`.slide`) en el carrusel de `index.html`, con logo, `--tint`, cifra, diagrama SVG animado, `.mflow` y `.company-note`;
+  - añade una página `proyecto-<slug>.html`;
+  - añade una tarjeta en `proyectos.html` con `data-tags` (`work`/`team` y áreas `backend`, `data`, `ai`);
+  - enlaza la página desde el carrusel y desde el stack.
+- Cada detalle de proyecto lleva:
+  - «Mi mayor aporte»;
+  - cifras;
+  - Problema y Resultado;
+  - «Lo que hice»;
+  - el flujo interactivo con tu parte resaltada;
+  - la ficha lateral: empresa o hackathon, rol, periodo, stack y enlaces;
+  - «Siguiente proyecto».
+
+## Blog (notas y posts)
+
+- **Tipos:** el blog tiene **Notas** (aprendizajes técnicos del trabajo y proyectos) y **Posts** (versiones extendidas de publicaciones de LinkedIn/Medium), filtrables en `blog.html`.
+- **Ubicación en el repo:** toda publicación vive también en `blog/`, separada por tipo e idioma.
+  - Notas: `blog/notes/spanish/<slug>.md` y `blog/notes/english/<slug>.md`.
+  - Posts: `blog/post/spanish/<slug>.md` y `blog/post/english/<slug>.md`.
+  - Usa el mismo `<slug>` en ambos idiomas y no mezcles tipos ni idiomas en un archivo.
+- **Sincronía:** al crear o editar `nota-<slug>.html` o `post-<slug>.html`, actualiza sus dos espejos Markdown y su tarjeta en `blog.html` (y en la sección Blog de `index.html` si aparece).
+- **Estructura de cada artículo:**
+  - «← Blog», tipo, fecha y tiempo de lectura;
+  - título y `.doc__banner` con la idea clave;
+  - `.lede`;
+  - índice `.toc` con `id`s únicos por idioma (`es-*` / `en-*`);
+  - al menos un elemento de ingeniería (`<pre><code>`, `.flow` o `.compare`);
+  - trade-offs en `.sidebar-note`;
+  - el bloque `.discuss` con enlace a LinkedIn;
+  - «Siguiente artículo».
+- **Estándar editorial:** números o cálculos concretos, casos reales, trade-offs explícitos y enlaces a fuentes o a otros artículos del sitio.
+
+## Despliegue
+
 - `portafolio-cristh/vite.config.js` usa `base: '/portafolio-cristhnk/'`; no cambiarla sin revisar el deploy.
 - No commitear `dist/`, `node_modules/` ni lockfiles generados localmente que no use el CI (el workflow usa `package-lock.json`).
-
-## Reglas del Blog (Notas y Posts)
-
-- El Blog (`notas.html`) se organiza en dos subsecciones: **Notas** (aprendizajes técnicos del trabajo y proyectos) y **Posts** (versiones extendidas de publicaciones de LinkedIn/Medium).
-- **Organización obligatoria de publicaciones en el repo (`blog/`):**
-  - Toda publicación (nota o post, actual o futura) **debe** vivir en la carpeta raíz `blog/`, separada estrictamente por tipo e idioma:
-    - Notas técnicas: `blog/notes/spanish/<slug>.md` y `blog/notes/english/<slug>.md` (solo notas).
-    - Posts largos: `blog/post/spanish/<slug>.md` y `blog/post/english/<slug>.md` (solo posts).
-  - Usar siempre el mismo `<slug>.md` en `spanish/` y `english/`, y mantener los enlaces cruzados relativos dentro del mismo idioma.
-  - Nunca guardar publicaciones fuera de `blog/` (por ejemplo, no usar `docs/posts/`), ni mezclar notas con posts ni ambos idiomas en un mismo archivo Markdown.
-  - Al crear o editar una nota/post en `portafolio-cristh/nota-<slug>.html` o `portafolio-cristh/post-<slug>.html`, actualizar siempre sus dos archivos espejo (`spanish/` y `english/`) en `blog/`.
-- **Estructura obligatoria de cada artículo (`nota-*.html` y `post-*.html`):**
-  - Tabla de contenido estilo Wikipedia (`.toc`) al inicio de cada idioma (`<article lang="es">` y `<article lang="en">`) con `id`s únicos por idioma (`es-*` / `en-*`) y enlace de regreso `← Blog`.
-  - Incluir al menos un elemento concreto de ingeniería: bloque de código/SQL/contrato en `<pre><code>`, diagrama de flujo (`.flow` o ASCII/secuencia en `<pre>`) o comparador interactivo (`.compare`).
-  - Estándar editorial tipo Chip Huyen: respaldar argumentos con números o cálculos concretos, casos reales vividos, trade-offs explícitos (usando `.sidebar-note` en HTML o blockquote en Markdown) y enlaces a fuentes externas o a otras notas/posts del propio blog.
-  - Cerrar con el bloque `.discuss` enlazando a LinkedIn para concentrar comentarios y debate sin añadir backend.
-- **Features futuras planificadas (cuando aporten valor real):**
-  - Comentarios embebidos con **Giscus** (respaldados por GitHub Discussions, sin base de datos propia) si se busca interacción directa en el sitio.
-  - **1–2 micro-tools open-source** propios en GitHub (utilidades reales en Python/CLI/agentes) enlazadas desde la Home y Proyectos.
-  - **Newsletter / Substack** cuando exista una cadencia constante de publicación mensual.
-  - Enlaces directos al post específico de LinkedIn en cada `.discuss` una vez publicado.
 
 ## Pull requests e issues
 

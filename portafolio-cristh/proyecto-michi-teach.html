@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Implementé el cliente nativo que captura la pantalla y la sesión por cuenta con Convex." />
+    <meta property="og:title" content="Cristhian Nunoncca — Software Engineer · Backend + IA + Cloud" />
+    <meta property="og:description" content="Mejoras continuas en producción: un ERP contable con 1.143 tests y dashboards de 5 s a 0,1 s." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://cristhaxe.github.io/portafolio-cristhnk/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <title>Michi Teach — Cristhian Nunoncca Kuriaki</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%2716%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f00%27/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script>document.documentElement.classList.add('js'); if (localStorage.getItem('portfolio-language') === 'en') document.documentElement.lang = 'en'</script>
+  </head>
+  <body>
+    <a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+
+    <header class="bar">
+      <a class="bar__name" href="index.html">Cristhian Nunoncca <span>Kuriaki</span></a>
+      <button class="bar__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="bar-nav"><span class="bar__menu-open"><span lang="es">Menú</span><span lang="en">Menu</span></span><span class="bar__menu-close"><span lang="es">Cerrar</span><span lang="en">Close</span></span></button>
+      <nav class="bar__nav" id="bar-nav" aria-label="Menú / Menu">
+        <a href="proyectos.html" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Work</span></a>
+        <a href="index.html#stack">Stack</a>
+        <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="blog.html">Blog</a>
+        <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a>
+        <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a>
+        <a href="index.html#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar idioma / Change language"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span lang="es">EN</span><span lang="en">ES</span></button>
+    </header>
+
+    <main id="main" class="doc doc--project" style="--tint: #6f7f6c">
+      <header class="doc__head">
+        <a class="doc__back" href="proyectos.html">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <p class="doc__meta"><span class="slide__kind"><svg class="kind-icon kind-icon--team" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle class="kind-icon__mate" cx="17" cy="9" r="2.5" /><path class="kind-icon__mate" d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" /></svg><span lang="es">Proyecto en equipo</span><span lang="en">Team project</span></span></p>
+        <h1 class="doc__title">Michi Teach</h1>
+        <p class="doc__lead"><span lang="es">Un tutor con IA que entiende tu pantalla y te guía sin salir de la app.</span><span lang="en">An AI tutor that understands your screen and guides you without leaving the app.</span></p>
+      </header>
+      <div class="slider pd__hero">
+        <div class="slide is-active">
+          <div class="slide__visual slide__visual--logo slide__visual--michi" style="--tint: #6f7f6c" aria-hidden="true">
+                  <div class="company"><img class="company__logo" src="/src/assets/logos/the-next-craft.avif" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
+                  <p class="company-note"><span lang="es">Competencia latinoamericana de Crafter Station en 5 ciudades.</span><span lang="en">Crafter Station’s Latin American competition across 5 cities.</span></p>
+                  <p class="big-metric big-metric--side"><span lang="es">1.º</span><span lang="en">1st</span><small><span lang="es">Lugar en Arequipa y Perú</span><span lang="en">Place in Arequipa &amp; Peru</span><span lang="es">2.º en LATAM</span><span lang="en">2nd in LATAM</span></small></p>
+                  <figure class="michi-shot"><img class="michi-shot__img" src="/src/assets/previews/michi-teach.webp" alt="" width="487" height="709" loading="lazy" decoding="async" /><span class="michi-shot__scan"></span><span class="michi-shot__ping"></span><img class="michi-shot__cat" src="/src/assets/previews/michi-cat.gif" alt="" width="200" height="175" loading="lazy" decoding="async" /></figure>
+                  <ol class="mflow"><li><span lang="es">Pantalla</span><span lang="en">Screen</span></li><li>Rust · RAG</li><li><span lang="es">Guía ✓</span><span lang="en">Guide ✓</span></li></ol>
+                  <svg class="fx" viewBox="0 0 600 300" fill="none">
+                    <g class="an" style="--a:pop"><rect class="node" x="0" y="20" width="210" height="160" rx="10"/><path class="wire" d="M0 44H210"/><circle class="dot" cx="16" cy="32" r="3"/><circle class="dot" cx="28" cy="32" r="3"/><rect class="ghost" x="16" y="60" width="90" height="10" rx="3"/><rect class="ghost" x="16" y="80" width="140" height="10" rx="3"/><rect class="ghost" x="16" y="100" width="70" height="10" rx="3"/><rect class="ghost" x="120" y="124" width="70" height="40" rx="6"/></g>
+                    <rect class="scan an" x="0" y="46" width="210" height="2" style="--a:travel;--y:130px;--t:1.1s;--d:.3s;--e:ease-in-out"/>
+                    <g class="an" style="--a:pop;--d:.2s"><rect class="node node--mine" x="280" y="20" width="150" height="40" rx="8"/><text x="355" y="44.5" text-anchor="middle">Rust · Tauri</text></g>
+                    <g class="an" style="--a:pop;--d:.3s"><rect class="node" x="280" y="90" width="150" height="40" rx="8"/><text x="355" y="114.5" text-anchor="middle">Convex</text></g>
+                    <g class="an" style="--a:pop;--d:.4s"><rect class="node" x="280" y="160" width="150" height="40" rx="8"/><text x="355" y="184.5" text-anchor="middle">OpenAI + RAG</text></g>
+                    <g class="an" style="--a:pop;--d:.5s"><rect class="node" x="470" y="160" width="130" height="40" rx="8"/><text lang="es" x="535" y="184.5" text-anchor="middle">docs oficiales</text><text lang="en" x="535" y="184.5" text-anchor="middle">official docs</text></g>
+                    <path class="wire an draw" pathLength="1" d="M210 40H280" style="--a:draw;--d:.3s"/><path class="flow" d="M210 40H280"/>
+                    <path class="wire an draw" pathLength="1" d="M355 60V90" style="--a:draw;--d:.3s"/><path class="flow" d="M355 60V90"/>
+                    <path class="wire an draw" pathLength="1" d="M355 130V160" style="--a:draw;--d:.3s"/><path class="flow" d="M355 130V160"/>
+                    <path class="wire an draw" pathLength="1" d="M430 180H470" style="--a:draw;--d:.3s"/><path class="flow" d="M430 180H470"/>
+                    <text lang="es" x="445" y="45" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">captura nativa</text><text lang="en" x="445" y="45" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">native capture</text>
+                    <rect class="pkt an" x="212" y="37" width="12" height="6" rx="2" style="--a:travel;--x:64px;--y:0px;--t:.5s;--d:1.3s;--e:linear;--n:1"/>
+                    <rect class="pkt an" x="349" y="59" width="12" height="6" rx="2" style="--a:travel;--x:0px;--y:26px;--t:.4s;--d:1.7s;--e:linear;--n:1"/>
+                    <rect class="pkt an" x="349" y="129" width="12" height="6" rx="2" style="--a:travel;--x:0px;--y:26px;--t:.4s;--d:2.1s;--e:linear;--n:1"/>
+                    <rect class="pkt an" x="468" y="177" width="12" height="6" rx="2" style="--a:travel;--x:-36px;--y:0px;--t:.4s;--d:2.4s;--e:linear;--n:1"/>
+                    <g class="an" style="--a:pop;--d:3s"><rect class="node node--ok" x="0" y="214" width="420" height="56" rx="12"/><text lang="es" x="20" y="238">Guía: abre Capas → Nueva capa</text><text lang="en" x="20" y="238">Guide: open Layers → New layer</text><text lang="es" class="t-mono" x="20" y="256">voz + puntero · RAG ✓</text><text lang="en" class="t-mono" x="20" y="256">voice + pointer · RAG ✓</text></g>
+                    <circle class="target an" cx="155" cy="144" r="18" style="--a:ping;--t:1s;--d:3.4s;--n:2"/>
+                  </svg>
+                </div>
+        </div>
+      </div>
+      <div class="pd">
+        <aside class="pd__aside">
+          <dl>
+            <div><dt>Hackathon</dt><dd>The Next Craft Hackathon · Crafter Station</dd></div>
+            <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Cliente de escritorio Rust/Tauri</span><span lang="en">Rust/Tauri desktop client</span></dd></div>
+            <div><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">1.º Perú · 2.º LATAM</span><span lang="en">1st Peru · 2nd LATAM</span></dd></div>
+            <div><dt>Stack</dt><dd><ul class="pd__chips"><li>Rust</li><li>Tauri</li><li>Convex</li><li>OpenAI</li><li>RAG</li></ul></dd></div>
+            <div><dt><span lang="es">Enlaces</span><span lang="en">Links</span></dt><dd class="pd__links"><a href="https://michi-teach.vercel.app/"><span lang="es">Sitio del proyecto</span><span lang="en">Project site</span></a> · <a href="https://drive.google.com/file/d/1N2gov0zZvOnSMF8gFQEFwvMGepVbefzL/view?usp=drive_link"><span lang="es">Ver video</span><span lang="en">Watch video</span></a> · <a href="https://github.com/0wex/michi-teach"><span lang="es">Repositorio</span><span lang="en">Repository</span></a></dd></div>
+          </dl>
+        </aside>
+        <div class="pd__body prose">
+          <figure class="figure figure--portrait">
+            <div class="figure__frame"><img src="/src/assets/previews/michi-teach.webp" alt="Vista de Michi Teach" width="487" height="709" loading="lazy" decoding="async" /></div>
+            <figcaption><span lang="es"><strong>Fig. 1</strong> — Michi Teach, la ventana flotante del tutor.</span><span lang="en"><strong>Fig. 1</strong> — Michi Teach, the tutor’s floating window.</span></figcaption>
+          </figure>
+          <blockquote class="highlight">
+            <p class="highlight__label"><span lang="es">Mi mayor aporte</span><span lang="en">My biggest contribution</span></p>
+            <p><span lang="es">Construí el cliente de escritorio en Rust/Tauri del proyecto que ganó el <strong>1.er lugar en Perú y el 2.º en LATAM</strong>.</span><span lang="en">I built the Rust/Tauri desktop client of the project that won <strong>1st place in Peru and 2nd in LATAM</strong>.</span></p>
+          </blockquote>
+          <ul class="stats"><li><strong><span lang="es">1.º</span><span lang="en">1st</span></strong><span lang="es">Perú</span><span lang="en">Peru</span></li><li><strong><span lang="es">2.º</span><span lang="en">2nd</span></strong><span>LATAM</span></li><li><strong>Rust</strong><span lang="es">cliente nativo</span><span lang="en">native client</span></li></ul>
+          <dl class="facts">
+            <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">Aprender software profesional obliga a salir de la app a buscar tutoriales que ya no coinciden con la interfaz.</span><span lang="en">Learning professional software means leaving the app to find tutorials that no longer match the interface.</span></dd></div>
+            <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un tutor que reconoce la herramienta en pantalla y responde con RAG sobre documentación oficial, sin sacarte de tu flujo.</span><span lang="en">A tutor that recognizes the tool on screen and answers with RAG over official documentation, without breaking your flow.</span></dd></div>
+          </dl>
+          <section class="pd__did"><h2><span lang="es">Lo que hice</span><span lang="en">What I did</span></h2>
+            <ul><li><span lang="es">Conecté el cliente al backend Convex del equipo con sesión por cuenta y conversaciones aisladas.</span><span lang="en">Connected the client to the team’s Convex backend with per-account sessions and isolated conversations.</span></li></ul>
+          </section>
+          <section class="howto" aria-label="Cómo funciona / How it works">
+            <p class="howto__title"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></p>
+            <ol class="howto__steps">
+              <li><span class="howto__num">01</span><strong><span lang="es">Pregunta</span><span lang="en">Ask</span></strong><span><span lang="es">Describes lo que quieres lograr en lenguaje natural.</span><span lang="en">You describe what you want to achieve in plain language.</span></span></li>
+              <li><span class="howto__num">02</span><strong><span lang="es">Comprende</span><span lang="en">Understand</span></strong><span><span lang="es">Michi interpreta tu pantalla y recupera contexto confiable.</span><span lang="en">Michi reads your screen and retrieves reliable context.</span></span></li>
+              <li><span class="howto__num">03</span><strong><span lang="es">Aprende</span><span lang="en">Learn</span></strong><span><span lang="es">Recibes una guía corta, una referencia visual y apoyo por voz.</span><span lang="en">You get a short guide, a visual pointer and voice support.</span></span></li>
+            </ol>
+          </section>
+          <section class="built" aria-label="Cómo está construido / How it is built">
+            <p class="howto__title"><span lang="es">Cómo está construido</span><span lang="en">How it is built</span></p>
+            <ul class="built__grid">
+              <li class="built__tile built__tile--core">
+                <span class="built__tag"><span lang="es">Núcleo</span><span lang="en">Core</span></span>
+                <strong>Convex</strong>
+                <span><span lang="es">Recibe la pregunta y la captura, coordina la IA, guarda el historial y devuelve la guía en tiempo real.</span><span lang="en">Receives the question and the capture, coordinates the AI, stores the history and returns the guide in real time.</span></span>
+                <span class="built__subs"><span><span lang="es">Estado en tiempo real</span><span lang="en">Real-time state</span></span><span><span lang="es">Orquestación</span><span lang="en">Orchestration</span></span><span><span lang="es">Memoria de sesiones</span><span lang="en">Session memory</span></span></span>
+              </li>
+              <li class="built__tile built__tile--mine">
+                <span class="built__tag"><span lang="es">Mi parte</span><span lang="en">My part</span></span>
+                <strong>Tauri + Rust</strong>
+                <span><span lang="es">Captura la ventana activa de forma nativa, rápida y ligera.</span><span lang="en">Captures the active window natively, fast and lightweight.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag">UI</span>
+                <strong>Vite</strong>
+                <span><span lang="es">La interfaz que acompaña al usuario.</span><span lang="en">The interface that guides the user.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag"><span lang="es">Visión</span><span lang="en">Vision</span></span>
+                <strong>Vision AI</strong>
+                <span><span lang="es">Interpreta la pantalla y localiza el control relevante.</span><span lang="en">Reads the screen and locates the relevant control.</span></span>
+              </li>
+              <li class="built__tile">
+                <span class="built__tag"><span lang="es">Contexto</span><span lang="en">Context</span></span>
+                <strong>RAG + Tavily</strong>
+                <span><span lang="es">Respalda cada explicación con documentación actual.</span><span lang="en">Backs every answer with up-to-date documentation.</span></span>
+              </li>
+            </ul>
+          </section>
+          <div class="arch" role="region" aria-label="Flujo interactivo de Michi Teach / Michi Teach interactive flow">
+            <input type="radio" name="arch-michi" id="michi-step-1" checked />
+            <input type="radio" name="arch-michi" id="michi-step-2" />
+            <p class="arch__hint"><span lang="es">Haz clic en cada bloque resaltado para inspeccionar mi parte:</span><span lang="en">Click any highlighted step to inspect my part:</span></p>
+            <div class="arch__steps">
+              <span class="arch__node"><span lang="es">Pantalla</span><span lang="en">Screen</span></span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="michi-step-1"><span lang="es">cliente Rust/Tauri</span><span lang="en">Rust/Tauri client</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <label class="arch__btn" for="michi-step-2"><span lang="es">sesión por cuenta</span><span lang="en">per-account session</span></label>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <span class="arch__node">Convex</span>
+              <span class="arch__arrow" aria-hidden="true">→</span>
+              <span class="arch__node">OpenAI + RAG</span>
+            </div>
+            <div class="arch__detail arch__detail--1">
+              <p><span lang="es"><strong>Cliente Rust/Tauri:</strong> la ventana flotante del tutor, que reconoce la herramienta en pantalla y responde sin sacarte de tu flujo.</span><span lang="en"><strong>Rust/Tauri client:</strong> the tutor’s floating window, which recognizes the tool on screen and answers without breaking your flow.</span></p>
+            </div>
+            <div class="arch__detail arch__detail--2">
+              <p><span lang="es"><strong>Sesión por cuenta:</strong> conecta el cliente al backend Convex del equipo con conversaciones aisladas por usuario.</span><span lang="en"><strong>Per-account session:</strong> connects the client to the team’s Convex backend with conversations isolated per user.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="doc__next" href="proyecto-incloudy.html">
+        <span class="doc__next-label"><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span> →</span>
+        <span class="doc__next-title">incloudy</span>
+      </a>
+    </main>
+
+    <footer class="foot" id="contact">
+      <div class="foot__cta">
+        <p class="foot__lead"><span lang="es">¿Tienes un sistema que merece cuidado? Hablemos.</span><span lang="en">Got a system that deserves some care? Let’s talk.</span></p>
+        <div class="foot__mail">
+          <a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a>
+          <button class="pill" type="button" data-copy="znkcristh@protonmail.com"><span class="copy__idle"><span lang="es">Copiar</span><span lang="en">Copy</span></span><span class="copy__done"><span lang="es">Copiado ✓</span><span lang="en">Copied ✓</span></span></button>
+        </div>
+      </div>
+      <div class="foot__cols">
+        <div>
+          <p class="foot__title">Cristhian</p>
+          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Work</span></a>
+          <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+          <a href="blog.html">Blog</a>
+          <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV (PDF)</a>
+          <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV (PDF)</a>
+        </div>
+        <div>
+          <p class="foot__title"><span lang="es">Busco roles de</span><span lang="en">Looking for</span></p>
+          <p>Software Engineer</p>
+          <p>Backend · Python / FastAPI</p>
+          <p>Agentic Software Development</p>
+          <p><span lang="es">Remoto / Híbrido</span><span lang="en">Remote / Hybrid</span></p>
+        </div>
+        <div>
+          <p class="foot__title"><span lang="es">Base</span><span lang="en">Based in</span></p>
+          <p>Arequipa</p>
+          <p><span lang="es">Perú · UTC−5</span><span lang="en">Peru · UTC−5</span></p>
+          <a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a>
+        </div>
+        <div>
+          <p class="foot__title"><span lang="es">Redes</span><span lang="en">Socials</span></p>
+          <a href="https://github.com/CristhAXe">GitHub</a>
+          <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a>
+          <a href="https://x.com/KuCristh">X</a>
+        </div>
+      </div>
+      <p class="foot__word">Let’s <button class="foot__swap" type="button" data-words="improve,build,work,ship,scale,talk" aria-label="Cambiar palabra / Change word">improve</button><span class="foot__dot">.</span></p>
+      <div class="foot__legal">
+        <span>© 2026 Cristhian Nunoncca Kuriaki</span>
+        <a href="#main"><span lang="es">↑ Arriba</span><span lang="en">↑ Top</span></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
