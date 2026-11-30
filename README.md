@@ -8,9 +8,9 @@ Portafolio personal de un software engineer especializado en backend, IA y cloud
 
 ## Características
 
-- Estilo blog: una columna, serif y enlaces como prueba (inspirado en huyenchip.com).
-- Páginas: inicio (bio y contacto), proyectos, sobre mí (estilo Wikipedia) y notas técnicas.
-- Proyectos con esquema de arquitectura y capturas en blanco y negro estilo periódico.
+- Estilo de estudio inspirado en antfood.com: fondo negro, tipografía grotesca grande y animaciones propias.
+- Carrusel de proyectos con diagramas animados del trabajo real, en el color de cada empresa o hackathon.
+- Índices de proyectos y blog en cuadrícula filtrable, con página de detalle para cada proyecto y artículo.
 - Bilingüe (español/inglés); la elección se recuerda entre páginas.
 - Sitio estático rápido, sin backend ni framework de UI.
 
