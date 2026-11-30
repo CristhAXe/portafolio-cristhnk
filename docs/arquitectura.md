@@ -5,7 +5,7 @@ Sitio estático multipágina, sin backend ni base de datos. Estilo blog antiguo 
 ## Páginas
 
 - `index.html`: foto redonda flotando a la derecha (el texto la rodea con `shape-outside: circle()` y sigue por debajo), bio en prosa y bloque de contacto (enlaces a la izquierda, formulario `mailto` a la derecha).
-- `proyectos.html`: dos bloques, trabajo aplicado y proyectos en equipo y propios. Abre con un índice en tarjetas; cada ficha abre con «Mi mayor aporte» (cita destacada) y sigue con cifras animadas, problema y resultado en dos columnas, stack en pastillas, «Ver más detalles» plegable, flujo interactivo (mi parte resaltada) y capturas a color. Michi Teach añade «Cómo funciona» y «Cómo está construido».
+- `proyectos.html`: panel tipo mercado. Cinta de cifras clave, filtros (Todos · En producción · Hackathon) y una tarjeta-cotización por proyecto: símbolo y estado, indicador principal con variación ▲▼, gráfico pequeño con datos reales, «Mi mayor aporte», cifras y stack con iconos. «Abrir caso» despliega pestañas Resumen (problema/resultado y captura), Arquitectura (flujo interactivo; en Michi Teach, cómo funciona y cómo está construido) y Detalle. Filtros y pestañas son CSS puro (`:has`).
 - `sobre-mi.html`: artículo estilo Wikipedia con infobox, índice y el diagrama de trayectoria (SVG que se dibuja al hacer scroll).
 - `404.html`: la sirve GitHub Pages en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
 - `notas.html` y `nota-<slug>.html`: archivo de notas técnicas y cada nota, con la comparación antes/después hecha solo con CSS (radios + `:has`).
