@@ -544,7 +544,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   place-items: center;
   aspect-ratio: 4 / 3;
   margin-bottom: 0.5rem;
-  padding: 1rem;
+  /* Arriba se reserva el alto del logo para que la cifra no lo toque en tarjetas pequeñas. */
+  padding: calc(1rem + 3.25rem) 1rem 1.25rem;
   overflow: hidden;
   border-radius: 0.5rem;
   background:
