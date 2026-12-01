@@ -28,6 +28,7 @@ Todos desde `portafolio-cristh/`:
 - `portafolio-cristh/nota-<slug>.html` y `post-<slug>.html`: artículos completos.
 - `portafolio-cristh/404.html`: GitHub Pages la sirve en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
 - Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
+- Cada página lleva su propio `<title>`, `description`, `og:title`, `og:description`, `og:url` y `canonical` (artículos con `og:type` `article`), y se añade a `portafolio-cristh/public/sitemap.xml`. El 404 va con `noindex`. La home tiene el JSON-LD `Person`.
 - `portafolio-cristh/src/styles.css`: todos los estilos. Arriba están la paleta, la escala tipográfica y los componentes.
 - `portafolio-cristh/src/main.js`: todo el JS. Cada bloque comprueba que su elemento exista antes de activarse.
 - `portafolio-cristh/src/assets/`: una carpeta por sección donde se usa cada archivo; todas las imágenes en WebP y los iconos en SVG.
