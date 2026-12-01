@@ -827,8 +827,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__tags, .slide__period small { display: none; }
   .slide__client, .slide__title { font-size: var(--fs-md); line-height: 1.2; }
   .slide__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--muted); }
-  .hero__log { width: 100%; opacity: 0.25; }
-  .hero__body { margin: 0 calc(var(--pad) * -1); padding: 4rem var(--pad) 2rem; background: linear-gradient(transparent, var(--bg) 3.5rem); }
+  /* El historial llega hasta abajo: bajo la barra flotante de Safari se ve el hero, no una franja negra. */
+  .hero__log { width: 100%; opacity: 0.25; mask-image: none; }
+  .hero__body { margin: 0 calc(var(--pad) * -1); padding: 4rem var(--pad) 3.5rem; background: linear-gradient(transparent, var(--bg) 3.5rem); }
+  .ticker { margin-top: 0; background: var(--bg); }
   .section-head { flex-wrap: wrap; }
   .section-head__sub { text-align: left; }
   .slider__stage { cursor: auto; }
