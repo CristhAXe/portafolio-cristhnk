@@ -157,11 +157,11 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: 100svh;
-  min-height: 100dvh;
+  /* Cubre también la zona bajo la barra flotante de Safari; la cinta queda justo encima. */
+  min-height: 100lvh;
   display: grid;
   grid-template-rows: 1fr auto;
-  padding: 0 var(--pad);
+  padding: 0 var(--pad) calc(100lvh - 100svh);
   overflow: hidden;
   isolation: isolate;
 }
