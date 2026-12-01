@@ -1,12 +1,12 @@
 # Portafolio de Cristhian Nunoncca Kuriaki
 
-Portafolio personal publicado en GitHub Pages, con estilo de estudio inspirado en [antfood.com](https://www.antfood.com/): fondo negro, tipografía grotesca grande, carrusel de proyectos animado, stack en carruseles de logos, blog y páginas de detalle; en español e inglés.
+Portafolio personal publicado en GitHub Pages, con estilo de estudio inspirado en [antfood.com](https://www.antfood.com/): fondo negro, tipografía grotesca grande, carrusel de proyectos animado, stack con un carrusel de logos y el detalle por categorías, blog y páginas de detalle; en español e inglés.
 
 ## Stack
 
 - HTML y CSS estáticos, multipágina, construidos con Vite 8 (en `portafolio-cristh/`). Sin framework de UI ni dependencias de runtime.
 - Tipografía `'Inter Tight'` (Google Fonts con `display=swap`) para texto y `ui-monospace, Consolas, monospace` para código, diagramas y el log del hero.
-- JavaScript mínimo en `src/main.js`: idioma, menú móvil, historial de commits del hero, carrusel de proyectos, carruseles del stack, arrastre de tarjetas, filtros, copiar correo, aparición al hacer scroll y la palabra animada del footer.
+- JavaScript mínimo en `src/main.js`: idioma, menú móvil, historial de commits del hero, carrusel de proyectos, carrusel del stack, arrastre de tarjetas, filtros, copiar correo, aparición al hacer scroll y la palabra animada del footer.
 - Lint con Oxlint; deploy con GitHub Actions a GitHub Pages.
 
 ## Comandos
@@ -47,7 +47,8 @@ Todos desde `portafolio-cristh/`:
 - **Botones y etiquetas:** las acciones son botones blancos sólidos (`.pill`), y los enlaces llevan `→`. Las etiquetas de tipo son icono + texto (`.slide__kind`: maletín para «Trabajo», personas para «Proyecto en equipo»). No uses bordes blancos finos de 1 px en cápsulas: se pixelan.
 - **Barra superior:** en escritorio, el nombre a la izquierda («Cristhian Nunoncca» en blanco y «Kuriaki» en gris) y, a la derecha, el menú y el botón de idioma sobre cristal oscuro. En móvil (`≤ 700px`), solo el nombre, la cápsula «Menú» (abre el menú a pantalla completa) y el globo de idioma.
 - **Carruseles con barra:** los proyectos y los momentos de Sobre mí usan el mismo componente (`.slider[data-duration]` + `.slider__pages` dentro de la imagen); el de momentos lleva una línea de contexto bajo cada foto.
-- **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla o con su botón mínimo de pausa (`.slider__toggle`, también en el de momentos); los carruseles del stack sí se pausan con el mouse.
+- **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla o con su botón mínimo de pausa (`.slider__toggle`, también en el de momentos); el carrusel del stack sí se pausa con el mouse.
+- **Stack:** un solo carrusel con las ~12 tecnologías centrales; «Ver todo el stack» (`<details class="stack__all">`, sin JS) despliega todo por categorías (lenguajes y backend, datos, IA aplicada, frontend y apps, cloud y entrega, herramientas). Debajo, «Habilidades» en cápsulas: solo lo que el portafolio respalda. Una tecnología nueva se añade en su categoría y, si es central, también al carrusel.
 - **Móvil:** nada puede desbordar horizontalmente (`docScrollW === innerWidth`). En las tarjetas del carrusel, los diagramas completos se sustituyen por `.mflow` (3 pasos grandes) y la cifra va en una sola línea. En tablet (701–1100 px), la tarjeta de Michi Teach también usa `.mflow` (en vertical) en lugar del diagrama.
 
 ## Reglas de contenido
@@ -65,7 +66,7 @@ Todos desde `portafolio-cristh/`:
   - añade su tarjeta (`.slide`) en el carrusel de `index.html`, con logo, `--tint`, cifra, diagrama SVG animado, `.mflow` y `.company-note`;
   - añade una página `proyecto-<slug>.html`;
   - añade una tarjeta en `proyectos.html` con `data-tags` (`work`/`team` y áreas `backend`, `data`, `ai`);
-  - enlaza la página desde el carrusel y desde el stack.
+  - enlaza la página desde el carrusel y, si suma tecnologías, añádelas al stack.
 - Cada detalle de proyecto lleva:
   - «Mi mayor aporte»;
   - cifras;

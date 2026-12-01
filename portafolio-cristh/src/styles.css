@@ -707,11 +707,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .prose .howto__steps, .prose .built__grid { padding: 0; }
 .prose .howto__steps li, .prose .built__grid li { margin-top: 0; }
 
-/* ---------- Stack (dos carruseles de logos en sentidos opuestos) ---------- */
+/* ---------- Stack (un carrusel con lo central; el resto, por categorías al desplegar) ---------- */
 .stack { padding-left: 0; padding-right: 0; }
-.stack .section-head, .logos__label { margin-left: var(--pad); margin-right: var(--pad); }
-.logos__label { padding-bottom: 0.9rem; font-size: var(--fs-lg); line-height: 1.1; letter-spacing: -0.02em; }
-.logos__label + .logos { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.stack .section-head, .stack__all, .skills { margin-left: var(--pad); margin-right: var(--pad); }
 .logos {
   overflow: hidden;
   border-top: 1px solid var(--line-soft);
@@ -720,7 +718,6 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 }
 .logos__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
 .logos.is-running .logos__track { animation: marquee 60s linear infinite; }
-.logos--reverse.is-running .logos__track { animation-direction: reverse; }
 .logos:hover .logos__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -781,6 +778,23 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .ic--railway { --icon: url('./assets/stack/railway.svg'); }
 .ic--vercel { --icon: url('./assets/stack/vercel.svg'); }
 .ic--tailwindcss { --icon: url('./assets/stack/tailwindcss.svg'); --brand: #06b6d4; }
+
+/* «Ver todo el stack»: <details> sin JS; la flecha gira al abrir. */
+.stack__all { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.stack__all > summary { list-style: none; cursor: pointer; width: max-content; }
+.stack__all > summary::-webkit-details-marker { display: none; }
+.stack__all > summary::after { content: '↓'; transition: transform 0.3s var(--ease); }
+.stack__all[open] > summary::after { transform: rotate(180deg); }
+.stack__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 2rem clamp(1rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.stack__all[open] .stack__grid { animation: fade 0.4s ease both; }
+.stack__title { margin-bottom: 0.5rem; color: var(--muted); font-size: var(--fs-sm); }
+.stack__group ul { margin: 0; padding: 0; list-style: none; }
+.stack__group li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0; border-top: 1px solid var(--line-soft); font-size: var(--fs-base); }
+.stack__group .ic { flex: none; width: 1.35rem; height: 1.35rem; aspect-ratio: auto; }
+/* Habilidades: no son stack; cápsulas oscuras sólidas, sin borde fino. */
+.skills { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.skills__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.skills__list li { padding: 0.5rem 0.95rem; border-radius: 999px; background: #ffffff14; font-size: var(--fs-sm); }
 
 /* ---------- Footer ---------- */
 .foot { margin-top: clamp(6rem, 14vw, 12rem); padding: 0 var(--pad) 1rem; border-top: 1px solid var(--line); }
