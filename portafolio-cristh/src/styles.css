@@ -24,7 +24,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Teléfonos: la base escala con el ancho (16px en 375px, como el iPhone 12 mini), así el diseño guarda la misma proporción en cualquier iPhone. */
+@media (max-width: 480px) { html { font-size: clamp(14px, 4.2667vw, 18.4px); } }
 
 body {
   margin: 0;
