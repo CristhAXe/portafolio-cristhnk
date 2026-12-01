@@ -215,8 +215,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.ticker__track { display: inline-flex; gap: 5rem; padding-left: 5rem; animation: ticker 90s linear infinite; }
+.ticker__track { display: inline-flex; gap: 5rem; padding-left: 5rem; animation: ticker 200s linear infinite; }
 .ticker:hover .ticker__track { animation-play-state: paused; }
+/* Separador entre frases: el rojo de acento marca cada bloque mientras la cinta se mueve. */
+.ticker__sep { margin: 0 0.75em; color: var(--accent); font-style: normal; }
 .ticker:hover { color: var(--accent); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(0.4em); } }
