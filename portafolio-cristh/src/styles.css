@@ -431,7 +431,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .page.is-done .page__bar::after { transform: scaleX(1); }
 .page.is-active .page__bar::after { animation: fill var(--duration, 5s) linear forwards; }
 .slider.is-paused .page.is-active .page__bar::after { animation-play-state: paused; }
-.slider__stage:has(.slider__pages:hover) .cursor-pill { opacity: 0; }
+.slider__stage:has(.slider__pages:hover, .slider__toggle:hover) .cursor-pill { opacity: 0; }
 @keyframes fill { to { transform: scaleX(1); } }
 /* Pausa: icono pequeño al final de las barras; dos rayas (pausar) o un triángulo (reanudar). */
 .slider__pages:has(+ .slider__toggle) { right: calc(clamp(1rem, 3vw, 2.5rem) + 1.6rem); }
