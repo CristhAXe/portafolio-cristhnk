@@ -456,6 +456,14 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .rows p small { flex: none; color: var(--muted); font-size: inherit; text-align: right; }
 .rows p em { display: block; color: var(--muted); font-style: normal; }
 .rows .rows__title { border-top: 0; color: var(--muted); }
+/* Trabajo: primero, a todo el ancho y más grande; cada empleo lleva a su proyecto. */
+.rows--work { grid-column: 1 / -1; }
+.rows--work a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); font-size: var(--fs-lg); line-height: 1.1; letter-spacing: -0.02em; transition: opacity 0.3s; }
+.rows--work a em { display: block; margin-top: 0.4rem; color: var(--muted); font-size: var(--fs-base); font-style: normal; letter-spacing: 0; }
+.rows--work a small { flex: none; color: var(--muted); font-size: var(--fs-base); letter-spacing: 0; text-align: right; }
+.rows--work a small::after { content: '→'; display: inline-block; margin-left: 0.4em; color: var(--muted); transition: transform 0.3s var(--ease); }
+.rows--work a:hover small::after { transform: translateX(0.25rem); color: var(--fg); }
+.rows--work:has(a:hover) a:not(:hover) { opacity: 0.5; }
 .rows:has(p:not(.rows__title):hover) p:not(.rows__title):not(:hover) { opacity: 0.5; }
 
 /* ---------- Escritos (tarjetas arrastrables) ---------- */
