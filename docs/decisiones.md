@@ -41,3 +41,9 @@
 - **Contexto**: la versión v2 (estilo antfood) ya cubría home, proyectos, blog y artículos completos; mantener dos versiones duplicaba contenido.
 - **Decisión**: la v2 es el sitio. Se borra la versión clásica (queda en el historial de git) y las páginas pasan a nombres limpios: `index.html`, `proyectos.html`, `proyecto-<slug>.html`, `blog.html`, `nota-<slug>.html`, `post-<slug>.html`, con `src/styles.css` y `src/main.js`. Se quita el enlace «Versión clásica» del footer y el 404 adopta el estilo nuevo. Las reglas de `AGENTS.md` y `docs/arquitectura.md` se reescriben para este estilo.
 - **Alternativas descartadas**: mantener la clásica en una ruta aparte (dos sitios que actualizar); conservar los nombres `v2-*` (URLs feas y temporales).
+
+## 2026-12-01 · Roles buscados coherentes con la experiencia
+
+- **Contexto**: la cinta del hero decía «Backend Engineer · Software Engineer (Python) · AI Engineer» y el footer «Software Engineer · Backend · Python/FastAPI · Agentic Software Development», que no es un cargo que se busque.
+- **Decisión**: tres roles iguales en todo el sitio: Backend Engineer (Python), Software Engineer y AI Application Engineer. El backend en Python va primero porque es lo que más respaldan los proyectos (ERP, ETL, migraciones). «AI Application Engineer» describe integrar LLM, RAG y agentes en productos, sin prometer experiencia de ML en producción.
+- **Alternativas descartadas**: «AI Engineer» a secas (suele pedir ML/MLOps en producción y la evidencia de IA es de hackathon); backend + Data Engineer (más entrevistas, pero pierde el ángulo de IA).

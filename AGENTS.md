@@ -56,7 +56,7 @@ Todos desde `portafolio-cristh/`:
 - Todo texto visible va dentro de `<span lang="es">…</span><span lang="en">…</span>` (o bloques con `lang`), siempre en ambos idiomas. El idioma se cambia con el atributo `lang` de `<html>` y se guarda en `localStorage` (`portfolio-language`).
 - **Tono:** cercano, directo y sobrio. El enfoque es mejora continua e implementaciones cuidadas, no «backend perfecto». Muestra solo trabajo entregado y verificable, sin edad, etiquetas CEFR ni promesas futuras.
 - **Cargo:** Software Engineer, que es el cargo actual. «Software Developer Intern» solo para Functional Neuro Lab.
-- **Roles buscados:** como máximo 2–3 y coherentes con la marca: Backend Engineer, Software Engineer (Python) y AI Engineer (IA aplicada).
+- **Roles buscados:** exactamente estos tres, con el mismo texto en la cinta del hero, el footer, el CV y LinkedIn: Backend Engineer (Python), Software Engineer y AI Application Engineer. La modalidad (Remoto / Híbrido) va aparte, no como rol.
 - **Sin repeticiones:** dentro de cada proyecto, cada dato aparece una sola vez. La descripción dice qué es, la cifra el resultado, el título la mejora concreta y la línea de fecha tu rol.
 
 ## Proyectos
