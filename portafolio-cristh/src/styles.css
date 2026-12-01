@@ -709,7 +709,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 
 /* ---------- Stack (un carrusel con lo central; el resto, por categorías al desplegar) ---------- */
 .stack { padding-left: 0; padding-right: 0; }
-.stack .section-head, .stack__all, .skills { margin-left: var(--pad); margin-right: var(--pad); }
+.stack .section-head, .stack__all, .skills > .stack__title { margin-left: var(--pad); margin-right: var(--pad); }
 .logos {
   overflow: hidden;
   border-top: 1px solid var(--line-soft);
@@ -791,10 +791,11 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .stack__group ul { margin: 0; padding: 0; list-style: none; }
 .stack__group li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0; border-top: 1px solid var(--line-soft); font-size: var(--fs-base); }
 .stack__group .ic { flex: none; width: 1.35rem; height: 1.35rem; aspect-ratio: auto; }
-/* Habilidades: no son stack; cápsulas oscuras sólidas, sin borde fino. */
+/* Habilidades: no son stack; una fila de texto grande que gira como la de logos. */
 .skills { margin-top: clamp(2.5rem, 5vw, 4rem); }
-.skills__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.skills__list li { padding: 0.5rem 0.95rem; border-radius: 999px; background: #ffffff14; font-size: var(--fs-sm); }
+.skills > .stack__title { margin-bottom: 0.9rem; }
+.logos--text .logos__track li > * { width: auto; padding: clamp(1.1rem, 2.2vw, 1.6rem) clamp(1.5rem, 3vw, 2.5rem); font-size: var(--fs-lg); line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+.logos--text .logos__track li > * > span { margin-top: 0; font-size: inherit; }
 
 /* ---------- Footer ---------- */
 .foot { margin-top: clamp(6rem, 14vw, 12rem); padding: 0 var(--pad) 1rem; border-top: 1px solid var(--line); }
