@@ -305,6 +305,13 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .michi-shot__cat { position: absolute; right: 0.75rem; bottom: calc(100% - 1.1rem); width: 4.5rem; height: auto; image-rendering: pixelated; }
 .slide.is-active .michi-shot__cat { animation: peek 0.8s var(--ease) 0.8s both; }
 @keyframes peek { from { opacity: 0; transform: translateY(60%); } }
+/* Tablet: el texto guarda su ancho y la captura, más chica, se corre a la derecha junto al diagrama. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .slide__visual--michi { grid-template-columns: minmax(14rem, 1fr) auto minmax(0, 1fr); }
+  .slide__visual--michi > .company-note { font-size: var(--fs-base); }
+  .michi-shot__img { height: calc(var(--visual-h) - 12rem); }
+  .michi-shot__cat { width: 3.5rem; }
+}
 
 /* Móvil: tres pasos grandes que aparecen en orden; el último toma el color del logo. */
 .mflow { display: none; }
@@ -440,7 +447,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .about__facts div { padding-top: 1rem; border-top: 1px solid var(--line); }
 .about__facts dt { font-size: var(--fs-xl); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
 .about__facts dd { max-width: 18rem; margin: 0.6rem 0 0; color: var(--muted); font-size: var(--fs-base); }
-.about__cols { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
+/* Dos columnas solo si caben (~20rem cada una); en tablet pasan a una sin cortar textos. */
+.about__cols { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
 
 .rows p { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--line-soft); transition: opacity 0.3s; font-size: var(--fs-base); }
 .rows p small { flex: none; color: var(--muted); font-size: inherit; text-align: right; }
@@ -774,20 +782,14 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .foot__legal a:hover { color: var(--fg); }
 
 /* ---------- Móvil ---------- */
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .slide__client { grid-column: 1 / -1; }
   .slide__title { grid-column: 1 / -1; }
   .slide__period { grid-column: 1 / -1; justify-items: start; text-align: left; margin-top: 0.5rem; }
   .about__photo { grid-column: 1 / -1; grid-row: auto; position: static; max-width: 22rem; }
   .about__text, .about__facts, .about__cols { grid-column: 1 / -1; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pd__aside { grid-column: 1 / 5; }
-  .pd__body { grid-column: 5 / -1; }
   .foot__lead, .foot__mail { grid-column: 1 / -1; }
   .foot__cols { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 700px) {
   .bar { inset: 0.6rem var(--pad) auto; }
   /* Móvil: solo el nombre y "Menú"; el menú se abre a pantalla completa, como en antfood. */
   .bar__name { padding: 0 0.9rem; }
@@ -855,7 +857,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__visual > .big-metric { align-self: start; }
   .fx text { font-size: 15px; }
   .fx .t-mono, .fx .t-small { font-size: 12px; }
-  .about__cols { grid-template-columns: 1fr; gap: 2rem; }
+  .about__cols { gap: 2rem; }
   .tiles { grid-template-columns: 1fr; }
   .pd__aside, .pd__body { grid-column: 1 / -1; position: static; }
   .prose .facts, .howto__steps, .built__grid, .prose .figure-pair { grid-template-columns: 1fr; }
