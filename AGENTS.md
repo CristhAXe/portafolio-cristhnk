@@ -72,7 +72,8 @@ Todos desde `portafolio-cristh/`:
   - Problema y Resultado;
   - «Lo que hice»;
   - el flujo interactivo con tu parte resaltada;
-  - la ficha lateral: empresa o hackathon, rol, periodo, stack y enlaces;
+  - la ficha lateral: empresa o hackathon, rol, periodo, stack y enlaces internos (p. ej., la nota técnica);
+  - si hay demo, video o repositorio público, van como botones `.pd__actions` bajo la entradilla (principal `.pill`, el resto `.pill--ghost`), no en la ficha;
   - «Siguiente proyecto».
 
 ## Blog (notas y posts)

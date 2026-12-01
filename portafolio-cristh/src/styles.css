@@ -152,6 +152,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a.pill::after { content: '→'; transition: transform 0.3s var(--ease); }
 .pill:hover { background: #dcdcdc; }
 a.pill:hover::after { transform: translateX(0.25rem); }
+/* Acción secundaria: cápsula oscura sólida (sin borde fino, que se pixela). */
+.pill--ghost { background: #ffffff1f; color: var(--fg); }
+.pill--ghost:hover { background: #ffffff33; }
 
 [data-reveal] { transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(2rem); }
@@ -542,6 +545,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .doc__meta { color: var(--muted); font-size: var(--fs-sm); }
 .doc__title { font-size: clamp(3rem, 8vw, 7.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; }
 .doc__lead { max-width: 44rem; font-size: var(--fs-lg); line-height: 1.15; letter-spacing: -0.02em; }
+.pd__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 .doc__banner {
   display: grid;
   place-items: center;
