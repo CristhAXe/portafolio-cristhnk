@@ -9,7 +9,7 @@ Sitio estático multipágina, sin backend ni base de datos. Estilo de estudio in
   - **«Mejoras que se notan»:** carrusel de 4 proyectos. Cada tarjeta lleva logo, color propio, cifra, diagrama SVG animado y barras de progreso dentro de la imagen.
   - **Sobre mí:** foto fija, resumen en cifras y listas de Capacidades, Trabajo, Educación y Cursos.
   - **Blog:** tarjetas arrastrables.
-  - **Stack:** dos carruseles de logos en sentidos opuestos.
+  - **Stack:** un carrusel de logos con lo central, «Ver todo el stack» desplegable por categorías y una línea de habilidades.
 - `proyectos.html` y `blog.html`: índices en cuadrícula con filtros por `data-tags`.
 - `proyecto-<slug>.html`: portada con la misma imagen animada del carrusel, ficha lateral fija y el detalle completo, con «Mi mayor aporte», cifras, problema y resultado, «Lo que hice» y el flujo interactivo.
 - `nota-<slug>.html` y `post-<slug>.html`: artículo completo en una columna de lectura, con índice, código, comparador Antes/Después, flujos y notas de trade-off.
@@ -33,7 +33,7 @@ Bloques independientes. Cada uno comprueba que su elemento exista, porque el mis
 - menú móvil;
 - historial de commits del hero;
 - carrusel de proyectos, que avanza con `animationend` de la barra activa y se pausa fuera de pantalla;
-- carruseles del stack;
+- carrusel del stack;
 - arrastre de tarjetas;
 - filtros;
 - copiar correo;
@@ -42,7 +42,7 @@ Bloques independientes. Cada uno comprueba que su elemento exista, porque el mis
 
 ## Movimiento
 
-Todo respeta `prefers-reduced-motion`. En ese caso, los diagramas muestran su estado final, el carrusel no avanza solo y los carruseles del stack quedan quietos.
+Todo respeta `prefers-reduced-motion`. En ese caso, los diagramas muestran su estado final, el carrusel no avanza solo y el carrusel del stack queda quieto.
 
 ## Build
 
