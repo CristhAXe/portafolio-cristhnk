@@ -47,8 +47,8 @@ Todos desde `portafolio-cristh/`:
 - **Botones y etiquetas:** las acciones son botones blancos sólidos (`.pill`), y los enlaces llevan `→`. Las etiquetas de tipo son icono + texto (`.slide__kind`: maletín para «Trabajo», personas para «Proyecto en equipo»). No uses bordes blancos finos de 1 px en cápsulas: se pixelan.
 - **Barra superior:** en escritorio, el nombre a la izquierda («Cristhian Nunoncca» en blanco y «Kuriaki» en gris) y, a la derecha, el menú y el botón de idioma sobre cristal oscuro. En móvil (`≤ 700px`), solo el nombre, la cápsula «Menú» (abre el menú a pantalla completa) y el globo de idioma.
 - **Carruseles con barra:** los proyectos y los momentos de Sobre mí usan el mismo componente (`.slider[data-duration]` + `.slider__pages` dentro de la imagen); el de momentos lleva una línea de contexto bajo cada foto.
-- **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla; los carruseles del stack sí se pausan con el mouse.
-- **Móvil:** nada puede desbordar horizontalmente (`docScrollW === innerWidth`). En las tarjetas del carrusel, los diagramas completos se sustituyen por `.mflow` (3 pasos grandes) y la cifra va en una sola línea.
+- **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla o con su botón mínimo de pausa (`.slider__toggle`, también en el de momentos); los carruseles del stack sí se pausan con el mouse.
+- **Móvil:** nada puede desbordar horizontalmente (`docScrollW === innerWidth`). En las tarjetas del carrusel, los diagramas completos se sustituyen por `.mflow` (3 pasos grandes) y la cifra va en una sola línea. En tablet (701–1100 px), la tarjeta de Michi Teach también usa `.mflow` (en vertical) en lugar del diagrama.
 
 ## Reglas de contenido
 
