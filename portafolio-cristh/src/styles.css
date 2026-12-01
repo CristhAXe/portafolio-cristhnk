@@ -208,10 +208,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .ticker {
   display: block;
   margin: 1.5rem calc(var(--pad) * -1) 0;
-  padding: clamp(0.8rem, 1.6vw, 1.25rem) 0;
+  padding: clamp(0.7rem, 1.2vw, 1rem) 0;
   border-top: 1px solid var(--line);
   overflow: hidden;
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
