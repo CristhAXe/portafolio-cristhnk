@@ -225,7 +225,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ---------- Intro ---------- */
-/* «software engineer» se escribe con pluma sobre vidrio oscuro y debajo aparece «IA aplicada»; el hero ya está detrás y el vidrio se aclara al final. */
+/* «software engineer» y debajo «applied AI» se escriben a pluma sobre vidrio oscuro; el hero ya está detrás y el vidrio se aclara al final. */
 .intro { display: none; }
 .intro-on .intro {
   position: fixed;
@@ -234,18 +234,18 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   display: grid;
   place-content: center;
   justify-items: center;
-  row-gap: 1rem;
+  row-gap: 0.25rem;
   padding: var(--pad);
   background: #000000a6;
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
   /* Respaldo sin JS: el vidrio se va solo. */
-  animation: intro-out 0.9s var(--ease) 6.5s forwards;
+  animation: intro-out 0.7s var(--ease) 4.5s forwards;
 }
-.intro.is-out { pointer-events: none; animation: intro-out 0.9s var(--ease) forwards; }
+.intro.is-out { pointer-events: none; animation: intro-out 0.7s var(--ease) forwards; }
 .intro__word { width: min(52rem, 88vw); height: auto; overflow: visible; }
-.intro__sub { margin: 0; color: var(--muted); font-size: var(--fs-md); opacity: 0; animation: intro-sub 0.8s var(--ease) 3.1s forwards; }
-@keyframes intro-sub { from { opacity: 0; transform: translateY(0.4em); } to { opacity: 1; transform: none; } }
+/* Segunda línea al 60 % del tamaño de letra de la primera (0,79 es la proporción entre sus anchos). */
+.intro__word--sub { width: calc(min(52rem, 88vw) * 0.79 * 0.6); }
 /* Pluma: cada letra está rellena y una máscara la descubre con un trazo grueso que recorre su contorno.
    Cada trazo dura según su largo (--d), empieza donde termina el anterior (--t) y se detiene al cubrir la letra (--to). */
 .intro__ink { fill: var(--fg); }

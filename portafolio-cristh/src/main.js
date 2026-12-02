@@ -274,7 +274,7 @@ if (swap) {
   })
 }
 
-// Intro: al terminar de escribirse «software engineer» (o con cualquier toque, tecla o scroll) el vidrio se aclara y entra el titular.
+// Intro: al terminar de escribirse «software engineer / applied AI» (o con cualquier toque, tecla o scroll) el vidrio se aclara y entra el titular.
 const intro = document.getElementById('intro')
 if (intro && document.documentElement.classList.contains('intro-on')) {
   const events = ['pointerdown', 'keydown', 'wheel', 'touchmove']
@@ -286,6 +286,6 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     // Solo el fundido del vidrio: las animaciones de las letras también disparan animationend.
     intro.addEventListener('animationend', (event) => { if (event.target === intro) intro.remove() })
   }
-  const timer = setTimeout(release, 4600)
+  const timer = setTimeout(release, 2900)
   events.forEach((type) => addEventListener(type, release, { passive: true }))
 }
