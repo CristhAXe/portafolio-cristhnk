@@ -875,16 +875,14 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__tags, .slide__period small { display: none; }
   .slide__client, .slide__title { font-size: var(--fs-md); line-height: 1.2; }
   .slide__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--muted); }
-  /* Móvil: el inicio es una tarjeta a pantalla completa, como en antfood. Tres filas (historial, texto, cinta):
+  /* Móvil: el inicio ocupa la pantalla completa, con el mismo fondo negro que el resto. Tres filas (historial, texto, cinta):
      el historial ocupa solo el espacio libre y nunca pasa detrás del texto, en ninguna altura de pantalla.
      svh es fijo: el hero no cambia de alto (ni parpadea) cuando Safari muestra o esconde sus barras. */
-  .hero { display: block; min-height: 0; padding: var(--pad); overflow: visible; }
+  .hero { display: block; min-height: 0; padding: 0; overflow: visible; }
   .hero__screen {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto auto;
-    height: calc(100svh - var(--pad) * 2);
-    border-radius: 1.25rem;
-    background: var(--charcoal);
+    height: 100svh;
     overflow: hidden;
     isolation: isolate;
   }
@@ -892,14 +890,14 @@ a.pill:hover::after { transform: translateX(0.25rem); }
     position: static;
     width: auto;
     min-height: 0;
-    padding: 4.5rem 1.25rem 0;
+    padding: 4.5rem var(--pad) 0;
     font-size: var(--fs-xs);
     opacity: 0.35;
     -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
     mask-image: linear-gradient(to bottom, #000 35%, transparent);
   }
   .hero__log span { overflow: hidden; text-overflow: ellipsis; }
-  .hero__body { margin: 0; padding: 1rem 1.25rem 1.5rem; background: none; }
+  .hero__body { margin: 0; padding: 1rem var(--pad) 1.5rem; background: none; }
   .ticker { margin: 0; background: none; }
   .section-head { flex-wrap: wrap; }
   .section-head__sub { text-align: left; }
