@@ -20,6 +20,19 @@ menuButton.addEventListener('click', () => setMenu(!bar.classList.contains('is-o
 bar.querySelectorAll('.bar__nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)))
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false) })
 
+// En el iPhone, 100svh acaba antes de la pastilla de Safari y el historial queda debajo de la cinta.
+const hero = document.querySelector('.hero')
+const phone = matchMedia('(max-width: 700px)')
+if (hero && window.visualViewport) {
+  const fitHero = () => {
+    if (!phone.matches) hero.style.minHeight = ''
+    else if (window.scrollY === 0) hero.style.minHeight = `${Math.round(visualViewport.height)}px`
+  }
+  fitHero()
+  visualViewport.addEventListener('resize', fitHero)
+  phone.addEventListener('change', fitHero)
+}
+
 // Hero: un `git log --graph` de la vida real; cada commit es una idea de cómo trabajo.
 const log = document.getElementById('commit-log')
 if (log) {
