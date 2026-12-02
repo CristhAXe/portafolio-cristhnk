@@ -241,7 +241,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   animation: intro-out 0.9s var(--ease) 5.5s forwards;
 }
 .intro.is-out { pointer-events: none; animation: intro-out 0.9s var(--ease) forwards; }
-.intro__word { width: min(46rem, 84vw); height: auto; overflow: visible; }
+.intro__word { width: min(46rem, 84vw); height: auto; overflow: visible; transform-origin: 0 50%; }
 .intro__word path {
   fill: var(--fg);
   fill-opacity: 0;
@@ -250,9 +250,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+  /* Un solo gesto: cada letra dura según su largo (--d) y empieza donde termina la anterior (--t). */
   animation:
-    intro-write 0.8s ease-in-out calc(0.2s + var(--i) * 0.22s) forwards,
-    intro-fill 0.45s ease-out calc(0.75s + var(--i) * 0.22s) forwards;
+    intro-write var(--d) linear var(--t) forwards,
+    intro-fill 0.45s ease-out calc(var(--t) + var(--d) * 0.7) forwards;
 }
 @keyframes intro-write { to { stroke-dashoffset: 0; } }
 @keyframes intro-fill { to { fill-opacity: 1; } }
