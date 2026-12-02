@@ -170,6 +170,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   overflow: hidden;
   isolation: isolate;
 }
+/* En escritorio no genera caja: los hijos siguen en la cuadrícula del hero. */
+.hero__screen { display: contents; }
 .hero__log {
   position: absolute;
   inset: 0 0 0 auto;
@@ -873,11 +875,13 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__tags, .slide__period small { display: none; }
   .slide__client, .slide__title { font-size: var(--fs-md); line-height: 1.2; }
   .slide__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--muted); }
-  /* svh no llega a la pastilla de Safari; la altura visible la fija main.js. Sin máscara: WebKit no recorta un log con mask y se ve bajo la cinta. */
-  .hero { min-height: 100svh; padding-bottom: 0; overflow: clip; }
-  .hero__log { width: 100%; opacity: 0.25; font-size: var(--fs-xs); -webkit-mask-image: none; mask-image: none; }
+  /* dvh llena la pantalla que se ve. El marco interior es svh y no se mueve cuando Safari muestra o esconde la pastilla. */
+  .hero { display: block; height: 100dvh; min-height: 100dvh; padding: 0; overflow: clip; }
+  .hero__screen { display: grid; position: relative; grid-template-rows: 1fr auto; height: 100svh; padding: 0 var(--pad); overflow: clip; }
+  /* Misma máscara que en escritorio, más corta: se apaga sobre «Software Engineer» y no baja del titular. */
+  .hero__log { width: 100%; opacity: 0.25; font-size: var(--fs-xs); -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 70%); }
   .hero__log span { overflow: hidden; text-overflow: ellipsis; }
-  .hero__body { margin: 0 calc(var(--pad) * -1); padding: 4rem var(--pad) 3.5rem; background: linear-gradient(transparent, var(--bg) 3.5rem); }
+  .hero__body { margin: 0 calc(var(--pad) * -1); padding: 4rem var(--pad) 3.5rem; background: linear-gradient(to bottom, transparent, var(--bg) 6rem); }
   .ticker { margin-top: 0; background: var(--bg); }
   .section-head { flex-wrap: wrap; }
   .section-head__sub { text-align: left; }
