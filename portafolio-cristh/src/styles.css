@@ -873,8 +873,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__tags, .slide__period small { display: none; }
   .slide__client, .slide__title { font-size: var(--fs-md); line-height: 1.2; }
   .slide__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--muted); }
-  /* El historial llega hasta abajo: bajo la barra flotante de Safari se ve el hero, no una franja negra. */
-  .hero__log { width: 100%; opacity: 0.25; mask-image: none; }
+  /* El hero mide lo visible (svh): en iOS la diferencia lvh − svh supera a la barra flotante y dejaba el historial bajo la cinta. */
+  .hero { min-height: 100svh; padding-bottom: 0; }
+  .hero__log { width: 100%; opacity: 0.25; font-size: var(--fs-xs); mask-image: linear-gradient(to bottom, #000 0, #000 30%, transparent 60%); }
+  .hero__log span { overflow: hidden; text-overflow: ellipsis; }
   .hero__body { margin: 0 calc(var(--pad) * -1); padding: 4rem var(--pad) 3.5rem; background: linear-gradient(transparent, var(--bg) 3.5rem); }
   .ticker { margin-top: 0; background: var(--bg); }
   .section-head { flex-wrap: wrap; }
