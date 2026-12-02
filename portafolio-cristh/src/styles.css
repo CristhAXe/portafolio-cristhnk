@@ -242,21 +242,20 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 }
 .intro.is-out { pointer-events: none; animation: intro-out 0.9s var(--ease) forwards; }
 .intro__word { width: min(46rem, 84vw); height: auto; overflow: visible; transform-origin: 0 50%; }
-.intro__word path {
-  fill: var(--fg);
-  fill-opacity: 0;
+/* Pluma: cada letra está rellena y una máscara la descubre con un trazo grueso que recorre su contorno.
+   Cada trazo dura según su largo (--d), empieza donde termina el anterior (--t) y se detiene al cubrir la letra (--to). */
+.intro__ink { fill: var(--fg); }
+.intro__word mask path {
+  fill: none;
   stroke: var(--fg);
-  stroke-width: 1.2px;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
+  stroke-width: 120;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  /* Un solo gesto: cada letra dura según su largo (--d) y empieza donde termina la anterior (--t). */
-  animation:
-    intro-write var(--d) linear var(--t) forwards,
-    intro-fill 0.45s ease-out calc(var(--t) + var(--d) * 0.7) forwards;
+  animation: intro-pen var(--d) linear var(--t) forwards;
 }
-@keyframes intro-write { to { stroke-dashoffset: 0; } }
-@keyframes intro-fill { to { fill-opacity: 1; } }
+@keyframes intro-pen { to { stroke-dashoffset: var(--to); } }
 @keyframes intro-out {
   to { opacity: 0; visibility: hidden; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
 }
