@@ -47,3 +47,9 @@
 - **Contexto**: la cinta del hero decía «Backend Engineer · Software Engineer (Python) · AI Engineer» y el footer «Software Engineer · Backend · Python/FastAPI · Agentic Software Development», que no es un cargo que se busque.
 - **Decisión**: tres roles iguales en todo el sitio: Backend Engineer (Python), Software Engineer y AI Application Engineer. El backend en Python va primero porque es lo que más respaldan los proyectos (ERP, ETL, migraciones). «AI Application Engineer» describe integrar LLM, RAG y agentes en productos, sin prometer experiencia de ML en producción.
 - **Alternativas descartadas**: «AI Engineer» a secas (suele pedir ML/MLOps en producción y la evidencia de IA es de hackathon); backend + Data Engineer (más entrevistas, pero pierde el ángulo de IA).
+
+## 2026-12-02 · Intro escrita a pluma sobre vidrio oscuro
+
+- **Contexto**: la home entraba directo al hero; se buscaba una primera impresión de estudio, al estilo de las intros de antfood.com.
+- **Decisión**: un intro solo en la home, una vez por sesión y nunca con movimiento reducido. «software engineer» y «applied AI» se escriben a pluma sobre un vidrio oscuro (`backdrop-filter`) con el hero ya cargado detrás; al terminar, un círculo se abre en el vidrio desde donde terminó la pluma (o desde el toque) y entra el titular. Las letras son los contornos de la fuente Sacramento (SIL OFL) convertidos a SVG una sola vez: no se descarga ninguna fuente. Cada letra rellena se descubre con una máscara de trazo grueso que recorre su contorno. Se salta con cualquier toque, tecla o scroll; dura ~3,7 s.
+- **Alternativas descartadas**: cargar una fuente cursiva y revelarla con un barrido (no se ve escrita); dibujar solo el contorno de las letras (se ve como un trazo doble); librerías de animación (lo resuelven CSS y ~30 líneas de JS).

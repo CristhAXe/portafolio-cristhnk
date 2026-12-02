@@ -273,3 +273,37 @@ if (swap) {
     typing = false
   })
 }
+
+// Intro: al terminar de escribirse «software engineer / applied AI» (o con cualquier toque, tecla o scroll)
+// se abre un círculo en el vidrio que deja ver la página y entra el titular.
+const intro = document.getElementById('intro')
+if (intro && document.documentElement.classList.contains('intro-on')) {
+  const events = ['pointerdown', 'keydown', 'wheel', 'touchmove']
+  // El círculo nace donde termina la pluma: el centro de la última letra escrita.
+  const penEnd = () => {
+    const box = intro.querySelector('.intro__word--sub .intro__ink:last-of-type')?.getBoundingClientRect()
+    return box?.width ? [box.left + box.width / 2, box.top + box.height / 2] : [innerWidth / 2, innerHeight / 2]
+  }
+  const release = (event) => {
+    clearTimeout(timer)
+    events.forEach((type) => removeEventListener(type, release))
+    document.documentElement.classList.remove('intro-hold')
+    intro.classList.add('is-out')
+    const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : penEnd()
+    // Radio final: hasta la esquina más lejana. Empieza lento y acelera hacia los bordes.
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    const start = performance.now()
+    const frame = (now) => {
+      const progress = Math.min((now - start) / 800, 1)
+      const radius = end * progress ** 2.2
+      const mask = `radial-gradient(circle at ${x}px ${y}px, transparent ${radius}px, #000 ${radius + 1}px)`
+      intro.style.webkitMaskImage = mask
+      intro.style.maskImage = mask
+      if (progress < 1) requestAnimationFrame(frame)
+      else intro.remove()
+    }
+    requestAnimationFrame(frame)
+  }
+  const timer = setTimeout(release, 2900)
+  events.forEach((type) => addEventListener(type, release, { passive: true }))
+}
