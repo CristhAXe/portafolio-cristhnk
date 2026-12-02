@@ -274,11 +274,10 @@ if (swap) {
   })
 }
 
-// Intro: al terminar de escribirse «software engineer / applied AI» (o con cualquier toque, tecla o scroll)
+// Intro: al terminar de escribirse «software engineer / applied AI» (o al tocar o pulsar una tecla)
 // se abre un círculo en el vidrio que deja ver la página y entra el titular.
 const intro = document.getElementById('intro')
 if (intro && document.documentElement.classList.contains('intro-on')) {
-  const events = ['pointerdown', 'keydown', 'wheel', 'touchmove']
   // El círculo nace donde termina la pluma: el centro de la última letra escrita.
   const penEnd = () => {
     const box = intro.querySelector('.intro__word--sub .intro__ink:last-of-type')?.getBoundingClientRect()
@@ -286,7 +285,8 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
   }
   const release = (event) => {
     clearTimeout(timer)
-    events.forEach((type) => removeEventListener(type, release))
+    removeEventListener('pointerdown', release)
+    removeEventListener('keydown', release)
     document.documentElement.classList.remove('intro-hold')
     intro.classList.add('is-out')
     const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : penEnd()
@@ -294,7 +294,7 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
     const start = performance.now()
     const frame = (now) => {
-      const progress = Math.min((now - start) / 800, 1)
+      const progress = Math.min((now - start) / (innerWidth <= 700 ? 1100 : 800), 1)
       const radius = end * progress ** 2.2
       const mask = `radial-gradient(circle at ${x}px ${y}px, transparent ${radius}px, #000 ${radius + 1}px)`
       intro.style.webkitMaskImage = mask
@@ -304,6 +304,17 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     }
     requestAnimationFrame(frame)
   }
-  const timer = setTimeout(release, 2900)
-  events.forEach((type) => addEventListener(type, release, { passive: true }))
+  // Se abre cuando la pluma termina de verdad (no a un tiempo fijo desde que carga el JS) y deja la palabra a la vista un momento.
+  // Duración de la escritura según los tiempos de cada trazo (--t + --d) y el ritmo (--pace).
+  const pace = parseFloat(getComputedStyle(intro).getPropertyValue('--pace')) || 1
+  const writing = Math.max(...[...intro.querySelectorAll('mask path')].map((path) =>
+    parseFloat(path.style.getPropertyValue('--t')) + parseFloat(path.style.getPropertyValue('--d')))) * pace * 1000
+  const hold = innerWidth <= 700 ? 1000 : 700
+  // Se abre cuando la pluma termina, contando desde que empezó a escribir de verdad (no desde que carga este JS).
+  const first = intro.getAnimations({ subtree: true }).find((animation) => animation.animationName === 'intro-pen')
+  const elapsed = first?.startTime != null ? document.timeline.currentTime - first.startTime : 0
+  const timer = setTimeout(release, Math.max(writing - elapsed, 0) + hold)
+  // Solo se salta con un toque o una tecla: deslizar sin querer al abrir la página en el móvil lo cortaba.
+  addEventListener('pointerdown', release, { passive: true })
+  addEventListener('keydown', release)
 }
