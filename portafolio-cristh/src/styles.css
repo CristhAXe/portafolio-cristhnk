@@ -238,9 +238,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
   /* Respaldo sin JS: el vidrio se va solo. */
-  animation: intro-out 0.7s var(--ease) 4s forwards;
+  animation: intro-out 0.9s var(--ease) 5.5s forwards;
 }
-.intro.is-out { pointer-events: none; animation: intro-out 0.7s var(--ease) forwards; }
+.intro.is-out { pointer-events: none; animation: intro-out 0.9s var(--ease) forwards; }
 .intro__word { width: min(46rem, 84vw); height: auto; overflow: visible; }
 .intro__word path {
   fill: var(--fg);
@@ -251,8 +251,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation:
-    intro-write 0.45s ease-in-out calc(0.15s + var(--i) * 0.12s) forwards,
-    intro-fill 0.35s ease-out calc(0.45s + var(--i) * 0.12s) forwards;
+    intro-write 0.8s ease-in-out calc(0.2s + var(--i) * 0.22s) forwards,
+    intro-fill 0.45s ease-out calc(0.75s + var(--i) * 0.22s) forwards;
 }
 @keyframes intro-write { to { stroke-dashoffset: 0; } }
 @keyframes intro-fill { to { fill-opacity: 1; } }

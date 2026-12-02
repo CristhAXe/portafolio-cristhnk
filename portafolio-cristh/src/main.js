@@ -286,6 +286,6 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     // Solo el fundido del vidrio: las animaciones de las letras también disparan animationend.
     intro.addEventListener('animationend', (event) => { if (event.target === intro) intro.remove() })
   }
-  const timer = setTimeout(release, 1800)
+  const timer = setTimeout(release, 3500)
   events.forEach((type) => addEventListener(type, release, { passive: true }))
 }
