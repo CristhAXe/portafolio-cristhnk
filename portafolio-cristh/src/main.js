@@ -273,3 +273,19 @@ if (swap) {
     typing = false
   })
 }
+
+// Intro: al terminar de escribirse «cristhian» (o con cualquier toque, tecla o scroll) el vidrio se aclara y entra el titular.
+const intro = document.getElementById('intro')
+if (intro && document.documentElement.classList.contains('intro-on')) {
+  const events = ['pointerdown', 'keydown', 'wheel', 'touchmove']
+  const release = () => {
+    clearTimeout(timer)
+    events.forEach((type) => removeEventListener(type, release))
+    document.documentElement.classList.remove('intro-hold')
+    intro.classList.add('is-out')
+    // Solo el fundido del vidrio: las animaciones de las letras también disparan animationend.
+    intro.addEventListener('animationend', (event) => { if (event.target === intro) intro.remove() })
+  }
+  const timer = setTimeout(release, 1800)
+  events.forEach((type) => addEventListener(type, release, { passive: true }))
+}

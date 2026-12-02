@@ -224,6 +224,44 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 @keyframes rise { from { opacity: 0; transform: translateY(0.4em); } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
+/* ---------- Intro ---------- */
+/* «cristhian» se escribe letra a letra sobre vidrio oscuro; el hero ya está detrás y el vidrio se aclara al final. */
+.intro { display: none; }
+.intro-on .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--pad);
+  background: #000000a6;
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  /* Respaldo sin JS: el vidrio se va solo. */
+  animation: intro-out 0.7s var(--ease) 4s forwards;
+}
+.intro.is-out { pointer-events: none; animation: intro-out 0.7s var(--ease) forwards; }
+.intro__word { width: min(46rem, 84vw); height: auto; overflow: visible; }
+.intro__word path {
+  fill: var(--fg);
+  fill-opacity: 0;
+  stroke: var(--fg);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    intro-write 0.45s ease-in-out calc(0.15s + var(--i) * 0.12s) forwards,
+    intro-fill 0.35s ease-out calc(0.45s + var(--i) * 0.12s) forwards;
+}
+@keyframes intro-write { to { stroke-dashoffset: 0; } }
+@keyframes intro-fill { to { fill-opacity: 1; } }
+@keyframes intro-out {
+  to { opacity: 0; visibility: hidden; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+/* El titular espera a que el vidrio se aclare para entrar. */
+.intro-hold .hero__title span, .intro-hold .hero__sub { animation-play-state: paused; }
+
 /* ---------- Proyectos (carrusel) ---------- */
 .work, .about, .writing, .stack { padding: clamp(4rem, 10vw, 10rem) var(--pad) 0; }
 
