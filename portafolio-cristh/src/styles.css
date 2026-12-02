@@ -226,7 +226,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 
 /* ---------- Intro ---------- */
 /* «software engineer» y debajo «applied AI» se escriben a pluma sobre vidrio oscuro; el hero ya está detrás y el vidrio se aclara al final. */
-.intro { display: none; }
+.intro { display: none; --pace: 1; }
+/* Mientras se escribe, la página no se desplaza por debajo del vidrio. */
+.intro-hold, .intro-hold body { overflow: hidden; }
 .intro-on .intro {
   position: fixed;
   inset: 0;
@@ -240,7 +242,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   backdrop-filter: blur(24px) saturate(140%);
   /* Respaldo sin JS: el vidrio se va solo. */
-  animation: intro-out 0.7s var(--ease) 4.5s forwards;
+  animation: intro-out 0.7s var(--ease) 9s forwards;
+  touch-action: none;
 }
 /* Salida: el texto se recoge y el JS abre un círculo en el vidrio (máscara radial) desde donde terminó la pluma o desde el toque. */
 .intro.is-out { pointer-events: none; animation: none; }
@@ -260,7 +263,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  animation: intro-pen var(--d) linear var(--t) forwards;
+  /* --pace estira todo el ritmo (más lento en móvil). */
+  animation: intro-pen calc(var(--d) * var(--pace)) linear calc(var(--t) * var(--pace)) forwards;
 }
 @keyframes intro-pen { to { stroke-dashoffset: var(--to); } }
 @keyframes intro-out {
@@ -879,6 +883,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 700px) {
+  /* En pantalla chica el mismo ritmo se siente apurado: la pluma va un 60 % más lenta. */
+  .intro { --pace: 1.6; }
   .slide__client { grid-column: 1 / -1; }
   .slide__title { grid-column: 1 / -1; }
   .slide__period { grid-column: 1 / -1; justify-items: start; text-align: left; margin-top: 0.5rem; }
