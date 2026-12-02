@@ -242,7 +242,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   /* Respaldo sin JS: el vidrio se va solo. */
   animation: intro-out 0.7s var(--ease) 4.5s forwards;
 }
-.intro.is-out { pointer-events: none; animation: intro-out 0.7s var(--ease) forwards; }
+/* Salida: el texto se recoge y el JS abre un círculo en el vidrio (máscara radial) desde donde terminó la pluma o desde el toque. */
+.intro.is-out { pointer-events: none; animation: none; }
+.intro__word { transition: opacity 0.3s ease, transform 0.5s var(--ease); }
+.intro.is-out .intro__word { opacity: 0; transform: scale(0.96); }
 .intro__word { width: min(52rem, 88vw); height: auto; overflow: visible; }
 /* Segunda línea al 60 % del tamaño de letra de la primera (0,79 es la proporción entre sus anchos). */
 .intro__word--sub { width: calc(min(52rem, 88vw) * 0.79 * 0.6); }
