@@ -875,14 +875,32 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__tags, .slide__period small { display: none; }
   .slide__client, .slide__title { font-size: var(--fs-md); line-height: 1.2; }
   .slide__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--muted); }
-  /* dvh llena la pantalla que se ve. El marco interior es svh y no se mueve cuando Safari muestra o esconde la pastilla. */
-  .hero { display: block; height: 100dvh; min-height: 100dvh; padding: 0; overflow: clip; }
-  .hero__screen { display: grid; position: relative; grid-template-rows: 1fr auto; height: 100svh; padding: 0 var(--pad); overflow: clip; }
-  /* Misma máscara que en escritorio, más corta: se apaga sobre «Software Engineer» y no baja del titular. */
-  .hero__log { width: 100%; opacity: 0.25; font-size: var(--fs-xs); -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 70%); }
+  /* Móvil: el inicio es una tarjeta a pantalla completa, como en antfood. Tres filas (historial, texto, cinta):
+     el historial ocupa solo el espacio libre y nunca pasa detrás del texto, en ninguna altura de pantalla.
+     svh es fijo: el hero no cambia de alto (ni parpadea) cuando Safari muestra o esconde sus barras. */
+  .hero { display: block; min-height: 0; padding: var(--pad); overflow: visible; }
+  .hero__screen {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    height: calc(100svh - var(--pad) * 2);
+    border-radius: 1.25rem;
+    background: var(--charcoal);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__log {
+    position: static;
+    width: auto;
+    min-height: 0;
+    padding: 4.5rem 1.25rem 0;
+    font-size: var(--fs-xs);
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
   .hero__log span { overflow: hidden; text-overflow: ellipsis; }
-  .hero__body { margin: 0 calc(var(--pad) * -1); padding: 4rem var(--pad) 3.5rem; background: linear-gradient(to bottom, transparent, var(--bg) 6rem); }
-  .ticker { margin-top: 0; background: var(--bg); }
+  .hero__body { margin: 0; padding: 1rem 1.25rem 1.5rem; background: none; }
+  .ticker { margin: 0; background: none; }
   .section-head { flex-wrap: wrap; }
   .section-head__sub { text-align: left; }
   .slider__stage { cursor: auto; }
