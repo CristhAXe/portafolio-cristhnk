@@ -69,15 +69,23 @@ if (log) {
       graphLines.unshift(line)
     }
     graphLines.length = Math.min(graphLines.length, 40)
+    return added.length
   }
 
-  const renderLog = () => {
+  const lineHTML = (line) => {
     const lang = document.documentElement.lang === 'en' ? 2 : 1
-    log.innerHTML = graphLines.map((line, i) => {
-      const graph = line.graph.replace('*', '<i>*</i>')
-      const text = line.commit ? `<u>${line.hash}</u> <b>${line.commit[0]}:</b> ${line.commit[lang]}` : ''
-      return `<span${i === 0 ? ' class="is-new"' : ''}>${graph}${text}</span>`
-    }).join('')
+    const graph = line.graph.replace('*', '<i>*</i>')
+    const text = line.commit ? `<u>${line.hash}</u> <b>${line.commit[0]}:</b> ${line.commit[lang]}` : ''
+    return `<span>${graph}${text}</span>`
+  }
+  const renderLog = () => { log.innerHTML = graphLines.map(lineHTML).join('') }
+  // Cada commit nuevo solo inserta sus líneas arriba: redibujar todo el historial parpadeaba en Safari.
+  const pushCommit = () => {
+    const count = addCommit()
+    log.querySelector('.is-new')?.classList.remove('is-new')
+    log.insertAdjacentHTML('afterbegin', graphLines.slice(0, count).map(lineHTML).join(''))
+    log.firstElementChild.classList.add('is-new')
+    while (log.children.length > graphLines.length) log.lastElementChild.remove()
   }
 
   for (let i = 0; i < 24; i += 1) addCommit()
@@ -87,7 +95,7 @@ if (log) {
     let timer = 0
     whenVisible(log, (visible) => {
       clearInterval(timer)
-      if (visible) timer = setInterval(() => { addCommit(); renderLog() }, 1600)
+      if (visible) timer = setInterval(pushCommit, 1600)
     })
   }
 }
