@@ -274,7 +274,7 @@ if (swap) {
   })
 }
 
-// Intro: al terminar de escribirse «cristhian» (o con cualquier toque, tecla o scroll) el vidrio se aclara y entra el titular.
+// Intro: al terminar de escribirse «software engineer» (o con cualquier toque, tecla o scroll) el vidrio se aclara y entra el titular.
 const intro = document.getElementById('intro')
 if (intro && document.documentElement.classList.contains('intro-on')) {
   const events = ['pointerdown', 'keydown', 'wheel', 'touchmove']
@@ -283,28 +283,9 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     events.forEach((type) => removeEventListener(type, release))
     document.documentElement.classList.remove('intro-hold')
     intro.classList.add('is-out')
-    // La palabra vuela hasta «Cristhian» en la barra y se funde con ella mientras el vidrio se aclara.
-    const word = intro.querySelector('.intro__word')
-    const name = document.querySelector('.bar__name')?.firstChild
-    if (word && name?.nodeType === Node.TEXT_NODE) {
-      const range = document.createRange()
-      range.setStart(name, 0)
-      range.setEnd(name, Math.min(9, name.length))
-      const to = range.getBoundingClientRect()
-      const from = word.getBoundingClientRect()
-      if (to.width && from.width) {
-        const dx = to.left - from.left
-        const dy = to.top + to.height / 2 - (from.top + from.height / 2)
-        word.animate([
-          { transform: 'none', opacity: 1 },
-          { opacity: 1, offset: 0.55 },
-          { transform: `translate(${dx}px, ${dy}px) scale(${to.width / from.width})`, opacity: 0 },
-        ], { duration: 900, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' })
-      }
-    }
     // Solo el fundido del vidrio: las animaciones de las letras también disparan animationend.
     intro.addEventListener('animationend', (event) => { if (event.target === intro) intro.remove() })
   }
-  const timer = setTimeout(release, 3600)
+  const timer = setTimeout(release, 4600)
   events.forEach((type) => addEventListener(type, release, { passive: true }))
 }
