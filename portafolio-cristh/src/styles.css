@@ -284,7 +284,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .intro-hold .hero__title span, .intro-hold .hero__sub { animation-play-state: paused; }
 
 /* ---------- Proyectos (carrusel) ---------- */
-.work, .about, .writing, .stack { padding: clamp(4rem, 10vw, 10rem) var(--pad) 0; }
+.jobs, .work, .about, .writing, .stack { padding: clamp(4rem, 10vw, 10rem) var(--pad) 0; }
 
 .slider__stage { position: relative; display: grid; cursor: none; }
 .slide {
@@ -615,6 +615,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .blog__kicker { color: var(--muted); font-size: var(--fs-base); }
 .blog__title { font-size: clamp(3rem, 8vw, 7.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; }
 .blog__intro { max-width: 46rem; color: var(--muted); font-size: var(--fs-lg); line-height: 1.25; }
+.blog__intro a { color: var(--fg); }
 .blog__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .filter { padding: 0.55rem 1.1rem; border: 0; border-radius: 999px; background: #ffffff14; font-size: var(--fs-sm); font-weight: 600; transition: background 0.3s, color 0.3s; }
 .filter:hover { background: #ffffff29; }
@@ -649,6 +650,52 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .tile__more { position: relative; justify-self: start; padding-left: 1rem; font-size: var(--fs-base); font-weight: 600; }
 .tile__more::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5rem; aspect-ratio: 1; border-radius: 50%; background: #a4a4a4; transform: translateY(-50%); transition: background 0.3s; }
 .tile__link:hover .tile__more::before { background: var(--accent); }
+/* ---------- Experiencia: tarjeta por empleo con el degradado de las de proyectos; logo a la izquierda, texto compacto a la derecha ---------- */
+.job {
+  --glow: 18% 50%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  min-height: clamp(22rem, 32vw, 28rem);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at var(--glow), color-mix(in srgb, var(--tint) 70%, transparent), transparent 55%),
+    linear-gradient(90deg, color-mix(in srgb, var(--tint) 40%, var(--charcoal)), var(--charcoal) 75%);
+}
+.job + .job { margin-top: 1rem; }
+/* El logo es el fondo de la izquierda y se funde con el brillo. */
+.job__brand {
+  position: absolute;
+  top: 50%;
+  left: clamp(0rem, 3vw, 3rem);
+  translate: 0 -50%;
+  width: auto;
+  height: min(70%, 18rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent);
+  mask-image: radial-gradient(closest-side, #000 65%, transparent);
+}
+/* Logos sobre fondo blanco: el blanco toma el color de la tarjeta. */
+.job--light .job__brand { mix-blend-mode: multiply; }
+.job__body { grid-column: 2; position: relative; display: grid; align-content: center; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.job__meta { color: color-mix(in srgb, var(--fg) 75%, transparent); font-size: var(--fs-md); }
+.job__company { font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; }
+.job__impacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 2rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line-soft); list-style: none; }
+.job__impacts li { display: grid; align-content: start; gap: 0.35rem; }
+.job__impacts strong { font-size: var(--fs-xl); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; white-space: nowrap; }
+.job__impacts li > span { max-width: 30ch; font-size: var(--fs-md); line-height: 1.3; }
+.job__project { margin-top: -0.25rem; color: color-mix(in srgb, var(--fg) 75%, transparent); font-size: var(--fs-lg); line-height: 1.15; letter-spacing: -0.02em; }
+.job__project strong { color: var(--fg); font-weight: 600; }
+/* Lo más importante del CV: frases cortas con la palabra clave en blanco. */
+.job__highlights { display: grid; gap: 0.6rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line-soft); list-style: none; }
+.job__highlights li { position: relative; padding-left: 1.1rem; color: color-mix(in srgb, var(--fg) 72%, transparent); font-size: var(--fs-md); line-height: 1.4; }
+.job__highlights li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tint) 60%, var(--fg)); }
+.job__highlights strong { color: var(--fg); font-weight: 600; }
+.job__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.job__stack { color: color-mix(in srgb, var(--fg) 75%, transparent); font-size: var(--fs-md); }
+
 
 /* ---------- Páginas de detalle: proyecto y artículo ---------- */
 .doc { padding: clamp(7rem, 12vw, 9rem) var(--pad) 0; }
@@ -917,7 +964,15 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .foot__legal a:hover { color: var(--fg); }
 
 /* ---------- Móvil ---------- */
+/* Tablet y móvil: el logo arriba a la izquierda y el texto debajo, dentro de la misma tarjeta. */
+@media (max-width: 1100px) {
+  .job { --glow: 22% 0%; grid-template-columns: 1fr; }
+  .job__brand { top: 0; left: 0; translate: none; height: 11rem; }
+  .job__body { grid-column: 1; padding-top: 10rem; }
+}
 @media (max-width: 700px) {
+  .job__brand { height: 9rem; }
+  .job__body { padding: 8rem 1.25rem 1.25rem; }
   .slide__client { grid-column: 1 / -1; }
   .slide__title { grid-column: 1 / -1; }
   .slide__period { grid-column: 1 / -1; justify-items: start; text-align: left; margin-top: 0.5rem; }

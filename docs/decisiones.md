@@ -59,3 +59,9 @@
 - **Contexto**: con la barra, los títulos y las tarjetas de proyecto más grandes, varios textos (stack, empresa, «Trabajo», listas de Sobre mí, notas y metadatos de los artículos) quedaban en `--fs-sm` y se leían chicos y desparejos entre páginas.
 - **Decisión**: cada escalón de `--fs-*` tiene un uso fijo en todo el sitio, documentado en `AGENTS.md`: `--fs-2xl` (nuevo) para títulos de sección, `--fs-lg` para entradillas y subtítulos, `--fs-md` para texto corrido y metadatos visibles, `--fs-base` como mínimo para texto secundario. `--fs-xs` y `--fs-sm` suben a 14 y 16 px. Sin `font-size` sueltos salvo los textos de gran formato y el texto de los diagramas SVG.
 - **Alternativas descartadas**: subir toda la escala de golpe (rompía la barra en tablet y alargaba las tarjetas en móvil); ajustar tamaños sección por sección (vuelve a desalinearse en cada página nueva).
+
+## 2026-12-03 · Experiencia y Proyectos en secciones separadas
+
+- **Contexto**: el carrusel «Mejoras que se notan» mezclaba empleos (JMR, Functional Neuro Lab) con hackathons, distinguidos solo por un icono. Un recruiter no veía la trayectoria sin esperar al carrusel, y con más empleos o proyectos se volvía eterno.
+- **Decisión**: dos secciones. **Experiencia**: un bloque por empleo (empresa, cargo, periodo y 1–3 impactos con cifra grande), legible en segundos y enlazado al caso. **Proyectos**: carrusel de destacados (máx. 4); el resto en la cuadrícula de `proyectos.html`, que pasa a ser solo hackathons y proyectos propios, y el menú gana «Experiencia».
+- **Alternativas descartadas**: pestañas Trabajo/Proyectos en el carrusel (esconde contenido tras un clic); un solo carrusel con mejores etiquetas (no escala); experiencia también en carrusel (no se lee como trayectoria); un índice de nombres gigantes con captura al pasar el mouse (probado y descartado: repetía el carrusel).
