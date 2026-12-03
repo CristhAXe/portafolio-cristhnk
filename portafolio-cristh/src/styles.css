@@ -155,6 +155,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   white-space: nowrap;
   transition: background 0.3s;
 }
+/* PC: botones más grandes, a la escala de los títulos de sección. */
+@media (min-width: 1101px) {
+  .pill { gap: 0.6rem; padding: 0.9rem 1.6rem; font-size: var(--fs-md); }
+}
 a.pill::after { content: '→'; transition: transform 0.3s var(--ease); }
 .pill:hover { background: #dcdcdc; }
 a.pill:hover::after { transform: translateX(0.25rem); }
@@ -525,7 +529,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 
 /* ---------- Sobre mí ---------- */
 .about__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem 1rem; }
-.about__photo { grid-column: 1 / 5; grid-row: 1 / span 3; align-self: start; position: sticky; top: 5rem; margin: 0; }
+.about__photo { grid-column: 1 / 5; grid-row: 1 / span 2; align-self: start; margin: 0; }
 /* Momentos: mismo carrusel que los proyectos, con la barra dentro de la foto y el contexto debajo. */
 /* Marco 4:5 (el formato de la mayoría de fotos); --visual-h sale del ancho real del carrusel. */
 .gallery { container-type: inline-size; --visual-h: calc(100cqw * 1.25); }
@@ -549,8 +553,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .about__facts div { padding-top: 1rem; border-top: 1px solid var(--line); }
 .about__facts dt { font-size: var(--fs-xl); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
 .about__facts dd { max-width: 20rem; margin: 0.6rem 0 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.3; }
-/* Dos columnas solo si caben (~20rem cada una); en tablet pasan a una sin cortar textos. */
-.about__cols { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
+/* Listas a todo el ancho, debajo de la foto: en PC, Capacidades, Educación y Cursos en columnas anchas (~20rem cada una). */
+.about__cols { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
+@media (min-width: 1101px) { .about__cols { grid-template-columns: repeat(3, 1fr); } }
 
 .rows p { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--line-soft); transition: opacity 0.3s; font-size: var(--fs-md); line-height: 1.3; }
 .rows p small { flex: none; color: var(--muted); font-size: inherit; text-align: right; }
