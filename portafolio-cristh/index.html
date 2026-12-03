@@ -149,7 +149,8 @@
       <a class="bar__name" href="#top">Cristhian Nunoncca <span>Kuriaki</span></a>
       <button class="bar__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="bar-nav"><span class="bar__menu-open"><span lang="es">Menú</span><span lang="en">Menu</span></span><span class="bar__menu-close"><span lang="es">Cerrar</span><span lang="en">Close</span></span></button>
       <nav class="bar__nav" id="bar-nav" aria-label="Menú / Menu">
-        <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Work</span></a>
+        <a href="#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+        <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
         <a href="#stack">Stack</a>
         <a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
         <a href="blog.html">Blog</a>
@@ -187,120 +188,71 @@
         </div>
       </section>
 
-      <!-- Proyectos: carrusel con autoplay; cada número de la paginación muestra la duración del slide. -->
-      <section class="work" id="work" aria-roledescription="carrusel" aria-label="Proyectos / Projects">
+      <!-- Experiencia: una tarjeta por empleo, como las de proyectos: logo a la izquierda y el texto compacto a la derecha. -->
+      <section class="jobs" id="experience" aria-label="Experiencia / Experience">
         <div class="section-head">
-          <h2><span lang="es">Mejoras que se notan</span><span lang="en">Improvements You Can Feel</span></h2>
-          <a class="pill" href="proyectos.html"><span lang="es">Ver todos los proyectos</span><span lang="en">View all work</span></a>
+          <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+          <a class="pill" lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV en PDF</a>
+          <a class="pill" lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV as PDF</a>
         </div>
 
-        <div class="slider" data-duration="5000">
+        <article class="job" style="--tint: #286955" data-reveal>
+          <img class="job__brand" src="/src/assets/proyectos/logos/jmr.webp" alt="" width="200" height="200" loading="lazy" decoding="async" />
+          <div class="job__body">
+            <p class="job__meta">Software Engineer (Backend) · <span lang="es">sep 2026 — hoy</span><span lang="en">Sep 2026 — now</span></p>
+            <h3 class="job__company">JMR Consulting Association</h3>
+            <p class="job__project"><span lang="es"><strong>NEX.IA</strong> · ERP contable multiempresa para pymes peruanas</span><span lang="en"><strong>NEX.IA</strong> · multi-company accounting ERP for Peruvian small businesses</span></p>
+            <ul class="job__impacts">
+              <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span><span lang="es">tests en la suite</span><span lang="en">tests in the suite</span></span></li>
+              <li><strong>5</strong><span><span lang="es">libros PLE de SUNAT aprobados a la primera</span><span lang="en">SUNAT PLE books approved first time</span></span></li>
+              <li><strong>57</strong><span><span lang="es">PRs integrados en 10 semanas</span><span lang="en">PRs merged in 10 weeks</span></span></li>
+            </ul>
+            <ul class="job__highlights">
+              <li><span lang="es"><strong>Onboarding de datos de clientes:</strong> Excel de SUNAT validado entero en dry-run, errores por hoja y fila, y carga transaccional idempotente.</span><span lang="en"><strong>Client data onboarding:</strong> SUNAT Excel fully validated in dry-run, errors per sheet and row, and an idempotent transactional load.</span></li>
+              <li><span lang="es"><strong>Requisitos contables convertidos en funcionalidades</strong>, trabajando con la contadora y el jefe contable.</span><span lang="en"><strong>Accounting requirements turned into features</strong>, working with the accountant and the head of accounting.</span></li>
+              <li><span lang="es"><strong>Migraciones Alembic:</strong> 34 tablas con PK, FK e índices, y casos borde multiempresa cubiertos con tests de integración.</span><span lang="en"><strong>Alembic migrations:</strong> 34 tables with PKs, FKs and indexes, and multi-company edge cases covered by integration tests.</span></li>
+              <li><span lang="es"><strong>Login endurecido</strong> (CWE-20, límite de bcrypt) y 455 consultas revisadas para eliminar errores 500 y fallos silenciosos.</span><span lang="en"><strong>Hardened login</strong> (CWE-20, bcrypt limit) and 455 queries reviewed to remove 500 errors and silent failures.</span></li>
+              <li><span lang="es"><strong>Desarrollo con agentes:</strong> orquesto y delego tareas a Claude y Cursor, con revisión en cada PR.</span><span lang="en"><strong>Agentic development:</strong> I orchestrate and delegate tasks to Claude and Cursor, with review on every PR.</span></li>
+            </ul>
+            <p class="job__foot"><span class="job__stack">Python · FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · Pytest</span><a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso</span><span lang="en">View case</span></a></p>
+          </div>
+        </article>
+
+        <article class="job job--light" style="--tint: #0f6fa8" data-reveal>
+          <img class="job__brand" src="/src/assets/proyectos/logos/ruiz.webp" alt="" width="200" height="200" loading="lazy" decoding="async" />
+          <div class="job__body">
+            <p class="job__meta">Software Developer Intern · <span lang="es">mar — sep 2026</span><span lang="en">Mar — Sep 2026</span></p>
+            <h3 class="job__company">Ruiz Santamaría &amp; Asociados</h3>
+            <p class="job__project"><span lang="es"><strong>Functional Neuro Lab</strong> · plataforma en producción para analizar el estrés laboral</span><span lang="en"><strong>Functional Neuro Lab</strong> · production platform for workplace-stress analysis</span></p>
+            <ul class="job__impacts">
+              <li><strong>−98%</strong><span><span lang="es">en la carga de dashboards: de 5 s a 0,1 s</span><span lang="en">dashboard load time: from 5s to 0.1s</span></span></li>
+            </ul>
+            <ul class="job__highlights">
+              <li><span lang="es"><strong>ETL nocturno</strong> con tablas de agregación diaria y semanal, en lugar de consultas con múltiples JOIN en tiempo real.</span><span lang="en"><strong>Nightly ETL</strong> with daily and weekly aggregation tables, instead of multi-JOIN queries at request time.</span></li>
+              <li><span lang="es"><strong>Endpoints REST</strong> con FastAPI y PostgreSQL que integran la lógica de negocio de la plataforma.</span><span lang="en"><strong>REST endpoints</strong> with FastAPI and PostgreSQL that carry the platform’s business logic.</span></li>
+              <li><span lang="es"><strong>Assets en Amazon S3</strong>, organizados y conectados con los servicios y componentes del sistema.</span><span lang="en"><strong>Assets on Amazon S3</strong>, organized and wired into the system’s services and components.</span></li>
+            </ul>
+            <p class="job__foot"><span class="job__stack">Python · FastAPI · PostgreSQL · ETL · AWS S3</span><a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso</span><span lang="en">View case</span></a></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Proyectos: carrusel de destacados (máx. 4) con autoplay. -->
+      <section class="work" id="work" aria-label="Proyectos / Projects">
+        <div class="section-head">
+          <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+          <a class="pill" href="proyectos.html"><span lang="es">Ver todos los proyectos</span><span lang="en">View all projects</span></a>
+        </div>
+
+        <div class="slider" data-duration="5000" aria-roledescription="carrusel">
           <div class="slider__stage">
             <span class="cursor-pill" aria-hidden="true"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
             <div class="slider__pages" role="tablist" aria-label="Proyectos / Projects">
-              <button class="page is-active" type="button" role="tab" aria-selected="true" aria-controls="slide-1" aria-label="01 · NEX.IA"><span class="page__bar"></span></button>
-              <button class="page" type="button" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="02 · Neuro Lab"><span class="page__bar"></span></button>
-              <button class="page" type="button" role="tab" aria-selected="false" aria-controls="slide-3" aria-label="03 · Michi Teach"><span class="page__bar"></span></button>
-              <button class="page" type="button" role="tab" aria-selected="false" aria-controls="slide-4" aria-label="04 · incloudy"><span class="page__bar"></span></button>
+              <button class="page is-active" type="button" role="tab" aria-selected="true" aria-controls="slide-1" aria-label="01 · Michi Teach"><span class="page__bar"></span></button>
+              <button class="page" type="button" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="02 · incloudy"><span class="page__bar"></span></button>
             </div>
 
-            <article class="slide is-active" id="slide-1" style="--tint: #286955">
-              <a class="slide__link" href="proyecto-nexia.html">
-                <div class="slide__visual slide__visual--logo" style="--tint: #286955" aria-hidden="true">
-                  <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/jmr.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
-                  <p class="company-note"><span lang="es">ERP contable multiempresa para pymes peruanas.</span><span lang="en">Multi-company accounting ERP for Peruvian small businesses.</span></p>
-                  <p class="big-metric"><span lang="es">1.143</span><span lang="en">1,143</span><small>tests</small></p>
-                  <ol class="mflow"><li>Excel</li><li>dry-run</li><li>PLE ✓</li></ol>
-                  <svg class="fx" viewBox="0 0 600 300" fill="none">
-                    <g class="an" style="--a:pop;--d:0s"><rect class="node" x="0" y="32" width="110" height="40" rx="8"/><text x="55" y="56.5" text-anchor="middle">Excel SUNAT</text></g>
-                    <g class="an" style="--a:pop;--d:.1s"><rect class="node node--mine" x="160" y="32" width="100" height="40" rx="8"/><text x="210" y="56.5" text-anchor="middle">dry-run</text></g>
-                    <g class="an" style="--a:pop;--d:.2s"><rect class="node node--mine" x="310" y="32" width="130" height="40" rx="8"/><text lang="es" x="375" y="56.5" text-anchor="middle">carga idempotente</text><text lang="en" x="375" y="56.5" text-anchor="middle">idempotent load</text></g>
-                    <g class="an" style="--a:pop;--d:.3s"><rect class="node" x="490" y="32" width="110" height="40" rx="8"/><text x="545" y="56.5" text-anchor="middle">PostgreSQL</text></g>
-                    <path class="wire an draw" pathLength="1" d="M110 52H160" style="--a:draw;--d:.3s"/><path class="flow" d="M110 52H160"/>
-                    <path class="wire an draw" pathLength="1" d="M260 52H310" style="--a:draw;--d:.3s"/><path class="flow" d="M260 52H310"/>
-                    <path class="wire an draw" pathLength="1" d="M440 52H490" style="--a:draw;--d:.3s"/><path class="flow" d="M440 52H490"/>
-                    <rect class="pkt an" x="112" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:.6s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="112" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:.9s;--e:linear;--n:1"/>
-                    <rect class="pkt pkt--bad an" x="112" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.2s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="262" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.3s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="262" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.6s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="442" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.9s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="442" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:2.2s;--e:linear;--n:1"/>
-                    <text lang="es" x="160" y="98" class="t-mono t-red an" text-anchor="start" style="--a:fade;--d:1.6s">✗ descuadre detectado</text><text lang="en" x="160" y="98" class="t-mono t-red an" text-anchor="start" style="--a:fade;--d:1.6s">✗ imbalance caught</text>
-                    <text lang="es" x="160" y="114" class="t-mono an" text-anchor="start" style="--a:fade;--d:1.8s">0 escrituras a medias</text><text lang="en" x="160" y="114" class="t-mono an" text-anchor="start" style="--a:fade;--d:1.8s">0 half-written rows</text>
-                    <text lang="es" x="310" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.4s">↻ ×2 = mismo estado</text><text lang="en" x="310" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.4s">↻ ×2 = same state</text>
-                    <text lang="es" x="490" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.8s">34 tablas · 134 índices</text><text lang="en" x="490" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.8s">34 tables · 134 indexes</text>
-                    <text lang="es" x="0" y="150" class="t-small an" text-anchor="start" style="--a:fade;--d:2.9s">Libros PLE · R.S. 108-2020</text><text lang="en" x="0" y="150" class="t-small an" text-anchor="start" style="--a:fade;--d:2.9s">PLE books · R.S. 108-2020</text>
-                    <g class="an" style="--a:pop;--d:3.00s"><rect class="node node--ok" x="0" y="162" width="110" height="36" rx="18"/><text x="55" y="184.5" text-anchor="middle">5.1 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.15s"><rect class="node node--ok" x="122" y="162" width="110" height="36" rx="18"/><text x="177" y="184.5" text-anchor="middle">5.3 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.30s"><rect class="node node--ok" x="244" y="162" width="110" height="36" rx="18"/><text x="299" y="184.5" text-anchor="middle">6.1 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.45s"><rect class="node node--ok" x="366" y="162" width="110" height="36" rx="18"/><text x="421" y="184.5" text-anchor="middle">8.1 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.60s"><rect class="node node--ok" x="488" y="162" width="110" height="36" rx="18"/><text x="543" y="184.5" text-anchor="middle">14.1 ✓</text></g>
-                    <text class="t-mono" x="0" y="246">pytest</text>
-                    <text lang="es" x="600" y="246" class="t-mono an" text-anchor="end" style="--a:fade;--d:4s">todo en verde ✓</text><text lang="en" x="600" y="246" class="t-mono an" text-anchor="end" style="--a:fade;--d:4s">all green ✓</text>
-                    <rect class="track" x="0" y="258" width="600" height="6" rx="3"/>
-                    <rect class="bar an from-left" x="0" y="258" width="600" height="6" rx="3" style="--a:grow;--t:3.6s;--d:.4s;--e:cubic-bezier(.4,0,.2,1)"/>
-                  </svg>
-                </div>
-                <div class="slide__caption">
-                  <p class="slide__tags">Python, FastAPI, PostgreSQL, Alembic</p>
-                  <p class="slide__client">NEX.IA <span>· JMR Consulting</span></p>
-                  <h3 class="slide__title"><span lang="es">Un cierre contable que se puede repetir sin miedo a duplicar asientos.</span><span lang="en">A fiscal close you can rerun without fear of duplicate entries.</span></h3>
-                  <p class="slide__period"><span class="slide__kind"><svg class="kind-icon kind-icon--work" aria-hidden="true" viewBox="0 0 24 24"><path class="kind-icon__handle" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" /><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M3 12.5h18M11 12.5v1.5h2v-1.5" /></svg><span lang="es">Trabajo</span><span lang="en">Work</span></span><span lang="es">sep 2026 — hoy</span><span lang="en">Sep 2026 — now</span><small>Software Engineer</small></p>
-                </div>
-              </a>
-            </article>
-
-            <article class="slide" id="slide-2" style="--tint: #0f6fa8">
-              <a class="slide__link" href="proyecto-neuro-lab.html">
-                <div class="slide__visual slide__visual--logo" style="--tint: #0f6fa8" aria-hidden="true">
-                  <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/ruiz.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
-                  <p class="company-note"><span lang="es">Plataforma en producción que analiza el estrés laboral.</span><span lang="en">Production platform that analyzes workplace stress.</span></p>
-                  <p class="big-metric big-metric--side big-metric--compact">−98%<small><span lang="es">menos latencia</span><span lang="en">less latency</span><span lang="es">en los dashboards</span><span lang="en">across dashboards</span></small></p>
-                  <ol class="mflow"><li>5 s</li><li><span lang="es">ETL nocturno</span><span lang="en">nightly ETL</span></li><li><span lang="es">0,1 s</span><span lang="en">0.1s</span></li></ol>
-                  <svg class="fx" viewBox="0 0 600 300" fill="none">
-                    <!-- Paquetes primero: pasan por detrás de los nodos, como si atravesaran la API. -->
-                    <circle class="pkt pkt--bad an" cx="110" cy="48" r="5" style="--a:travel;--x:220px;--y:0px;--t:3.8s;--d:.3s;--e:linear;--n:1"/>
-                    <circle class="pkt an" cx="110" cy="172" r="5" style="--a:travel;--x:220px;--y:0px;--t:.55s;--d:0.90s;--e:linear;--n:infinite"/>
-                    <circle class="pkt an" cx="110" cy="172" r="5" style="--a:travel;--x:220px;--y:0px;--t:.55s;--d:1.08s;--e:linear;--n:infinite"/>
-                    <circle class="pkt an" cx="110" cy="172" r="5" style="--a:travel;--x:220px;--y:0px;--t:.55s;--d:1.26s;--e:linear;--n:infinite"/>
-                    <text lang="es" x="0" y="16" class="t-small an" text-anchor="start" style="--a:fade;--d:0s">Antes · cada petición recalcula</text><text lang="en" x="0" y="16" class="t-small an" text-anchor="start" style="--a:fade;--d:0s">Before · every request recomputes</text>
-                    <g class="an" style="--a:pop;--d:0s"><rect class="node" x="0" y="28" width="110" height="40" rx="8"/><text x="55" y="52.5" text-anchor="middle">Dashboard</text></g>
-                    <g class="an" style="--a:pop;--d:.1s"><rect class="node" x="170" y="28" width="100" height="40" rx="8"/><text x="220" y="52.5" text-anchor="middle">API FastAPI</text></g>
-                    <g class="an" style="--a:pop;--d:.2s"><rect class="node" x="330" y="28" width="120" height="40" rx="8"/><text x="390" y="52.5" text-anchor="middle">PostgreSQL</text></g>
-                    <path class="wire an draw" pathLength="1" d="M110 48H170" style="--a:draw;--d:.3s"/><path class="flow" d="M110 48H170"/>
-                    <path class="wire an draw" pathLength="1" d="M270 48H330" style="--a:draw;--d:.3s"/><path class="flow" d="M270 48H330"/>
-                    <path class="wire an draw" pathLength="1" d="M450 48L500 22" style="--a:draw;--d:.5s"/><g class="an" style="--a:pop;--d:.7s"><rect class="node" x="500" y="13" width="100" height="18" rx="4"/><text class="t-mono" x="550" y="26" text-anchor="middle">JOIN</text></g>
-                    <path class="wire an draw" pathLength="1" d="M450 48L500 48" style="--a:draw;--d:.5s"/><g class="an" style="--a:pop;--d:.7s"><rect class="node" x="500" y="39" width="100" height="18" rx="4"/><text class="t-mono" x="550" y="52" text-anchor="middle">JOIN</text></g>
-                    <path class="wire an draw" pathLength="1" d="M450 48L500 74" style="--a:draw;--d:.5s"/><g class="an" style="--a:pop;--d:.7s"><rect class="node" x="500" y="65" width="100" height="18" rx="4"/><text class="t-mono" x="550" y="78" text-anchor="middle">JOIN</text></g>
-                    <text lang="es" x="0" y="96" class="t-mono t-red an" text-anchor="start" style="--a:pulse;--t:1s;--n:infinite;--d:0s">5 s / petición</text><text lang="en" x="0" y="96" class="t-mono t-red an" text-anchor="start" style="--a:pulse;--t:1s;--n:infinite;--d:0s">5s / request</text>
-                    <text lang="es" x="0" y="140" class="t-small an" text-anchor="start" style="--a:fade;--d:.4s">Después · la API solo lee</text><text lang="en" x="0" y="140" class="t-small an" text-anchor="start" style="--a:fade;--d:.4s">After · the API only reads</text>
-                    <g class="an" style="--a:pop;--d:.4s"><rect class="node" x="0" y="152" width="110" height="40" rx="8"/><text x="55" y="176.5" text-anchor="middle">Dashboard</text></g>
-                    <g class="an" style="--a:pop;--d:.5s"><rect class="node" x="170" y="152" width="100" height="40" rx="8"/><text x="220" y="176.5" text-anchor="middle">API FastAPI</text></g>
-                    <g class="an" style="--a:pop;--d:.6s"><rect class="node node--mine" x="330" y="152" width="120" height="40" rx="8"/><text lang="es" x="390" y="176.5" text-anchor="middle">agregados</text><text lang="en" x="390" y="176.5" text-anchor="middle">aggregates</text></g>
-                    <path class="wire an draw" pathLength="1" d="M110 172H170" style="--a:draw;--d:.7s"/><path class="flow" d="M110 172H170"/>
-                    <path class="wire an draw" pathLength="1" d="M270 172H330" style="--a:draw;--d:.7s"/><path class="flow" d="M270 172H330"/>
-                    <text lang="es" x="0" y="220" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">0,1 s / petición</text><text lang="en" x="0" y="220" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">0.1s / request</text>
-                    <g class="an" style="--a:pop;--d:1s"><rect class="node" x="330" y="250" width="120" height="40" rx="8"/><text lang="es" x="390" y="274.5" text-anchor="middle">ETL nocturno ☾</text><text lang="en" x="390" y="274.5" text-anchor="middle">nightly ETL ☾</text></g>
-                    <path class="flow flow--up" d="M390 250V192"/>
-                    <rect class="bar an from-bottom" x="462" y="272" width="12" height="18" rx="2" style="--a:growY;--d:1.20s"/>
-                    <rect class="bar an from-bottom" x="480" y="260" width="12" height="30" rx="2" style="--a:growY;--d:1.35s"/>
-                    <rect class="bar an from-bottom" x="498" y="266" width="12" height="24" rx="2" style="--a:growY;--d:1.50s"/>
-                    <rect class="bar an from-bottom" x="516" y="250" width="12" height="40" rx="2" style="--a:growY;--d:1.65s"/>
-                    <rect class="bar an from-bottom" x="534" y="256" width="12" height="34" rx="2" style="--a:growY;--d:1.80s"/>
-                    <text class="t-mono" x="600" y="290" text-anchor="end">02:00</text>
-                  </svg>
-                </div>
-                <div class="slide__caption">
-                  <p class="slide__tags"><span lang="es">Rendimiento</span><span lang="en">Performance</span>, PostgreSQL, FastAPI, AWS S3</p>
-                  <p class="slide__client">Functional Neuro Lab <span>· Ruiz Santamaría &amp; Asociados</span></p>
-                  <h3 class="slide__title"><span lang="es">Mover el cálculo pesado a la noche para que cada consulta responda al instante.</span><span lang="en">Moving heavy work to the night so every query answers instantly.</span></h3>
-                  <p class="slide__period"><span class="slide__kind"><svg class="kind-icon kind-icon--work" aria-hidden="true" viewBox="0 0 24 24"><path class="kind-icon__handle" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" /><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M3 12.5h18M11 12.5v1.5h2v-1.5" /></svg><span lang="es">Trabajo</span><span lang="en">Work</span></span><span lang="es">mar — sep 2026 · 7 meses</span><span lang="en">Mar — Sep 2026 · 7 months</span><small>Software Developer Intern</small></p>
-                </div>
-              </a>
-            </article>
-
-            <article class="slide" id="slide-3" style="--tint: #6f7f6c">
+            <article class="slide is-active" id="slide-1" style="--tint: #6f7f6c">
               <a class="slide__link" href="proyecto-michi-teach.html">
                 <div class="slide__visual slide__visual--logo slide__visual--michi" style="--tint: #6f7f6c" aria-hidden="true">
                   <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/the-next-craft.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
@@ -337,7 +289,7 @@
               </a>
             </article>
 
-            <article class="slide" id="slide-4" style="--tint: #f74d03">
+            <article class="slide" id="slide-2" style="--tint: #f74d03">
               <a class="slide__link" href="proyecto-incloudy.html">
                 <div class="slide__visual slide__visual--logo" style="--tint: #f74d03" aria-hidden="true">
                   <img class="slide__bg" src="/src/assets/proyectos/capturas/incloudy.webp" alt="" width="1200" height="614" loading="lazy" decoding="async" />
@@ -382,6 +334,7 @@
           </div>
 
         </div>
+
       </section>
 
       <!-- Sobre mí: dos columnas de texto y listas con filas separadas por línea. -->
@@ -617,7 +570,8 @@
       <div class="foot__cols">
         <div>
           <p class="foot__title">Cristhian</p>
-          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Work</span></a>
+          <a href="#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
           <a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
           <a href="blog.html">Blog</a>
           <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV (PDF)</a>

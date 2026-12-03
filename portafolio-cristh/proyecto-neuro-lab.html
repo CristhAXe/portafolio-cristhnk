@@ -33,7 +33,8 @@
       <a class="bar__name" href="index.html">Cristhian Nunoncca <span>Kuriaki</span></a>
       <button class="bar__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="bar-nav"><span class="bar__menu-open"><span lang="es">Menú</span><span lang="en">Menu</span></span><span class="bar__menu-close"><span lang="es">Cerrar</span><span lang="en">Close</span></span></button>
       <nav class="bar__nav" id="bar-nav" aria-label="Menú / Menu">
-        <a href="proyectos.html" aria-current="page"><span lang="es">Proyectos</span><span lang="en">Work</span></a>
+        <a href="index.html#experience" aria-current="page"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+        <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
         <a href="index.html#stack">Stack</a>
         <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
         <a href="blog.html">Blog</a>
@@ -46,7 +47,7 @@
 
     <main id="main" class="doc doc--project" style="--tint: #0f6fa8">
       <header class="doc__head">
-        <a class="doc__back" href="proyectos.html">← <span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a class="doc__back" href="index.html#experience">← <span lang="es">Experiencia</span><span lang="en">Experience</span></a>
         <p class="doc__meta"><span class="slide__kind"><svg class="kind-icon kind-icon--work" aria-hidden="true" viewBox="0 0 24 24"><path class="kind-icon__handle" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" /><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M3 12.5h18M11 12.5v1.5h2v-1.5" /></svg><span lang="es">Trabajo</span><span lang="en">Work</span></span></p>
         <h1 class="doc__title">Functional Neuro Lab</h1>
         <p class="doc__lead"><span lang="es">Mover el cálculo pesado a la noche para que cada consulta responda al instante.</span><span lang="en">Moving heavy work to the night so every query answers instantly.</span></p>
@@ -97,6 +98,7 @@
         <aside class="pd__aside">
           <dl>
             <div><dt><span lang="es">Empresa</span><span lang="en">Company</span></dt><dd>Ruiz Santamaría &amp; Asociados</dd></div>
+            <div><dt><span lang="es">Proyecto</span><span lang="en">Project</span></dt><dd><span lang="es">Functional Neuro Lab (FNL) · análisis del estrés laboral</span><span lang="en">Functional Neuro Lab (FNL) · workplace-stress analysis</span></dd></div>
             <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd>Software Developer Intern</dd></div>
             <div><dt><span lang="es">Periodo</span><span lang="en">Period</span></dt><dd><span lang="es">mar — sep 2026 · 7 meses</span><span lang="en">Mar — Sep 2026 · 7 months</span></dd></div>
             <div><dt>Stack</dt><dd><ul class="pd__chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>ETL</li><li>AWS S3</li></ul></dd></div>
@@ -114,7 +116,7 @@
             <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un ETL nocturno llena tablas de agregación diaria y semanal; la API solo las lee. Cada petición pasó a ser barata y predecible.</span><span lang="en">A nightly ETL fills daily and weekly aggregation tables; the API only reads them. Every request became cheap and predictable.</span></dd></div>
           </dl>
           <section class="pd__did"><h2><span lang="es">Responsabilidades y logros</span><span lang="en">Responsibilities &amp; achievements</span></h2>
-            <ul><li><span lang="es">Desarrollé endpoints REST con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</span><span lang="en">Built REST endpoints with FastAPI and PostgreSQL, carrying the business logic of the production platform.</span></li><li><span lang="es">Reduje en un 98 % el tiempo de carga de los dashboards, de 5 a 0,1 segundos, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</span><span lang="en">Cut dashboard load time by 98%, from 5 to 0.1 seconds, with daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</span></li><li><span lang="es">Organicé y publiqué los assets de la aplicación en Amazon S3, integrando su acceso desde los servicios y componentes del sistema.</span><span lang="en">Organized and published the application assets on Amazon S3, wiring their access from the system’s services and components.</span></li></ul>
+            <ul><li><span lang="es"><strong>Endpoints REST.</strong> Con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</span><span lang="en"><strong>REST endpoints.</strong> With FastAPI and PostgreSQL, carrying the business logic of the production platform.</span></li><li><span lang="es"><strong>ETL nocturno.</strong> Reduje en un 98 % el tiempo de carga de los dashboards, de 5 a 0,1 segundos, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</span><span lang="en"><strong>Nightly ETL.</strong> Cut dashboard load time by 98%, from 5 to 0.1 seconds, with daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</span></li><li><span lang="es"><strong>Assets en Amazon S3.</strong> Organicé y publiqué los de la aplicación, integrando su acceso desde los servicios y componentes del sistema.</span><span lang="en"><strong>Assets on Amazon S3.</strong> Organized and published the application’s assets, wiring their access from the system’s services and components.</span></li></ul>
           </section>
           <figure class="compare compare--compact">
             <div class="compare__toggle">
@@ -130,9 +132,9 @@
           </figure>
         </div>
       </div>
-      <a class="doc__next" href="proyecto-michi-teach.html">
+      <a class="doc__next" href="proyecto-nexia.html">
         <span class="doc__next-label"><span lang="es">Siguiente proyecto</span><span lang="en">Next project</span> →</span>
-        <span class="doc__next-title">Michi Teach</span>
+        <span class="doc__next-title">NEX.IA</span>
       </a>
     </main>
 
@@ -147,7 +149,8 @@
       <div class="foot__cols">
         <div>
           <p class="foot__title">Cristhian</p>
-          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Work</span></a>
+          <a href="index.html#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
           <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
           <a href="blog.html">Blog</a>
           <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV (PDF)</a>

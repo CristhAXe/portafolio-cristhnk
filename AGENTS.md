@@ -21,8 +21,8 @@ Todos desde `portafolio-cristh/`:
 
 ## Mapa
 
-- `portafolio-cristh/index.html`: home. Hero con historial de commits personal, cinta de roles, carrusel «Mejoras que se notan», Sobre mí, Blog y Stack.
-- `portafolio-cristh/proyectos.html`: índice de proyectos en cuadrícula filtrable.
+- `portafolio-cristh/index.html`: home. Hero con historial de commits personal, cinta de roles, Experiencia (un bloque `.job` por empleo con sus cifras), Proyectos (carrusel de destacados), Sobre mí, Blog y Stack.
+- `portafolio-cristh/proyectos.html`: cuadrícula filtrable de hackathons y proyectos propios. El trabajo en empresas no va aquí: vive en Experiencia.
 - `portafolio-cristh/proyecto-<slug>.html`: detalle de cada proyecto, con portada animada, ficha lateral y contenido completo.
 - `portafolio-cristh/blog.html`: índice del blog en cuadrícula filtrable.
 - `portafolio-cristh/nota-<slug>.html` y `post-<slug>.html`: artículos completos.
@@ -45,7 +45,7 @@ Todos desde `portafolio-cristh/`:
 - **Paleta:** solo modo oscuro. Variables `--bg #000`, `--fg #fff`, `--muted #878787`, `--line`, `--line-soft`, `--charcoal #151515`, `--glass` y `--accent #f00`. El rojo es el único acento global (punto del footer, cursor, errores y hover de «Leer…»). Nada de colores sueltos fuera de las variables, salvo los `--brand` de los iconos.
 - **Color por proyecto:** cada proyecto o artículo define `--tint` con el color de su logo: JMR `#286955`, Ruiz Santamaría `#0f6fa8`, The Next Craft `#6f7f6c` y Realtime `#f74d03`. De ahí salen el fondo de su tarjeta, el brillo del logo y `--hue`, que colorea los diagramas. Un diagrama nunca usa colores que desentonen con su logo.
 - **Escala tipográfica:** usa siempre las variables `--fs-*`; no pongas `font-size` sueltos (tampoco en `px`, `rem` o `em`, ni en código: `pre`, `code` y `.flow` usan `--fs-sm`). La única excepción es el texto de los diagramas SVG (`.fx`), que se mide en unidades del `viewBox`. Cada escalón tiene un uso fijo en todo el sitio (home, proyectos, blog, notas y posts):
-  - **Gran formato** (único con tamaño propio): titular del hero, títulos de página (`.doc__title`, `.blog__title`), cifras grandes (`.big-metric`), la idea clave del `.doc__banner`, «Let's improve.» y el nombre del proyecto en su tarjeta (`.work .slide__client`).
+  - **Gran formato** (único con tamaño propio): titular del hero, títulos de página (`.doc__title`, `.blog__title`), cifras grandes (`.big-metric`), la idea clave del `.doc__banner`, «Let's improve.», el nombre del proyecto en su tarjeta (`.work .slide__client`) y el de la empresa en su tarjeta de Experiencia (`.job__company`).
   - `--fs-2xl`: títulos de sección (`.section-head h2` y su subtítulo, `.prose h1`) y los enlaces del menú móvil a pantalla completa.
   - `--fs-xl`: cifras de apoyo (`.about__facts dt`, `.prose .stats strong`).
   - `--fs-lg`: entradillas (`.hero__sub`, `.doc__lead`, `.prose .lede`, `.about__lead`, `.blog__intro`), subtítulos de artículo (`.prose h2`), títulos de tarjeta y de empleo, nombre de la empresa y frase de cada proyecto.
@@ -71,10 +71,11 @@ Todos desde `portafolio-cristh/`:
 
 ## Proyectos
 
-- Para añadir un proyecto:
-  - añade su tarjeta (`.slide`) en el carrusel de `index.html`, con logo, `--tint`, cifra, diagrama SVG animado, `.mflow` y `.company-note`; el texto va encima del visual con la jerarquía de la escala: nombre en gran formato, empresa y frase en `--fs-lg`, stack, tipo y periodo en `--fs-md`, cargo en `--fs-base`;
+- **Experiencia y Proyectos van separados.** Un empleo es una tarjeta `.job` en la sección Experiencia de `index.html`, con el degradado de las tarjetas de proyecto según su `--tint`, el logo a la izquierda (`.job--light` si el logo tiene fondo blanco) y a la derecha, compacto: cargo y periodo, empresa en gran formato, proyecto con su frase (`.job__project`, `--fs-lg`), 1–3 impactos (cifra en `--fs-xl`, texto corto en `--fs-md`), los logros clave del CV en `.job__highlights` (palabra clave en negrita, `--fs-md`, sin repetir las cifras), stack y el botón «Ver caso» a su `proyecto-<slug>.html`. El más reciente primero. Proyectos son hackathons y proyectos propios.
+- Para añadir un proyecto (no un empleo):
+  - añade una tarjeta en `proyectos.html` con `data-tags` (`team`/`personal` y áreas `backend`, `data`, `ai`);
+  - si es destacado (máximo 4), añade su tarjeta (`.slide`) en el carrusel de `index.html`, con logo, `--tint`, cifra, diagrama SVG animado, `.mflow` y `.company-note`; el texto va encima del visual con la jerarquía de la escala: nombre en gran formato, empresa y frase en `--fs-lg`, stack, tipo y periodo en `--fs-md`, cargo en `--fs-base`;
   - añade una página `proyecto-<slug>.html`;
-  - añade una tarjeta en `proyectos.html` con `data-tags` (`work`/`team` y áreas `backend`, `data`, `ai`);
   - enlaza la página desde el carrusel y, si suma tecnologías, añádelas al stack.
 - Cada detalle de proyecto usa la misma escala que los artículos (texto en `--fs-md`, entradilla en `--fs-lg`, ficha lateral con etiquetas en `--fs-base` y valores en `--fs-md`) y lleva:
   - «Mi mayor aporte»;
