@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: center;
   gap: 0.5rem;
   pointer-events: none;
-  --bar-h: 2.75rem;
+  --bar-h: 3.25rem;
 }
 .bar > * { pointer-events: auto; }
 /* Cristal, como en antfood: gris translúcido que desenfoca y satura lo que pasa por debajo. */
@@ -78,9 +78,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: center;
   gap: 0.3em;
   margin-right: auto;
-  padding: 0 1.25rem;
+  padding: 0 1.4rem;
   border-radius: 999px;
-  font-size: var(--fs-md);
+  font-size: var(--fs-lg);
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -90,10 +90,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.4vw, 2.5rem);
-  padding: 0 1.6rem;
+  padding: 0 1.75rem;
   border-radius: 999px;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md);
   white-space: nowrap;
+}
+/* Tablet: con el nombre y el menú grandes no caben juntos; vuelven al tamaño compacto. */
+@media (max-width: 1100px) {
+  .bar { --bar-h: 2.75rem; }
+  .bar__name { padding: 0 1.25rem; font-size: var(--fs-md); }
+  .bar__nav { padding: 0 1.4rem; font-size: var(--fs-sm); }
+}
+@media (max-width: 860px) {
+  .bar__name { padding: 0 1rem; font-size: var(--fs-sm); }
+  .bar__nav { gap: 1rem; padding: 0 1.1rem; }
 }
 .bar__nav a { position: relative; transition: opacity 0.3s; }
 .bar__nav:has(a:hover) a:not(:hover) { opacity: 0.5; }
@@ -123,10 +133,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: clamp(2rem, 5vw, 4.5rem);
+  margin-bottom: clamp(3rem, 7vw, 6.25rem);
 }
-.section-head h2 { font-size: var(--fs-lg); font-weight: 500; line-height: 1.1; }
-.section-head__sub { color: var(--muted); font-size: var(--fs-lg); line-height: 1.1; text-align: right; }
+/* Títulos de sección en gran formato, como un estudio. */
+.section-head h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
+.section-head__sub { color: var(--muted); font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; text-align: right; }
 /* Botón principal: blanco sólido, sin borde fino; los enlaces llevan una flecha que avanza al pasar el mouse. */
 .pill {
   flex: none;
@@ -197,7 +208,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   letter-spacing: -0.045em;
 }
 .hero__title span { display: block; }
-.hero__sub { max-width: 36rem; margin-top: 1.5rem; color: var(--muted); font-size: var(--fs-md); line-height: 1.35; }
+.hero__sub { max-width: 46rem; margin-top: 1.5rem; color: var(--muted); font-size: var(--fs-lg); line-height: 1.25; }
 .hero__sub span { display: block; }
 .js .hero__sub { animation: rise 1.4s var(--ease) 0.2s both; }
 .js .hero__title span { animation: rise 1.4s var(--ease) both; }
@@ -493,8 +504,6 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 /* La tarjeta ocupa casi toda la pantalla y el texto va encima del visual, abajo a la izquierda.
    --card-h es el alto de la tarjeta; --cap-h reserva abajo el espacio del texto, así que --visual-h
    (lo que usan el diagrama y las capturas) es solo la parte libre de arriba. */
-.work .section-head { margin-bottom: clamp(3rem, 7vw, 6.25rem); }
-.work .section-head h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); letter-spacing: -0.03em; }
 .work .slider { --card-h: 90svh; --cap-h: clamp(15rem, 32vh, 18rem); --visual-h: calc(var(--card-h) - var(--cap-h)); }
 .work .slide__link { gap: 0; height: var(--card-h); border-radius: 0.5rem; overflow: hidden; }
 .work .slide__visual, .work .slide__caption { grid-area: 1 / 1; }
