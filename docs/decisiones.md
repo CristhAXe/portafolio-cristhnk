@@ -53,3 +53,9 @@
 - **Contexto**: la home entraba directo al hero; se buscaba una primera impresión de estudio, al estilo de las intros de antfood.com.
 - **Decisión**: un intro solo en la home, una vez por sesión y nunca con movimiento reducido. «software engineer» y «applied AI» se escriben a pluma sobre un vidrio oscuro (`backdrop-filter`) con el hero ya cargado detrás; al terminar, un círculo se abre en el vidrio desde donde terminó la pluma (o desde el toque) y entra el titular. Las letras son los contornos de la fuente Sacramento (SIL OFL) convertidos a SVG una sola vez: no se descarga ninguna fuente. Cada letra rellena se descubre con una máscara de trazo grueso que recorre su contorno. Se salta con cualquier toque, tecla o scroll; dura ~3,7 s.
 - **Alternativas descartadas**: cargar una fuente cursiva y revelarla con un barrido (no se ve escrita); dibujar solo el contorno de las letras (se ve como un trazo doble); librerías de animación (lo resuelven CSS y ~30 líneas de JS).
+
+## 2026-12-02 · Escala tipográfica con un uso fijo por escalón
+
+- **Contexto**: con la barra, los títulos y las tarjetas de proyecto más grandes, varios textos (stack, empresa, «Trabajo», listas de Sobre mí, notas y metadatos de los artículos) quedaban en `--fs-sm` y se leían chicos y desparejos entre páginas.
+- **Decisión**: cada escalón de `--fs-*` tiene un uso fijo en todo el sitio, documentado en `AGENTS.md`: `--fs-2xl` (nuevo) para títulos de sección, `--fs-lg` para entradillas y subtítulos, `--fs-md` para texto corrido y metadatos visibles, `--fs-base` como mínimo para texto secundario. `--fs-xs` y `--fs-sm` suben a 14 y 16 px. Sin `font-size` sueltos salvo los textos de gran formato y el texto de los diagramas SVG.
+- **Alternativas descartadas**: subir toda la escala de golpe (rompía la barra en tablet y alargaba las tarjetas en móvil); ajustar tamaños sección por sección (vuelve a desalinearse en cada página nueva).

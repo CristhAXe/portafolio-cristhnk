@@ -44,7 +44,15 @@ Todos desde `portafolio-cristh/`:
 
 - **Paleta:** solo modo oscuro. Variables `--bg #000`, `--fg #fff`, `--muted #878787`, `--line`, `--line-soft`, `--charcoal #151515`, `--glass` y `--accent #f00`. El rojo es el único acento global (punto del footer, cursor, errores y hover de «Leer…»). Nada de colores sueltos fuera de las variables, salvo los `--brand` de los iconos.
 - **Color por proyecto:** cada proyecto o artículo define `--tint` con el color de su logo: JMR `#286955`, Ruiz Santamaría `#0f6fa8`, The Next Craft `#6f7f6c` y Realtime `#f74d03`. De ahí salen el fondo de su tarjeta, el brillo del logo y `--hue`, que colorea los diagramas. Un diagrama nunca usa colores que desentonen con su logo.
-- **Escala tipográfica:** usa siempre `--fs-xs`, `--fs-sm`, `--fs-base`, `--fs-md`, `--fs-lg` y `--fs-xl`. No pongas `font-size` sueltos. Solo los textos de gran formato tienen tamaño propio: titular del hero, cifras grandes, «Let's improve.» y títulos de página.
+- **Escala tipográfica:** usa siempre las variables `--fs-*`; no pongas `font-size` sueltos (tampoco en `px`, `rem` o `em`, ni en código: `pre`, `code` y `.flow` usan `--fs-sm`). La única excepción es el texto de los diagramas SVG (`.fx`), que se mide en unidades del `viewBox`. Cada escalón tiene un uso fijo en todo el sitio (home, proyectos, blog, notas y posts):
+  - **Gran formato** (único con tamaño propio): titular del hero, títulos de página (`.doc__title`, `.blog__title`), cifras grandes (`.big-metric`), la idea clave del `.doc__banner`, «Let's improve.» y el nombre del proyecto en su tarjeta (`.work .slide__client`).
+  - `--fs-2xl`: títulos de sección (`.section-head h2` y su subtítulo, `.prose h1`) y los enlaces del menú móvil a pantalla completa.
+  - `--fs-xl`: cifras de apoyo (`.about__facts dt`, `.prose .stats strong`).
+  - `--fs-lg`: entradillas (`.hero__sub`, `.doc__lead`, `.prose .lede`, `.about__lead`, `.blog__intro`), subtítulos de artículo (`.prose h2`), títulos de tarjeta y de empleo, nombre de la empresa y frase de cada proyecto.
+  - `--fs-md`: texto corrido (`.prose`, `.about__text`), listas de Sobre mí, etiquetas bajo una cifra, y stack, tipo y periodo de cada proyecto.
+  - `--fs-base`: texto secundario: metadatos, notas (`.sidebar-note`), índice (`.toc`), pies de foto, etiquetas de tarjeta y el cargo.
+  - `--fs-sm`: menú en tablet, botones en móvil, chips, filtros y código. `--fs-xs`: microetiquetas, legal y el historial de commits del hero.
+  - Ningún texto que se lea como contenido baja de `--fs-base`. En PC (≥ 1101 px) los botones `.pill` van en `--fs-md` y la barra superior lleva el nombre en `--fs-lg` y el menú en `--fs-md`; en tablet vuelven a `--fs-md` / `--fs-sm` para que quepan.
 - **Botones y etiquetas:** las acciones son botones blancos sólidos (`.pill`), y los enlaces llevan `→`. Las etiquetas de tipo son icono + texto (`.slide__kind`: maletín para «Trabajo», personas para «Proyecto en equipo»). No uses bordes blancos finos de 1 px en cápsulas: se pixelan.
 - **Barra superior:** en escritorio, el nombre a la izquierda («Cristhian Nunoncca» en blanco y «Kuriaki» en gris) y, a la derecha, el menú y el botón de idioma sobre cristal oscuro. En móvil (`≤ 700px`), solo el nombre, la cápsula «Menú» (abre el menú a pantalla completa) y el globo de idioma.
 - **Carruseles con barra:** los proyectos y los momentos de Sobre mí usan el mismo componente (`.slider[data-duration]` + `.slider__pages` dentro de la imagen); el de momentos lleva una línea de contexto bajo cada foto.
@@ -64,11 +72,11 @@ Todos desde `portafolio-cristh/`:
 ## Proyectos
 
 - Para añadir un proyecto:
-  - añade su tarjeta (`.slide`) en el carrusel de `index.html`, con logo, `--tint`, cifra, diagrama SVG animado, `.mflow` y `.company-note`;
+  - añade su tarjeta (`.slide`) en el carrusel de `index.html`, con logo, `--tint`, cifra, diagrama SVG animado, `.mflow` y `.company-note`; el texto va encima del visual con la jerarquía de la escala: nombre en gran formato, empresa y frase en `--fs-lg`, stack, tipo y periodo en `--fs-md`, cargo en `--fs-base`;
   - añade una página `proyecto-<slug>.html`;
   - añade una tarjeta en `proyectos.html` con `data-tags` (`work`/`team` y áreas `backend`, `data`, `ai`);
   - enlaza la página desde el carrusel y, si suma tecnologías, añádelas al stack.
-- Cada detalle de proyecto lleva:
+- Cada detalle de proyecto usa la misma escala que los artículos (texto en `--fs-md`, entradilla en `--fs-lg`, ficha lateral con etiquetas en `--fs-base` y valores en `--fs-md`) y lleva:
   - «Mi mayor aporte»;
   - cifras;
   - Problema y Resultado;
@@ -86,6 +94,7 @@ Todos desde `portafolio-cristh/`:
   - Posts: `blog/post/spanish/<slug>.md` y `blog/post/english/<slug>.md`.
   - Usa el mismo `<slug>` en ambos idiomas y no mezcles tipos ni idiomas en un archivo.
 - **Sincronía:** al crear o editar `nota-<slug>.html` o `post-<slug>.html`, actualiza sus dos espejos Markdown y su tarjeta en `blog.html` (y en la sección Blog de `index.html` si aparece).
+- **Tamaños:** cada artículo sigue la escala tipográfica de las reglas de diseño (texto en `--fs-md`, entradilla y subtítulos en `--fs-lg`, notas, índice y metadatos en `--fs-base`, código en `--fs-sm`).
 - **Estructura de cada artículo:**
   - «← Blog», tipo, fecha y tiempo de lectura;
   - título y `.doc__banner` con la idea clave;
