@@ -63,7 +63,7 @@
                   <ol class="mflow"><li>Portal · JWT</li><li><span lang="es">Sala privada</span><span lang="en">Private room</span></li><li><span lang="es">Desplegado ✓</span><span lang="en">Deployed ✓</span></li></ol>
                   <svg class="fx" viewBox="0 0 600 300" fill="none">
                     <g class="an" style="--a:pop"><rect class="node" x="0" y="8" width="600" height="56" rx="12"/></g>
-                    <text lang="es" x="18" y="41" class="t-plain an" text-anchor="start" style="--a:pop;--d:0s">Sala privada del caso #42</text><text lang="en" x="18" y="41" class="t-plain an" text-anchor="start" style="--a:pop;--d:0s">Private room for case #42</text>
+                    <text lang="es" x="18" y="41" class="an" text-anchor="start" style="--a:pop;--d:0s">Sala privada del caso #42</text><text lang="en" x="18" y="41" class="an" text-anchor="start" style="--a:pop;--d:0s">Private room for case #42</text>
                     <circle class="avatar an" cx="424" cy="36" r="12" style="--a:pop;--d:0.30s"/>
                     <circle class="avatar an" cx="458" cy="36" r="12" style="--a:pop;--d:0.48s"/>
                     <circle class="avatar an" cx="492" cy="36" r="12" style="--a:pop;--d:0.66s"/>
@@ -99,8 +99,8 @@
           </dl>
         </aside>
         <div class="pd__body prose">
-          <figure class="figure">
-            <div class="figure__frame"><img src="/src/assets/proyectos/capturas/incloudy.webp" alt="Vista de incloudy" width="1200" height="614" loading="lazy" decoding="async" /></div>
+          <figure>
+            <div><img src="/src/assets/proyectos/capturas/incloudy.webp" alt="Vista de incloudy" width="1200" height="614" loading="lazy" decoding="async" /></div>
             <figcaption><span lang="es"><strong>Fig. 2</strong> — incloudy: el recorrido pedagógico de un caso. La interfaz es del equipo; el backend, mío.</span><span lang="en"><strong>Fig. 2</strong> — incloudy: a case’s learning journey. The interface is the team’s; the backend is mine.</span></figcaption>
           </figure>
           <blockquote class="highlight">
@@ -110,7 +110,7 @@
           <ul class="stats"><li><strong>5</strong><span lang="es">profesionales por sala, máx.</span><span lang="en">professionals per room, max</span></li><li><strong>JWT</strong><span lang="es">autenticación y sesión con Portal</span><span lang="en">auth and Portal session</span></li><li><strong>HMAC</strong><span lang="es">webhooks firmados</span><span lang="en">signed webhooks</span></li><li><strong>2</strong><span lang="es">despliegues: Railway y Vercel</span><span lang="en">deployments: Railway and Vercel</span></li></ul>
           <dl class="facts">
             <div class="facts__item"><dt><span lang="es">Problema</span><span lang="en">Problem</span></dt><dd><span lang="es">El seguimiento de estudiantes con necesidades educativas especiales se reparte en notas y correos sueltos, y el equipo pierde contexto.</span><span lang="en">Support for students with special educational needs is scattered across notes and emails, and the team loses context.</span></dd></div>
-            <div class="facts__item facts__item--result"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Salas privadas por caso para hasta cinco profesionales, con presencia y mensajes en tiempo real, y un historial auditable.</span><span lang="en">Private rooms per case for up to five professionals, with real-time presence and messages, and an auditable history.</span></dd></div>
+            <div class="facts__item"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Salas privadas por caso para hasta cinco profesionales, con presencia y mensajes en tiempo real, y un historial auditable.</span><span lang="en">Private rooms per case for up to five professionals, with real-time presence and messages, and an auditable history.</span></dd></div>
           </dl>
           <section class="pd__did"><h2><span lang="es">Lo que hice</span><span lang="en">What I did</span></h2>
             <ul><li><span lang="es">Desarrollé el backend FastAPI + MongoDB: API REST, autenticación JWT y webhooks firmados para auditar eventos de Portal.</span><span lang="en">Built the FastAPI + MongoDB backend: REST API, JWT authentication and signed webhooks to audit Portal events.</span></li><li><span lang="es">Refactoricé la UI, formateé la entrada y salida de texto e implementé salas privadas por caso para hasta 5 profesionales.</span><span lang="en">Refactored the UI, formatted text input and output, and implemented private case rooms for up to 5 professionals.</span></li><li><span lang="es">Integré Portal con sesión JWT y MongoDB en la interactividad del mapa y en juegos basados en decisiones, casos e ingreso de información.</span><span lang="en">Integrated Portal with JWT sessions, and MongoDB into the map’s interactivity and games based on decisions, cases and data entry.</span></li><li><span lang="es">Desplegué la aplicación en Railway y Vercel.</span><span lang="en">Deployed the application on Railway and Vercel.</span></li></ul>
