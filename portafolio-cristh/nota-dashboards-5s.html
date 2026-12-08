@@ -48,12 +48,14 @@
     <main id="main" class="doc" style="--tint: #0f6fa8">
       <header class="doc__head">
         <a class="doc__back" href="blog.html">← Blog</a>
-        <p class="doc__meta"><span lang="es">Nota · Rendimiento</span><span lang="en">Note · Performance</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time> · <span lang="es">4 min de lectura</span><span lang="en">4 min read</span></p>
       </header>
       <div class="prose">
         <article lang="es">
+          <div class="doc__hero">
           <h1>De 5 s a 0,1 s: dejar de calcular en cada petición</h1>
-          <div class="doc__banner" aria-hidden="true">5 s → 0,1 s</div>
+          <figure class="doc__cover"><img src="/src/assets/notas/dashboards.webp" alt="" width="1100" height="825" /></figure>
+          <p class="doc__facts"><time datetime="2026-11-29">29 nov 2026</time><span>4 min de lectura</span></p>
+          </div>
           <p class="lede">Por qué los dashboards tardaban 5 segundos y cómo un ETL nocturno con tablas de agregación los dejó en 0,1 s.</p>
           <div class="toc">
             <strong>Contenido</strong>
@@ -107,8 +109,11 @@ DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_cou
           <p>Antes de optimizar una consulta, pregúntate si tiene que ejecutarse en la petición. A menudo la consulta más rápida es la que calculaste anoche.</p>
         </article>
         <article lang="en">
+          <div class="doc__hero">
           <h1>From 5s to 0.1s: stop computing on every request</h1>
-          <div class="doc__banner" aria-hidden="true">5s → 0.1s</div>
+          <figure class="doc__cover"><img src="/src/assets/notas/dashboards.webp" alt="" width="1100" height="825" /></figure>
+          <p class="doc__facts"><time datetime="2026-11-29">Nov 29, 2026</time><span>4 min read</span></p>
+          </div>
           <p class="lede">Why the dashboards took 5 seconds and how a nightly ETL with aggregation tables brought them down to 0.1s.</p>
           <div class="toc">
             <strong>Contents</strong>
@@ -162,7 +167,7 @@ DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_cou
           <p>Before optimizing a query, ask whether it needs to run on the request path. Often the fastest query is the one you computed last night.</p>
         </article>
         <aside class="discuss">
-          <p><span lang="es">¿Tienes feedback o quieres debatir esta nota? Seguimos la conversación en <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn →</a></span><span lang="en">Have feedback or want to discuss this note? Join the conversation on <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn →</a></span></p>
+          <p><span lang="es">¿Quieres comentar o debatir esta nota? Seguimos la conversación en <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/recent-activity/all/">LinkedIn →</a></span><span lang="en">Want to comment or discuss this note? Join the conversation on <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/recent-activity/all/">LinkedIn →</a></span></p>
         </aside>
       </div>
       <a class="doc__next" href="nota-carga-contable.html">

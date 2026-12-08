@@ -174,37 +174,6 @@ if (!reducedMotion) {
   }
 }
 
-// Tarjetas del blog: se arrastran con el mouse; un arrastre no cuenta como clic.
-for (const row of document.querySelectorAll('[data-drag]')) {
-  let startX = 0
-  let startScroll = 0
-  let moved = false
-  let down = false
-
-  row.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse') return
-    down = true
-    moved = false
-    startX = event.clientX
-    startScroll = row.scrollLeft
-  })
-  row.addEventListener('pointermove', (event) => {
-    if (!down) return
-    const delta = event.clientX - startX
-    if (!moved && Math.abs(delta) < 5) return
-    moved = true
-    row.classList.add('is-dragging')
-    row.scrollLeft = startScroll - delta
-  })
-  const release = () => {
-    down = false
-    row.classList.remove('is-dragging')
-  }
-  row.addEventListener('pointerup', release)
-  row.addEventListener('pointerleave', release)
-  row.addEventListener('click', (event) => { if (moved) event.preventDefault() }, true)
-  row.addEventListener('dragstart', (event) => event.preventDefault())
-}
 
 // Copiar correo.
 for (const button of document.querySelectorAll('[data-copy]')) {

@@ -65,3 +65,9 @@
 - **Contexto**: el carrusel «Mejoras que se notan» mezclaba empleos (JMR, Functional Neuro Lab) con hackathons, distinguidos solo por un icono. Un recruiter no veía la trayectoria sin esperar al carrusel, y con más empleos o proyectos se volvía eterno.
 - **Decisión**: dos secciones. **Experiencia**: un bloque por empleo (empresa, cargo, periodo y 1–3 impactos con cifra grande), legible en segundos y enlazado al caso. **Proyectos**: carrusel de destacados (máx. 4); el resto en la cuadrícula de `proyectos.html`, que pasa a ser solo hackathons y proyectos propios, y el menú gana «Experiencia».
 - **Alternativas descartadas**: pestañas Trabajo/Proyectos en el carrusel (esconde contenido tras un clic); un solo carrusel con mejores etiquetas (no escala); experiencia también en carrusel (no se lee como trayectoria); un índice de nombres gigantes con captura al pasar el mouse (probado y descartado: repetía el carrusel).
+
+## 2026-12-07 · Registro de ideas para los dibujos de notas
+
+- **Contexto**: las láminas de «Notas y criterio técnico» repetían el mismo recurso (una flecha entre dos formas) y encogían el patrón hasta que había que adivinar el post.
+- **Decisión**: cada lámina tiene una idea propia, con las formas grandes. Antes de generar se lee `docs/dibujos-notas.md`; al aceptarla se anota ahí la idea y las formas, para no repetirlas.
+- **Alternativas descartadas**: confiar en el prompt de cada sesión (las flechas volvieron); una sola plantilla visual para todas las notas (se leen igual).
