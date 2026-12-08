@@ -36,16 +36,18 @@ Todos desde `portafolio-cristh/`:
   - `proyectos/logos/`: logos de empresas y hackathons (carrusel de la home, índice y detalle de proyectos).
   - `proyectos/capturas/`: capturas de los proyectos y el GIF del gato de Michi Teach.
   - `stack/`: iconos SVG de la sección Stack.
+  - `notas/`: dibujos de las tarjetas de Notas y criterio técnico (WebP ≤ 1100 px). Las ideas ya usadas están en `docs/dibujos-notas.md`.
 - `portafolio-cristh/public/compartir/og-image.png`: imagen de vista previa al compartir el enlace (PNG a propósito: LinkedIn y WhatsApp no siempre muestran WebP).
 - `blog/notes/{spanish,english}/*.md` y `blog/post/{spanish,english}/*.md`: versiones Markdown de cada artículo, separadas por idioma.
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.
 
 ## Reglas de diseño
 
+- **Dibujos de notas:** a lápiz de carbón, y la lámina tiene que hacer entender el post de un vistazo, sin tener que adivinarla. Rara e interesante, no una escena típica de IA ni un diagrama vacío. Máximo 3 formas, mejor 2, y cada forma grande: el patrón no se miniaturiza ni se esconde en una esquina. Sin texto, sin flechas, sin lápices, reglas, manos ni objetos realistas. Antes de generar una lámina, lee `docs/dibujos-notas.md` y no repitas una idea, una forma ni un recurso que ya esté ahí. Cuando la lámina quede aceptada, anota en ese archivo el dibujo, la idea y las formas.
 - **Paleta:** solo modo oscuro. Variables `--bg #000`, `--fg #fff`, `--muted #878787`, `--line`, `--line-soft`, `--charcoal #151515`, `--glass` y `--accent #f00`. El rojo es el único acento global (punto del footer, cursor, errores y hover de «Leer…»). Nada de colores sueltos fuera de las variables, salvo los `--brand` de los iconos.
 - **Color por proyecto:** cada proyecto o artículo define `--tint` con el color de su logo: JMR `#286955`, Ruiz Santamaría `#0f6fa8`, The Next Craft `#6f7f6c` y Realtime `#f74d03`. De ahí salen el fondo de su tarjeta, el brillo del logo y `--hue`, que colorea los diagramas. Un diagrama nunca usa colores que desentonen con su logo.
 - **Escala tipográfica:** usa siempre las variables `--fs-*`; no pongas `font-size` sueltos (tampoco en `px`, `rem` o `em`, ni en código: `pre`, `code` y `.flow` usan `--fs-sm`). La única excepción es el texto de los diagramas SVG (`.fx`), que se mide en unidades del `viewBox`. Cada escalón tiene un uso fijo en todo el sitio (home, proyectos, blog, notas y posts):
-  - **Gran formato** (único con tamaño propio): titular del hero, títulos de página (`.doc__title`, `.blog__title`), cifras grandes (`.big-metric`), la idea clave del `.doc__banner`, «Let's improve.», el nombre del proyecto en su tarjeta (`.work .slide__client`) y el de la empresa en su tarjeta de Experiencia (`.job__company`).
+  - **Gran formato** (único con tamaño propio): titular del hero, títulos de página (`.doc__title`, `.blog__title` y, en PC, el `h1` del artículo), cifras grandes (`.big-metric`), «Let's improve.», el nombre del proyecto en su tarjeta (`.work .slide__client`) y el de la empresa en su tarjeta de Experiencia (`.job__company`).
   - `--fs-2xl`: títulos de sección (`.section-head h2` y su subtítulo, `.prose h1`) y los enlaces del menú móvil a pantalla completa.
   - `--fs-xl`: cifras de apoyo (`.about__facts dt`, `.prose .stats strong`).
   - `--fs-lg`: entradillas (`.hero__sub`, `.doc__lead`, `.prose .lede`, `.about__lead`, `.blog__intro`), subtítulos de artículo (`.prose h2`), títulos de tarjeta y de empleo, nombre de la empresa y frase de cada proyecto.
@@ -55,7 +57,7 @@ Todos desde `portafolio-cristh/`:
   - Ningún texto que se lea como contenido baja de `--fs-base`. En PC (≥ 1101 px) los botones `.pill` van en `--fs-md` y la barra superior lleva el nombre en `--fs-lg` y el menú en `--fs-md`; en tablet vuelven a `--fs-md` / `--fs-sm` para que quepan.
 - **Botones y etiquetas:** las acciones son botones blancos sólidos (`.pill`), y los enlaces llevan `→`. Las etiquetas de tipo son icono + texto (`.slide__kind`: maletín para «Trabajo», personas para «Proyecto en equipo»). No uses bordes blancos finos de 1 px en cápsulas: se pixelan.
 - **Barra superior:** en escritorio, el nombre a la izquierda («Cristhian Nunoncca» en blanco y «Kuriaki» en gris) y, a la derecha, el menú y el botón de idioma sobre cristal oscuro. En móvil (`≤ 700px`), solo el nombre, la cápsula «Menú» (abre el menú a pantalla completa) y el globo de idioma.
-- **Carruseles con barra:** los proyectos y los momentos de Sobre mí usan el mismo componente (`.slider[data-duration]` + `.slider__pages` dentro de la imagen); el de momentos lleva una línea de contexto bajo cada foto.
+- **Carruseles con barra:** los proyectos y los momentos de Sobre mí usan el mismo componente (`.slider[data-duration]` + `.slider__pages` dentro de la imagen). En Proyectos cada tramo lleva su número (`01`, `02`…); el de momentos no, y lleva una línea de contexto bajo cada foto.
 - **Animación:** todo es CSS, SVG o canvas propio, sin librerías. Respeta `prefers-reduced-motion`. El carrusel de proyectos no se pausa con el mouse, solo fuera de pantalla o con su botón mínimo de pausa (`.slider__toggle`, también en el de momentos); el carrusel del stack sí se pausa con el mouse.
 - **Stack:** un solo carrusel con las ~12 tecnologías centrales; «Ver todo el stack» (`<details class="stack__all">`, sin JS) despliega todo por categorías (lenguajes y backend, datos, IA aplicada, frontend y apps, cloud y entrega, herramientas). Debajo, «Habilidades» en una fila de texto que gira (`.logos--text`): solo habilidades técnicas o de método que el portafolio respalda; las blandas se muestran en la historia (cocina, hackathons, Crea+), no en la lista. Una tecnología nueva se añade en su categoría y, si es central, también al carrusel.
 - **Móvil:** nada puede desbordar horizontalmente (`docScrollW === innerWidth`). En las tarjetas del carrusel, los diagramas completos se sustituyen por `.mflow` (3 pasos grandes) y la cifra va en una sola línea. En tablet (701–1100 px), la tarjeta de Michi Teach también usa `.mflow` (en vertical) en lugar del diagrama.
@@ -94,11 +96,12 @@ Todos desde `portafolio-cristh/`:
   - Notas: `blog/notes/spanish/<slug>.md` y `blog/notes/english/<slug>.md`.
   - Posts: `blog/post/spanish/<slug>.md` y `blog/post/english/<slug>.md`.
   - Usa el mismo `<slug>` en ambos idiomas y no mezcles tipos ni idiomas en un archivo.
-- **Sincronía:** al crear o editar `nota-<slug>.html` o `post-<slug>.html`, actualiza sus dos espejos Markdown y su tarjeta en `blog.html` (y en la sección Blog de `index.html` si aparece).
+- **Sincronía:** al crear o editar `nota-<slug>.html` o `post-<slug>.html`, actualiza sus dos espejos Markdown y su tarjeta en `blog.html` (y en la sección Blog de `index.html` si aparece). En la home van las más recientes primero, con un máximo de 3 tarjetas visibles y el botón «Ver más» debajo hacia el blog.
 - **Tamaños:** cada artículo sigue la escala tipográfica de las reglas de diseño (texto en `--fs-md`, entradilla y subtítulos en `--fs-lg`, notas, índice y metadatos en `--fs-base`, código en `--fs-sm`).
 - **Estructura de cada artículo:**
-  - «← Blog», tipo, fecha y tiempo de lectura;
-  - título y `.doc__banner` con la idea clave;
+  - «← Blog» y el título;
+  - la misma lámina de `src/assets/notas/` completa (`4:3`, sin recortes) en `.doc__hero`. En móvil el título y la lámina van compactos, uno bajo el otro, y debajo la fecha y la lectura. En PC la portada ocupa la pantalla: título a la izquierda y lámina a la derecha con su margen lateral. El texto empieza debajo;
+  - debajo (`.doc__facts`): fecha y tiempo de lectura;
   - `.lede`;
   - índice `.toc` con `id`s únicos por idioma (`es-*` / `en-*`);
   - al menos un elemento de ingeniería (`<pre><code>`, `.flow` o `.compare`);
@@ -124,3 +127,4 @@ Todos desde `portafolio-cristh/`:
 
 - Arquitectura: `docs/arquitectura.md`
 - Decisiones: `docs/decisiones.md` (añade una entrada al tomar una decisión relevante)
+- Dibujos de notas: `docs/dibujos-notas.md` (léelo antes de generar una lámina y anota ahí la idea aceptada)
