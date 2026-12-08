@@ -295,7 +295,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 }
 .slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease); }
 .slide__link { display: grid; gap: 1.25rem; }
-.slider { --visual-h: clamp(20rem, 48vh, 34rem); }
+.slider { --visual-h: clamp(20rem, 48vh, 34rem); --pause-w: 2.15rem; --pause-h: 1.9rem; }
 .slide__visual {
   position: relative;
   height: var(--visual-h);
@@ -496,12 +496,12 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .slider.is-paused .page.is-active .page__bar::after { animation-play-state: paused; }
 .slider__stage:has(.slider__pages:hover, .slider__toggle:hover) .cursor-pill { opacity: 0; }
 @keyframes fill { to { transform: scaleX(1); } }
-/* Pausa: icono pequeño al final de las barras; dos rayas (pausar) o un triángulo (reanudar). */
-.slider__pages:has(+ .slider__toggle) { right: calc(clamp(1rem, 3vw, 2.5rem) + 1.6rem); }
-.slider__toggle { position: absolute; z-index: 4; top: calc(var(--visual-h) - 2.75rem); right: clamp(1rem, 3vw, 2.5rem); display: grid; place-items: center; width: 1.25rem; height: 1.45rem; padding: 0; border: 0; background: none; color: var(--fg); opacity: 0.6; cursor: pointer; transition: opacity 0.3s; }
+/* Pausa al final de las barras: dos rayas (pausar) o un triángulo (reanudar). En la galería el centro del botón coincide con la barra. */
+.slider__pages:has(+ .slider__toggle) { right: calc(clamp(1rem, 3vw, 2.5rem) + var(--pause-w) + 0.45rem); }
+.slider__toggle { position: absolute; z-index: 4; top: calc(var(--visual-h) - 2.75rem + 0.725rem - var(--pause-h) / 2); right: clamp(1rem, 3vw, 2.5rem); display: grid; place-items: center; width: var(--pause-w); height: var(--pause-h); padding: 0; border: 0; background: none; color: var(--fg); opacity: 0.85; cursor: pointer; transition: opacity 0.3s; }
 .slider__toggle:hover, .slider__toggle:focus-visible { opacity: 1; }
-.slider__toggle::before { content: ''; width: 0.5rem; height: 0.6rem; border-inline: 0.16rem solid currentColor; }
-.slider__toggle[aria-pressed='true']::before { width: 0.55rem; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.slider__toggle::before { content: ''; width: 1.35rem; height: 1.7rem; border-inline: 0.42rem solid currentColor; }
+.slider__toggle[aria-pressed='true']::before { width: 1.2rem; height: 1.7rem; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* ---------- Proyectos: carrusel grande ---------- */
 /* La tarjeta ocupa casi toda la pantalla y el texto va encima del visual, abajo a la izquierda.
@@ -513,7 +513,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .work .slide__visual { height: auto; border-radius: 0; align-content: start; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem) var(--cap-h); }
 .work .slide__visual::after { height: 60%; background: linear-gradient(transparent, #000000d9); }
 /* Texto: encima del visual y por arriba de las barras de progreso. */
-.work .slide__caption { z-index: 2; align-self: end; align-items: end; padding: 0 clamp(1.5rem, 4vw, 3.5rem) calc(clamp(1rem, 3vw, 2.5rem) + 2.5rem); font-size: var(--fs-md); }
+.work .slide__caption { z-index: 2; align-self: end; align-items: end; padding: 0 clamp(1.5rem, 4vw, 3.5rem) calc(clamp(1rem, 3vw, 2.5rem) + 3.15rem); font-size: var(--fs-md); }
 .work .slide__tags { margin-bottom: 0.5rem; }
 .work .slide__client { grid-column: 1 / -1; font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; }
 .work .slide__client span { font-size: var(--fs-lg); letter-spacing: -0.02em; }
@@ -523,15 +523,17 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .work .slide__kind { font-size: var(--fs-md); }
 .work .kind-icon { width: 1.4rem; height: 1.4rem; }
 .work .slide__period { grid-column: 9 / -1; }
-/* Barras y pausa: al pie de la tarjeta. En Proyectos cada tramo lleva su número. */
+/* Barras y pausa: al pie de la tarjeta. En Proyectos cada tramo lleva su número.
+   La pausa se centra en la barra (el número cuelga debajo y no cuenta para el eje). */
+.work .slider { --bar-h: 0.65rem; --enum-gap: 0.55rem; }
 .work .slider__pages, .work .slider__toggle { top: auto; bottom: 1.1rem; }
 .work .slider__pages { counter-reset: slide; align-items: start; gap: 0.65rem; }
-.work .page { counter-increment: slide; display: grid; justify-items: stretch; gap: 0.45rem; padding: 0; text-align: left; }
-.work .page::after { content: counter(slide, decimal-leading-zero); justify-self: start; color: var(--muted); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.work .page { counter-increment: slide; display: grid; justify-items: stretch; gap: var(--enum-gap); padding: 0; text-align: left; }
+.work .page::after { content: counter(slide, decimal-leading-zero); justify-self: start; color: var(--muted); font-size: var(--fs-md); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
 .work .page.is-active::after { color: var(--fg); }
-.work .page__bar { height: 0.35rem; border-radius: 999px; background: #ffffff33; }
+.work .page__bar { height: var(--bar-h); border-radius: 999px; background: #ffffff33; }
 .work .page.is-done .page__bar::after { background: #ffffff66; }
-.work .slider__toggle { bottom: 1.35rem; }
+.work .slider__toggle { bottom: calc(1.1rem + var(--fs-md) + var(--enum-gap) + (var(--bar-h) - var(--pause-h)) / 2); }
 
 /* ---------- Sobre mí ---------- */
 .about__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem 1rem; }
@@ -551,7 +553,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .gallery__caption { margin-top: 1rem; color: var(--muted); font-size: var(--fs-md); line-height: 1.35; }
 .gallery__caption b { color: var(--fg); font-weight: 600; }
 .gallery .slider__pages { left: 1rem; right: 1rem; }
-.gallery .slider__pages:has(+ .slider__toggle) { right: 2.6rem; }
+.gallery .slider__pages:has(+ .slider__toggle) { right: calc(1rem + var(--pause-w) + 0.45rem); }
 .gallery .slider__toggle { right: 1rem; }
 .about__text { grid-column: 5 / -1; display: grid; gap: 1.25rem; align-content: start; color: var(--muted); font-size: var(--fs-md); }
 .about__lead { color: var(--fg); font-size: var(--fs-lg); line-height: 1.12; letter-spacing: -0.02em; }
@@ -1044,7 +1046,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   /* Proyectos en móvil: tarjeta alta con el texto encima; el nombre a 40 px como mínimo. */
   .work .slider { --card-h: 37.5rem; --cap-h: 17rem; }
   .work .slide__visual { padding: 1.25rem 1.25rem var(--cap-h); }
-  .work .slide__caption { padding: 0 1.25rem 3.75rem; }
+  .work .slide__caption { padding: 0 1.25rem 4.5rem; }
   .work .slide__title, .work .slide__period { grid-column: 1 / -1; }
   .work .slide__title { font-size: var(--fs-md); line-height: 1.25; }
   .work .slide__period, .work .slide__kind { font-size: var(--fs-base); }
