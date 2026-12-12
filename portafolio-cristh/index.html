@@ -236,48 +236,29 @@
         </article>
       </section>
 
-      <!-- Proyectos: carrusel de destacados (máx. 4) con autoplay. -->
+      <!-- Proyectos: mazo manual (máx. 4). El de delante está armado; el siguiente asoma y se abre con clic. -->
       <section class="work" id="work" aria-label="Proyectos / Projects">
         <div class="section-head">
           <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
           <a class="pill" href="proyectos.html"><span lang="es">Ver todos los proyectos</span><span lang="en">View all projects</span></a>
         </div>
 
-        <div class="slider" data-duration="5000" aria-roledescription="carrusel">
+        <div class="slider deck" aria-roledescription="carrusel">
           <div class="slider__stage">
             <span class="cursor-pill" aria-hidden="true"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
             <div class="slider__pages" role="tablist" aria-label="Proyectos / Projects">
               <button class="page is-active" type="button" role="tab" aria-selected="true" aria-controls="slide-1" aria-label="01 · Michi Teach"><span class="page__bar"></span></button>
               <button class="page" type="button" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="02 · incloudy"><span class="page__bar"></span></button>
             </div>
+            <button class="deck__next" type="button" aria-label="Siguiente proyecto, 02 · incloudy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
 
             <article class="slide is-active" id="slide-1" style="--tint: #6f7f6c">
               <a class="slide__link" href="proyecto-michi-teach.html">
-                <div class="slide__visual slide__visual--logo slide__visual--michi" style="--tint: #6f7f6c" aria-hidden="true">
+                <div class="slide__visual slide__visual--logo" style="--tint: #6f7f6c" aria-hidden="true">
+                  <img class="slide__bg" src="/src/assets/proyectos/capturas/michi-teach-web.webp" alt="" width="1400" height="1470" decoding="async" />
                   <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/the-next-craft.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
                   <p class="company-note"><span lang="es">Competencia latinoamericana de Crafter Station en 5 ciudades.</span><span lang="en">Crafter Station’s Latin American competition across 5 cities.</span></p>
                   <p class="big-metric big-metric--side"><span lang="es">1.º</span><span lang="en">1st</span><small><span lang="es">Lugar en Arequipa y Perú</span><span lang="en">Place in Arequipa &amp; Peru</span><span lang="es">2.º en LATAM</span><span lang="en">2nd in LATAM</span></small></p>
-                  <figure class="michi-shot"><img class="michi-shot__img" src="/src/assets/proyectos/capturas/michi-teach.webp" alt="" width="487" height="709" loading="lazy" decoding="async" /><span class="michi-shot__scan"></span><span class="michi-shot__ping"></span><img class="michi-shot__cat" src="/src/assets/proyectos/capturas/michi-cat.webp" alt="" width="200" height="175" loading="lazy" decoding="async" /></figure>
-                  <ol class="mflow"><li><span lang="es">Pantalla</span><span lang="en">Screen</span></li><li>Rust · RAG</li><li><span lang="es">Guía ✓</span><span lang="en">Guide ✓</span></li></ol>
-                  <svg class="fx" viewBox="0 0 600 300" fill="none">
-                    <g class="an" style="--a:pop"><rect class="node" x="0" y="20" width="210" height="160" rx="10"/><path class="wire" d="M0 44H210"/><circle class="dot" cx="16" cy="32" r="3"/><circle class="dot" cx="28" cy="32" r="3"/><rect class="ghost" x="16" y="60" width="90" height="10" rx="3"/><rect class="ghost" x="16" y="80" width="140" height="10" rx="3"/><rect class="ghost" x="16" y="100" width="70" height="10" rx="3"/><rect class="ghost" x="120" y="124" width="70" height="40" rx="6"/></g>
-                    <rect class="scan an" x="0" y="46" width="210" height="2" style="--a:travel;--y:130px;--t:1.1s;--d:.3s;--e:ease-in-out"/>
-                    <g class="an" style="--a:pop;--d:.2s"><rect class="node node--mine" x="280" y="20" width="150" height="40" rx="8"/><text x="355" y="44.5" text-anchor="middle">Rust · Tauri</text></g>
-                    <g class="an" style="--a:pop;--d:.3s"><rect class="node" x="280" y="90" width="150" height="40" rx="8"/><text x="355" y="114.5" text-anchor="middle">Convex</text></g>
-                    <g class="an" style="--a:pop;--d:.4s"><rect class="node" x="280" y="160" width="150" height="40" rx="8"/><text x="355" y="184.5" text-anchor="middle">OpenAI + RAG</text></g>
-                    <g class="an" style="--a:pop;--d:.5s"><rect class="node" x="470" y="160" width="130" height="40" rx="8"/><text lang="es" x="535" y="184.5" text-anchor="middle">docs oficiales</text><text lang="en" x="535" y="184.5" text-anchor="middle">official docs</text></g>
-                    <path class="wire an draw" pathLength="1" d="M210 40H280" style="--a:draw;--d:.3s"/><path class="flow" d="M210 40H280"/>
-                    <path class="wire an draw" pathLength="1" d="M355 60V90" style="--a:draw;--d:.3s"/><path class="flow" d="M355 60V90"/>
-                    <path class="wire an draw" pathLength="1" d="M355 130V160" style="--a:draw;--d:.3s"/><path class="flow" d="M355 130V160"/>
-                    <path class="wire an draw" pathLength="1" d="M430 180H470" style="--a:draw;--d:.3s"/><path class="flow" d="M430 180H470"/>
-                    <text lang="es" x="445" y="45" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">captura nativa</text><text lang="en" x="445" y="45" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">native capture</text>
-                    <rect class="pkt an" x="212" y="37" width="12" height="6" rx="2" style="--a:travel;--x:64px;--y:0px;--t:.5s;--d:1.3s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="349" y="59" width="12" height="6" rx="2" style="--a:travel;--x:0px;--y:26px;--t:.4s;--d:1.7s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="349" y="129" width="12" height="6" rx="2" style="--a:travel;--x:0px;--y:26px;--t:.4s;--d:2.1s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="468" y="177" width="12" height="6" rx="2" style="--a:travel;--x:-36px;--y:0px;--t:.4s;--d:2.4s;--e:linear;--n:1"/>
-                    <g class="an" style="--a:pop;--d:3s"><rect class="node node--ok" x="0" y="214" width="420" height="56" rx="12"/><text lang="es" x="20" y="238">Guía: abre Capas → Nueva capa</text><text lang="en" x="20" y="238">Guide: open Layers → New layer</text><text lang="es" class="t-mono" x="20" y="256">voz + puntero · RAG ✓</text><text lang="en" class="t-mono" x="20" y="256">voice + pointer · RAG ✓</text></g>
-                    <circle class="target an" cx="155" cy="144" r="18" style="--a:ping;--t:1s;--d:3.4s;--n:2"/>
-                  </svg>
                 </div>
                 <div class="slide__caption">
                   <p class="slide__tags">Convex, OpenAI, RAG, Tavily</p>
@@ -288,39 +269,13 @@
               </a>
             </article>
 
-            <article class="slide" id="slide-2" style="--tint: #f74d03">
+            <article class="slide is-next" id="slide-2" style="--tint: #f74d03">
               <a class="slide__link" href="proyecto-incloudy.html">
                 <div class="slide__visual slide__visual--logo slide__visual--incloudy" style="--tint: #f74d03" aria-hidden="true">
-                  <img class="slide__bg" src="/src/assets/proyectos/capturas/incloudy.webp" alt="" width="1200" height="614" loading="lazy" decoding="async" />
+                  <img class="slide__bg" src="/src/assets/proyectos/capturas/incloudy.webp" alt="" width="1200" height="614" decoding="async" />
                   <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/realtime.webp" alt="" width="281" height="281" loading="lazy" decoding="async" /></div>
                   <p class="company-note"><span lang="es">Seguimiento de estudiantes con necesidades especiales, sin perder contexto entre profesionales.</span><span lang="en">Support for students with special needs, without losing context between professionals.</span></p>
                   <p class="big-metric big-metric--side">5<small><span lang="es">profesionales por sala</span><span lang="en">professionals per room</span><span lang="es">privada y en tiempo real</span><span lang="en">private and real time</span></small></p>
-                  <ol class="mflow"><li>Portal · JWT</li><li><span lang="es">Sala privada</span><span lang="en">Private room</span></li><li><span lang="es">Desplegado ✓</span><span lang="en">Deployed ✓</span></li></ol>
-                  <svg class="fx" viewBox="0 0 600 300" fill="none">
-                    <g class="an" style="--a:pop"><rect class="node" x="0" y="8" width="600" height="56" rx="12"/></g>
-                    <text lang="es" x="18" y="41" class="an" text-anchor="start" style="--a:pop;--d:0s">Sala privada del caso #42</text><text lang="en" x="18" y="41" class="an" text-anchor="start" style="--a:pop;--d:0s">Private room for case #42</text>
-                    <circle class="avatar an" cx="424" cy="36" r="12" style="--a:pop;--d:0.30s"/>
-                    <circle class="avatar an" cx="458" cy="36" r="12" style="--a:pop;--d:0.48s"/>
-                    <circle class="avatar an" cx="492" cy="36" r="12" style="--a:pop;--d:0.66s"/>
-                    <circle class="avatar an" cx="526" cy="36" r="12" style="--a:pop;--d:0.84s"/>
-                    <circle class="avatar an" cx="560" cy="36" r="12" style="--a:pop;--d:1.02s"/>
-                    <circle class="live an" cx="590" cy="16" r="4" style="--a:pulse;--t:1s;--n:infinite"/>
-                    <g class="an" style="--a:pop;--d:.4s"><rect class="node" x="0" y="100" width="130" height="40" rx="8"/><text x="65" y="124.5" text-anchor="middle">Portal · JWT</text></g>
-                    <g class="an" style="--a:pop;--d:.5s"><rect class="node node--mine" x="200" y="100" width="170" height="40" rx="8"/><text lang="es" x="285" y="124.5" text-anchor="middle">mapa y juegos</text><text lang="en" x="285" y="124.5" text-anchor="middle">map &amp; games</text></g>
-                    <g class="an" style="--a:pop;--d:.6s"><rect class="node" x="440" y="100" width="160" height="40" rx="8"/><text x="520" y="124.5" text-anchor="middle">MongoDB</text></g>
-                    <path class="wire an draw" pathLength="1" d="M130 120H200" style="--a:draw;--d:.7s"/><path class="flow" d="M130 120H200"/>
-                    <path class="wire an draw" pathLength="1" d="M370 120H440" style="--a:draw;--d:.7s"/><path class="flow" d="M370 120H440"/>
-                    <rect class="pkt an" x="132" y="117" width="12" height="6" rx="2" style="--a:travel;--x:64px;--y:0px;--t:.5s;--d:1s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="372" y="117" width="12" height="6" rx="2" style="--a:travel;--x:64px;--y:0px;--t:.5s;--d:1.4s;--e:linear;--n:1"/>
-                    <text lang="es" x="0" y="166" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">sesión JWT ✓</text><text lang="en" x="0" y="166" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">JWT session ✓</text>
-                    <text x="440" y="166" class="t-mono an" text-anchor="start" style="--a:fade;--d:1.6s">✓ map.node.unlocked</text>
-                    <text x="440" y="184" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.3s">✓ decision.saved</text>
-                    <text x="440" y="202" class="t-mono an" text-anchor="start" style="--a:fade;--d:3.0s">✓ case.form.sent</text>
-                    <g class="an" style="--a:pop;--d:2.8s"><rect class="node" x="200" y="232" width="80" height="40" rx="8"/><text x="240" y="256.5" text-anchor="middle">Railway</text></g>
-                    <g class="an" style="--a:pop;--d:3s"><rect class="node" x="290" y="232" width="80" height="40" rx="8"/><text x="330" y="256.5" text-anchor="middle">Vercel</text></g>
-                    <path class="flow flow--up" d="M285 232V140"/>
-                    <text lang="es" x="380" y="257" class="t-mono an" text-anchor="start" style="--a:fade;--d:3.2s">desplegado ✓</text><text lang="en" x="380" y="257" class="t-mono an" text-anchor="start" style="--a:fade;--d:3.2s">deployed ✓</text>
-                  </svg>
                 </div>
                 <div class="slide__caption">
                   <p class="slide__tags">UI, Portal SDK, MongoDB, Railway, Vercel</p>
