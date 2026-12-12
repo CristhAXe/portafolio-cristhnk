@@ -14,6 +14,13 @@ const applyLanguage = (lang) => {
   if (toggle) toggle.setAttribute('aria-label', lang === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés')
 }
 applyLanguage(document.documentElement.lang === 'en' ? 'en' : 'es')
+
+const heroFilm = document.querySelector('.hero__log')
+if (heroFilm instanceof HTMLVideoElement) {
+  const play = () => { heroFilm.play().catch(() => {}) }
+  if (reducedMotion) heroFilm.pause()
+  else whenVisible(document.querySelector('.hero'), (visible) => { if (visible) play(); else heroFilm.pause() })
+}
 document.getElementById('lang-toggle').addEventListener('click', () => {
   applyLanguage(document.documentElement.lang === 'en' ? 'es' : 'en')
 })
@@ -28,86 +35,6 @@ const setMenu = (open) => {
 menuButton.addEventListener('click', () => setMenu(!bar.classList.contains('is-open')))
 bar.querySelectorAll('.bar__nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)))
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false) })
-
-// Hero: un `git log --graph` de la vida real; cada commit es una idea de cómo trabajo.
-const log = document.getElementById('commit-log')
-if (log) {
-  const commits = [
-    ['init', 'empecé en una cocina', 'started in a kitchen'],
-    ['feat', 'calma bajo presión', 'calm under pressure'],
-    ['fix', 'no te preocupes, ocúpate', "don't worry, take action"],
-    ['refactor', 'dejar cada puesto mejor de como lo encontré', 'leave every station better than I found it'],
-    ['perf', '1 % mejor cada día', '1% better every day'],
-    ['revert', 'el miedo a empezar', 'the fear of starting'],
-    ['test', 'equivocarme rápido, aprender más rápido', 'fail fast, learn faster'],
-    ['docs', 'preguntar antes de asumir', 'ask before assuming'],
-    ['feat', 'escuchar primero, construir después', 'listen first, build later'],
-    ['fix', 'lo que puedo hacer hoy, lo hago hoy', 'what I can do today, I do today'],
-    ['chore', 'descansar también es parte del trabajo', 'rest is part of the work too'],
-    ['feat', 'hacer software con propósito', 'build software with purpose'],
-  ]
-  const merges = [
-    ['vamos, tú puedes', "come on, you've got this"],
-    ['paso a paso también se llega', 'step by step still gets you there'],
-    ['constancia > talento', 'consistency > talent'],
-  ]
-  // Patrón que se repite: dos commits en main, una rama de dos commits y su merge.
-  const pattern = ['main', 'main', 'branch', 'branch', 'merge']
-  const graphLines = []
-  let step = 0
-  let commitIndex = 0
-  let mergeIndex = 0
-
-  const hash = () => Math.random().toString(16).slice(2, 9).padEnd(7, '0')
-  const nextCommit = () => commits[commitIndex++ % commits.length]
-
-  const addCommit = () => {
-    const kind = pattern[step++ % pattern.length]
-    const added = []
-    if (kind === 'main') added.push({ graph: '*   ', commit: nextCommit() })
-    if (kind === 'branch') {
-      if (graphLines[0]?.graph !== '| * ') added.push({ graph: '|/  ' })
-      added.push({ graph: '| * ', commit: nextCommit() })
-    }
-    if (kind === 'merge') {
-      const [es, en] = merges[mergeIndex++ % merges.length]
-      added.push({ graph: '|\\  ' }, { graph: '*   ', commit: ['merge', es, en] })
-    }
-    for (const line of added) {
-      if (line.commit) line.hash = hash()
-      graphLines.unshift(line)
-    }
-    graphLines.length = Math.min(graphLines.length, 40)
-    return added.length
-  }
-
-  const lineHTML = (line) => {
-    const lang = document.documentElement.lang === 'en' ? 2 : 1
-    const graph = line.graph.replace('*', '<i>*</i>')
-    const text = line.commit ? `<u>${line.hash}</u> <b>${line.commit[0]}:</b> ${line.commit[lang]}` : ''
-    return `<span>${graph}${text}</span>`
-  }
-  const renderLog = () => { log.innerHTML = graphLines.map(lineHTML).join('') }
-  // Cada commit nuevo solo inserta sus líneas arriba: redibujar todo el historial parpadeaba en Safari.
-  const pushCommit = () => {
-    const count = addCommit()
-    log.querySelector('.is-new')?.classList.remove('is-new')
-    log.insertAdjacentHTML('afterbegin', graphLines.slice(0, count).map(lineHTML).join(''))
-    log.firstElementChild.classList.add('is-new')
-    while (log.children.length > graphLines.length) log.lastElementChild.remove()
-  }
-
-  for (let i = 0; i < 24; i += 1) addCommit()
-  renderLog()
-  document.getElementById('lang-toggle').addEventListener('click', renderLog)
-  if (!reducedMotion) {
-    let timer = 0
-    whenVisible(log, (visible) => {
-      clearInterval(timer)
-      if (visible) timer = setInterval(pushCommit, 1600)
-    })
-  }
-}
 
 // Proyectos: mazo manual. Momentos: cuando la barra del slide activo se llena, pasa al siguiente.
 for (const slider of document.querySelectorAll('.slider[data-duration], .slider.deck')) {
@@ -208,16 +135,16 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
     }
 
     slider.style.setProperty('--duration', `${slider.dataset.duration}ms`)
+    let userPaused = false
     pages.forEach((page, i) => {
       page.addEventListener('click', () => show(i))
-      if (!reducedMotion) page.addEventListener('animationend', () => show(current + 1))
+      if (!reducedMotion) page.addEventListener('animationend', () => { if (!userPaused) show(current + 1) })
     })
 
     // Sigue corriendo con el mouse encima; solo avanza mientras se ve
     // (las fotos de Sobre mí, cuando al menos el 40 % de la foto está en pantalla).
     const threshold = slider.classList.contains('gallery') ? 0.4 : 0
     let visible = false
-    let userPaused = false
     const sync = () => slider.classList.toggle('is-paused', reducedMotion || !visible || userPaused)
     whenVisible(slider, (isVisible) => { visible = isVisible; sync() }, threshold)
 
@@ -231,6 +158,8 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
         toggle.setAttribute('aria-label', userPaused ? (en ? 'Play' : 'Reanudar') : (en ? 'Pause' : 'Pausar'))
         toggle.setAttribute('aria-pressed', String(userPaused))
       }
+      // El foco del botón, recortado por la tarjeta, hacía que el navegador bajara la página solo.
+      toggle.addEventListener('pointerdown', (event) => event.preventDefault())
       toggle.addEventListener('click', () => { userPaused = !userPaused; sync(); label() })
       document.getElementById('lang-toggle').addEventListener('click', label)
       label()

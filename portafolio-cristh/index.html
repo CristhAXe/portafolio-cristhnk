@@ -22,7 +22,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%2716%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f00%27/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="/src/styles.css" />
     <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
     <!-- Intro: «software engineer / applied AI» escrito a pluma sobre vidrio oscuro, una vez por sesión y nunca con movimiento reducido. -->
@@ -162,10 +162,10 @@
     </header>
 
     <main id="main">
-      <!-- Hero: titular grande sobre un historial de commits personal que corre de fondo. -->
+      <!-- Hero: el video de la Tierra en dither ocupa toda la pantalla; el texto va encima. -->
       <section class="hero" id="top">
         <div class="hero__screen">
-        <pre class="hero__log" id="commit-log" aria-hidden="true"></pre>
+        <video class="hero__log" src="/src/assets/hero/earth-lite.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
         <div class="hero__body">
           <p class="hero__kicker"><span lang="es">Software Engineer en Arequipa, Perú</span><span lang="en">Software Engineer in Arequipa, Peru</span></p>
           <h1 class="hero__title">
@@ -198,36 +198,62 @@
 
         <ol class="timeline">
           <li class="job" style="--tint: #286955" data-reveal>
-            <div class="job__head">
-              <h3 class="job__role">Software Engineer (Backend)</h3>
-              <p class="job__when"><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time><span lang="es"> — hoy</span><span lang="en"> — now</span></p>
+            <div class="job__main">
+              <div class="job__head">
+                <h3 class="job__role">Software Engineer (Backend)</h3>
+                <p class="job__when"><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time><span lang="es"> — hoy</span><span lang="en"> — now</span></p>
+              </div>
+              <p class="job__where">JMR Consulting Association · <strong>NEX.IA</strong></p>
+              <p class="job__lead"><span lang="es">NEX.IA es un ERP multiempresa para pymes peruanas. Cada cliente llega con su contabilidad en Excel y necesita reportes que cumplan la normativa, sin errores. Habilité cargar el año contable completo de un cliente real y que sus libros PLE de SUNAT pasaran el validador al primer intento.</span><span lang="en">NEX.IA is a multi-company ERP for Peruvian small businesses. Each client arrives with their accounting in Excel and needs compliant reports, without errors. I enabled loading a real client’s full fiscal year and got its SUNAT PLE books through the validator on the first attempt.</span></p>
+              <ul class="job__highlights">
+                <li><span lang="es"><strong>Onboarding de datos de clientes.</strong> Con FastAPI, SQLAlchemy 2 y PostgreSQL: plantilla Excel validada completa en dry-run, errores por hoja y fila, y carga transaccional idempotente.</span><span lang="en"><strong>Client data onboarding.</strong> With FastAPI, SQLAlchemy 2 and PostgreSQL: an Excel template fully validated in dry-run, errors per sheet and row, and a transactional, idempotent load.</span></li>
+                <li><span lang="es"><strong>Libros PLE de SUNAT.</strong> Integré los formatos 5.1, 5.3, 6.1, 8.1 y 14.1 (R.S. 108-2020), aprobados por el validador al primer intento.</span><span lang="en"><strong>SUNAT PLE books.</strong> Integrated formats 5.1, 5.3, 6.1, 8.1 and 14.1 (R.S. 108-2020), approved by the validator on the first attempt.</span></li>
+                <li><span lang="es"><strong>Migraciones y casos borde.</strong> Cerré la brecha de esquema con migraciones Alembic (34 tablas con PK, FK e índices; 134 en total) y modelé casos borde multiempresa (notas sin factura, diferencia de cambio USD) con tests de integración.</span><span lang="en"><strong>Migrations and edge cases.</strong> Closed the schema gap with Alembic migrations (34 tables with PKs, FKs and indexes; 134 in total) and modeled multi-company edge cases (notes without an invoice, USD exchange differences) with integration tests.</span></li>
+                <li><span lang="es"><strong>Desarrollo con agentes.</strong> Orquesté y delegué tareas a agentes (Claude y Cursor): 57 PRs integrados en 10 semanas sobre una suite de 1.143 tests.</span><span lang="en"><strong>Agentic development.</strong> Orchestrated and delegated tasks to agents (Claude and Cursor): 57 PRs merged in 10 weeks on a 1,143-test suite.</span></li>
+              </ul>
             </div>
-            <p class="job__line">JMR Consulting Association · <strong>NEX.IA</strong> — <span lang="es">ERP todo en uno para pymes peruanas</span><span lang="en">all-in-one ERP for Peruvian SMEs</span></p>
-            <ul class="job__impacts">
-              <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span><span lang="es">tests en verde</span><span lang="en">tests kept green</span></span></li>
-              <li><strong>5</strong><span><span lang="es">libros PLE listos para SUNAT</span><span lang="en">PLE books ready for SUNAT</span></span></li>
-            </ul>
-            <ul class="job__highlights">
-              <li><span lang="es"><strong>Ingeniería agéntica:</strong> TDD con Claude y Cursor, CI en GitHub Actions.</span><span lang="en"><strong>Agentic engineering:</strong> TDD with Claude and Cursor, CI on GitHub Actions.</span></li>
-              <li><span lang="es"><strong>SUNAT:</strong> libros electrónicos que pasan los validadores oficiales.</span><span lang="en"><strong>SUNAT:</strong> electronic ledgers that pass the official validators.</span></li>
-            </ul>
-            <p class="job__foot"><span class="job__stack">Python · FastAPI · PostgreSQL</span><a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso de NEX.IA</span><span lang="en">View the NEX.IA case</span></a></p>
+            <div class="job__side">
+              <ul class="job__impacts">
+                <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span><span lang="es">tests en verde</span><span lang="en">tests kept green</span></span></li>
+                <li><strong>5</strong><span><span lang="es">libros PLE listos para SUNAT</span><span lang="en">PLE books ready for SUNAT</span></span></li>
+              </ul>
+              <div>
+                <p class="job__kicker">Stack</p>
+                <ul class="job__chips">
+                  <li>Python</li><li>FastAPI</li><li>SQLAlchemy 2</li><li>PostgreSQL</li><li>Alembic</li><li>Pytest</li><li>Claude Code</li><li>Cursor</li>
+                </ul>
+              </div>
+            </div>
+            <p class="job__foot"><a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso de NEX.IA</span><span lang="en">View the NEX.IA case</span></a></p>
           </li>
 
           <li class="job" style="--tint: #0f6fa8" data-reveal>
-            <div class="job__head">
-              <h3 class="job__role">Software Developer Intern</h3>
-              <p class="job__when"><time datetime="2026-03"><span lang="es">mar</span><span lang="en">Mar</span></time><span> — </span><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time></p>
+            <div class="job__main">
+              <div class="job__head">
+                <h3 class="job__role">Software Developer Intern</h3>
+                <p class="job__when"><time datetime="2026-03"><span lang="es">mar</span><span lang="en">Mar</span></time><span> — </span><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time></p>
+              </div>
+              <p class="job__where">Ruiz Santamaría &amp; Asociados · <strong>Functional Neuro Lab</strong></p>
+              <p class="job__lead"><span lang="es">Una plataforma en producción para analizar el estrés laboral recalculaba sus métricas diarias y semanales con varios JOIN en cada petición. Bajé la carga de los dashboards de 5 s a 0,1 s (98 %) sacando el cálculo de la petición.</span><span lang="en">A production platform for workplace-stress analysis recomputed its daily and weekly metrics with multi-JOIN queries on every request. I cut dashboard load time from 5s to 0.1s (98%) by moving the computation out of the request.</span></p>
+              <ul class="job__highlights">
+                <li><span lang="es"><strong>Endpoints REST.</strong> Con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</span><span lang="en"><strong>REST endpoints.</strong> With FastAPI and PostgreSQL, carrying the business logic of the production platform.</span></li>
+                <li><span lang="es"><strong>ETL nocturno.</strong> Reduje en un 98 % el tiempo de carga de los dashboards, de 5 a 0,1 segundos, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</span><span lang="en"><strong>Nightly ETL.</strong> Cut dashboard load time by 98%, from 5 to 0.1 seconds, with daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</span></li>
+                <li><span lang="es"><strong>Assets en Amazon S3.</strong> Organicé y publiqué los de la aplicación, integrando su acceso desde los servicios y componentes del sistema.</span><span lang="en"><strong>Assets on Amazon S3.</strong> Organized and published the application’s assets, wiring their access from the system’s services and components.</span></li>
+                <li><span lang="es"><strong>Dashboard en React</strong>, aparte de la app móvil: usuarios, correos, rutinas de relajación y cómo se sentían, con los mismos datos en web, iOS y Android.</span><span lang="en"><strong>React dashboard</strong>, separate from the mobile app: users, emails, relaxation routines and how people felt, with the same data on web, iOS and Android.</span></li>
+              </ul>
             </div>
-            <p class="job__line">Ruiz Santamaría &amp; Asociados · <strong>Functional Neuro Lab</strong> — <span lang="es">análisis del estrés laboral en producción, en web, iOS y Android</span><span lang="en">occupational stress analysis in production, on web, iOS and Android</span></p>
-            <ul class="job__impacts">
-              <li><strong>−98%</strong><span><span lang="es">en la carga de dashboards: de 5 s a 0,1 s</span><span lang="en">dashboard load time: from 5s to 0.1s</span></span></li>
-            </ul>
-            <ul class="job__highlights">
-              <li><span lang="es"><strong>APIs REST:</strong> FastAPI, SQLAlchemy y Alembic, conectadas al dashboard.</span><span lang="en"><strong>REST APIs:</strong> FastAPI, SQLAlchemy and Alembic, wired to the dashboard.</span></li>
-              <li><span lang="es"><strong>Dashboard en React:</strong> usuarios, rutinas y métricas en web, iOS y Android.</span><span lang="en"><strong>React dashboard:</strong> users, routines and metrics on web, iOS and Android.</span></li>
-            </ul>
-            <p class="job__foot"><span class="job__stack">Python · FastAPI · React</span><a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso de Functional Neuro Lab</span><span lang="en">View the Functional Neuro Lab case</span></a></p>
+            <div class="job__side">
+              <ul class="job__impacts">
+                <li><strong>−98%</strong><span><span lang="es">en la carga de dashboards: de 5 s a 0,1 s</span><span lang="en">dashboard load time: from 5s to 0.1s</span></span></li>
+              </ul>
+              <div>
+                <p class="job__kicker">Stack</p>
+                <ul class="job__chips">
+                  <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>ETL</li><li>AWS S3</li><li>React</li>
+                </ul>
+              </div>
+            </div>
+            <p class="job__foot"><a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso de Functional Neuro Lab</span><span lang="en">View the Functional Neuro Lab case</span></a></p>
           </li>
         </ol>
       </section>
