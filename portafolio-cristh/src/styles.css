@@ -38,7 +38,7 @@ body {
   overflow-x: clip;
 }
 
-/* Idioma: el atributo lang de <html> decide qué versión se ve. */
+/* Idioma: pinta una sola versión antes de que el JS marque `hidden` en la otra. Sin JS, esta regla evita el texto mezclado. */
 html[lang='es'] body [lang='en'],
 html[lang='en'] body [lang='es'] { display: none !important; }
 

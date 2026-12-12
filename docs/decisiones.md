@@ -77,3 +77,9 @@
 - **Contexto**: las tarjetas de Michi Teach e incloudy en la home mezclaban franjas de color plano, un negro que apagaba el logo y una foto que no se veía.
 - **Decisión**: la foto va a sangre, multiplicada sobre el degradado publicado (radial de `--tint` al 55 % y lineal `135deg` con `--charcoal`). El mismo color se oscurece solo en las zonas de texto, y la foto se sigue viendo. incloudy usa esa paleta de remoto, no un negro. La pauta queda en `AGENTS.md` para el siguiente destacado.
 - **Alternativas descartadas**: un fondo plano del `--tint` (se leía como franjas); tapar la foto con negro opaco (se perdía la captura y el color del logo).
+
+## 2026-12-12 · Un solo idioma en el árbol de accesibilidad
+
+- **Contexto**: cada frase estaba dos veces en el HTML y la inactiva solo se ocultaba con `display: none`. Un lector o un scraper que no aplica esa regla leía español e inglés mezclados.
+- **Decisión**: al cargar, el idioma sale de `localStorage` o, en la primera visita, de `navigator.language` (`es` → español, cualquier otro → inglés). El JS pone `hidden` en los nodos del otro idioma y actualiza `<html lang>` y la etiqueta del botón. El CSS se queda para el primer pintado y para cuando no hay JS.
+- **Alternativas descartadas**: borrar el otro idioma del HTML (el botón no podría cambiar de idioma en la misma página); una ruta `/en/` en este paso (es el arreglo de SEO, no el del toggle).

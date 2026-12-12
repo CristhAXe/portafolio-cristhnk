@@ -2,11 +2,20 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 const whenVisible = (el, onChange, threshold = 0) =>
   new IntersectionObserver(([entry]) => onChange(entry.isIntersecting && entry.intersectionRatio >= threshold), { threshold }).observe(el)
 
-// Idioma: comparte la clave con la versión clásica.
+// Idioma: el texto inactivo lleva `hidden`, así un lector o un scraper no lo lee.
+const applyLanguage = (lang) => {
+  document.documentElement.lang = lang
+  try { localStorage.setItem('portfolio-language', lang) } catch { /* modo privado: vale el lang de esta carga */ }
+  for (const el of document.querySelectorAll('[lang="es"], [lang="en"]')) {
+    if (el === document.documentElement) continue
+    el.hidden = el.lang !== lang
+  }
+  const toggle = document.getElementById('lang-toggle')
+  if (toggle) toggle.setAttribute('aria-label', lang === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés')
+}
+applyLanguage(document.documentElement.lang === 'en' ? 'en' : 'es')
 document.getElementById('lang-toggle').addEventListener('click', () => {
-  const next = document.documentElement.lang === 'en' ? 'es' : 'en'
-  document.documentElement.lang = next
-  localStorage.setItem('portfolio-language', next)
+  applyLanguage(document.documentElement.lang === 'en' ? 'es' : 'en')
 })
 
 // Menú móvil: se abre a pantalla completa y se cierra al elegir una opción o con Escape.
