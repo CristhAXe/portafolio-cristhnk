@@ -208,6 +208,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .hero__body, .hero .ticker { position: relative; z-index: 2; }
 .hero__body { align-self: end; padding-bottom: clamp(2rem, 5vw, 4rem); }
 .hero__kicker { color: var(--muted); font-size: var(--fs-base); margin-bottom: 1rem; }
+@media (min-width: 1101px) { .hero__kicker { font-size: var(--fs-lg); } }
 .hero__title {
   max-width: 14ch;
   font-size: clamp(3rem, 9vw, 9.5rem);
@@ -815,7 +816,15 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 }
 @media (min-width: 1024px) {
   .job { grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr); align-items: start; padding: clamp(2rem, 2.6vw, 2.5rem); column-gap: 0; }
-  .job__role { font-size: clamp(1.75rem, 1.8vw, 2rem); }
+  .job__role { font-size: var(--fs-lg); }
+  .job__when { font-size: var(--fs-base); }
+  .job__where,
+  .job__lead,
+  .job__highlights li,
+  .job__impacts li > span { font-size: var(--fs-md); }
+  .job__impacts strong { font-size: var(--fs-xl); }
+  .job__kicker,
+  .job__chips li { font-size: var(--fs-sm); }
   .job__side { align-self: stretch; padding-left: 1.5rem; border-left: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
   .job__impacts { flex-direction: column; flex-wrap: nowrap; }
   .job__impacts li { max-width: none; }
