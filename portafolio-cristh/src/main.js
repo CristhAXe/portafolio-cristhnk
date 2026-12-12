@@ -100,50 +100,133 @@ if (log) {
   }
 }
 
-// Carruseles con autoplay (proyectos y momentos): cuando la barra del slide activo se llena, pasa al siguiente.
-for (const slider of document.querySelectorAll('.slider[data-duration]')) {
+// Proyectos: mazo manual. Momentos: cuando la barra del slide activo se llena, pasa al siguiente.
+for (const slider of document.querySelectorAll('.slider[data-duration], .slider.deck')) {
   const slides = [...slider.querySelectorAll('.slide')]
   const pages = [...slider.querySelectorAll('.page')]
-  let current = 0
+  const manual = slider.classList.contains('deck')
+  let current = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')))
 
-  const show = (index) => {
-    current = (index + slides.length) % slides.length
-    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current))
+  const paintPages = () => {
     pages.forEach((page, i) => {
       page.classList.toggle('is-active', i === current)
-      page.classList.toggle('is-done', i < current)
+      page.classList.toggle('is-done', !manual && i < current)
       page.setAttribute('aria-selected', String(i === current))
     })
   }
 
-  slider.style.setProperty('--duration', `${slider.dataset.duration}ms`)
-  pages.forEach((page, i) => {
-    page.addEventListener('click', () => show(i))
-    if (!reducedMotion) page.addEventListener('animationend', () => show(current + 1))
-  })
-
-  // Sigue corriendo con el mouse encima; solo avanza mientras se ve
-  // (las fotos de Sobre mí, cuando al menos el 40 % de la foto está en pantalla).
-  const threshold = slider.classList.contains('gallery') ? 0.4 : 0
-  let visible = false
-  let userPaused = false
-  const sync = () => slider.classList.toggle('is-paused', reducedMotion || !visible || userPaused)
-  whenVisible(slider, (isVisible) => { visible = isVisible; sync() }, threshold)
-
-  // Botón mínimo de pausa (WCAG 2.2.2): detiene el avance automático hasta volver a pulsarlo.
-  if (!reducedMotion) {
-    const toggle = document.createElement('button')
-    toggle.type = 'button'
-    toggle.className = 'slider__toggle'
+  if (manual) {
+    const nextBtn = slider.querySelector('.deck__next')
     const label = () => {
+      if (!nextBtn) return
       const en = document.documentElement.lang === 'en'
-      toggle.setAttribute('aria-label', userPaused ? (en ? 'Play' : 'Reanudar') : (en ? 'Pause' : 'Pausar'))
-      toggle.setAttribute('aria-pressed', String(userPaused))
+      const name = pages[(current + 1) % pages.length]?.getAttribute('aria-label') ?? ''
+      nextBtn.hidden = slides.length < 2
+      nextBtn.setAttribute('aria-label', en ? `Next project, ${name}` : `Siguiente proyecto, ${name}`)
     }
-    toggle.addEventListener('click', () => { userPaused = !userPaused; sync(); label() })
-    document.getElementById('lang-toggle').addEventListener('click', label)
+    const paintSlides = () => {
+      const next = (current + 1) % slides.length
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === current)
+        slide.classList.toggle('is-next', slides.length > 1 && i === next)
+        slide.classList.remove('is-under')
+        slide.toggleAttribute('inert', i !== current)
+      })
+    }
+    let busy = false
+    let peek = null
+    const go = (index) => {
+      const target = (index + slides.length) % slides.length
+      if (target === current || busy || slides.length < 2) return
+      const outgoing = slides[current]
+      const incoming = slides[target]
+      busy = true
+      peek?.remove()
+      // La copia se pinta un frame antes: si nace en el mismo frame, Chrome deja la transición en currentTime 0.
+      if ((target + 1) % slides.length === current) {
+        peek = outgoing.cloneNode(true)
+        peek.removeAttribute('id')
+        peek.className = 'slide is-next'
+        peek.setAttribute('inert', '')
+        peek.setAttribute('aria-hidden', 'true')
+        outgoing.after(peek)
+      }
+      requestAnimationFrame(() => {
+        outgoing.classList.remove('is-active', 'is-next')
+        outgoing.classList.add('is-under')
+        outgoing.setAttribute('inert', '')
+        incoming.classList.remove('is-next')
+        incoming.classList.add('is-active')
+        incoming.removeAttribute('inert')
+        current = target
+        paintPages()
+        label()
+        let settled = false
+        const done = () => {
+          if (settled) return
+          settled = true
+          clearTimeout(timer)
+          incoming.removeEventListener('transitionend', onEnd)
+          // Ya tapada: salta al borde sin transición y la copia sale en el mismo frame.
+          outgoing.classList.add('is-next', 'is-parking')
+          outgoing.classList.remove('is-under')
+          peek?.remove()
+          peek = null
+          void outgoing.offsetWidth
+          outgoing.classList.remove('is-parking')
+          busy = false
+          paintSlides()
+          label()
+        }
+        const onEnd = (event) => {
+          if (event.target !== incoming || event.propertyName !== 'transform') return
+          done()
+        }
+        incoming.addEventListener('transitionend', onEnd)
+        const timer = setTimeout(done, reducedMotion ? 50 : 900)
+      })
+    }
+    paintSlides()
     label()
-    slider.querySelector('.slider__pages').after(toggle)
+    pages.forEach((page, i) => page.addEventListener('click', () => go(i)))
+    nextBtn?.addEventListener('click', () => go(current + 1))
+    document.getElementById('lang-toggle').addEventListener('click', label)
+  } else {
+    const show = (index) => {
+      current = (index + slides.length) % slides.length
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current))
+      paintPages()
+    }
+
+    slider.style.setProperty('--duration', `${slider.dataset.duration}ms`)
+    pages.forEach((page, i) => {
+      page.addEventListener('click', () => show(i))
+      if (!reducedMotion) page.addEventListener('animationend', () => show(current + 1))
+    })
+
+    // Sigue corriendo con el mouse encima; solo avanza mientras se ve
+    // (las fotos de Sobre mí, cuando al menos el 40 % de la foto está en pantalla).
+    const threshold = slider.classList.contains('gallery') ? 0.4 : 0
+    let visible = false
+    let userPaused = false
+    const sync = () => slider.classList.toggle('is-paused', reducedMotion || !visible || userPaused)
+    whenVisible(slider, (isVisible) => { visible = isVisible; sync() }, threshold)
+
+    // Botón mínimo de pausa (WCAG 2.2.2): detiene el avance automático hasta volver a pulsarlo.
+    if (!reducedMotion) {
+      const toggle = document.createElement('button')
+      toggle.type = 'button'
+      toggle.className = 'slider__toggle'
+      const label = () => {
+        const en = document.documentElement.lang === 'en'
+        toggle.setAttribute('aria-label', userPaused ? (en ? 'Play' : 'Reanudar') : (en ? 'Pause' : 'Pausar'))
+        toggle.setAttribute('aria-pressed', String(userPaused))
+      }
+      toggle.addEventListener('click', () => { userPaused = !userPaused; sync(); label() })
+      document.getElementById('lang-toggle').addEventListener('click', label)
+      label()
+      slider.querySelector('.slider__pages').after(toggle)
+    }
   }
 
   // Píldora "Ver proyecto" que sigue al cursor (solo en el carrusel de proyectos).

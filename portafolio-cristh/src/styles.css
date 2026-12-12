@@ -322,8 +322,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 }
 .big-metric small { display: block; margin-top: 0.75rem; font-size: var(--fs-md); letter-spacing: 0; color: var(--muted); }
 /* Michi Teach: el puesto y el hackathon van al lado del número. */
-.big-metric--side { display: flex; align-items: flex-end; gap: clamp(0.75rem, 2vw, 1.5rem); font-size: clamp(4rem, 11vw, 11rem); }
-.big-metric--side small { display: grid; gap: 0.3rem; margin: 0 0 0.5em; font-size: var(--fs-base); line-height: 1.25; }
+.big-metric--side { display: flex; align-items: last baseline; gap: clamp(0.75rem, 2vw, 1.5rem); font-size: clamp(4rem, 11vw, 11rem); }
+.big-metric--side small { display: grid; gap: 0.3rem; margin: 0; font-size: var(--fs-lg); line-height: 1.25; }
 .big-metric--side small span { display: block; }
 .big-metric--compact { font-size: clamp(3.25rem, 8vw, 8rem); }
 .big-metric--side small span:nth-child(-n + 2) { color: var(--fg); }
@@ -338,6 +338,33 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   opacity: 0.3;
   /* La captura se desvanece arriba a la izquierda, donde van el logo y la descripción. */
   mask-image: radial-gradient(circle at 15% 15%, transparent 0, #0006 22%, #000 55%);
+}
+/* La captura se multiplica sobre el degradado de --tint (el de main). Encima, el mismo color más oscuro solo donde hay texto. */
+#slide-1 .slide__bg,
+#slide-2 .slide__bg { opacity: 0.88; mix-blend-mode: multiply; mask-image: none; }
+#slide-1 .slide__visual::after,
+#slide-2 .slide__visual::after {
+  height: 100%;
+  opacity: 0.52;
+  background:
+    radial-gradient(ellipse 72% 58% at 18% 36%, color-mix(in srgb, var(--tint) 14%, #000) 0%, transparent 72%),
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--tint) 16%, #000) 0%,
+      color-mix(in srgb, var(--tint) 10%, #000) 18%,
+      transparent 32%,
+      transparent 48%,
+      color-mix(in srgb, var(--tint) 8%, #000) 66%,
+      color-mix(in srgb, var(--tint) 14%, #000) 100%);
+}
+/* incloudy: el oscuro del texto usa la paleta publicada (--tint al 22 % con --charcoal), no negro. */
+#slide-2 .slide__visual::after {
+  background:
+    radial-gradient(ellipse 72% 58% at 18% 36%, color-mix(in srgb, var(--tint) 22%, var(--charcoal)) 0%, transparent 72%),
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--tint) 22%, var(--charcoal)) 0%,
+      transparent 32%,
+      transparent 48%,
+      var(--charcoal) 100%);
 }
 
 /* Logo de la empresa o del hackathon; el fondo toma el matiz de su color (--tint). */
@@ -379,7 +406,6 @@ a.pill:hover::after { transform: translateX(0.25rem); }
     grid-column: 1 / -1;
     grid-row: 3;
     align-self: end;
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
   }
 }
 .slide__visual { --logo-size: clamp(4rem, 6.5vw, 6rem); }
@@ -543,7 +569,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .work .slide__visual::after { height: 60%; background: linear-gradient(transparent, #000000d9); }
 /* Texto: encima del visual y por arriba de las barras de progreso. */
 .work .slide__caption { z-index: 2; align-self: end; align-items: end; padding: 0 clamp(1.5rem, 4vw, 3.5rem) calc(clamp(1rem, 3vw, 2.5rem) + 3.15rem); font-size: var(--fs-md); }
-.work .slide__tags { margin-bottom: 0.5rem; }
+.work .slide__tags { margin-bottom: 0.5rem; font-size: var(--fs-lg); }
 .work .slide__client { grid-column: 1 / -1; font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; }
 .work .slide__client span { font-size: var(--fs-lg); letter-spacing: -0.02em; }
 .work .slide__title { grid-column: 1 / 8; margin-top: 0.75rem; font-size: var(--fs-lg); line-height: 1.15; letter-spacing: -0.02em; }
@@ -563,6 +589,63 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .work .page__bar { height: var(--bar-h); border-radius: 999px; background: #ffffff33; }
 .work .page.is-done .page__bar::after { background: #ffffff66; }
 .work .slider__toggle { bottom: calc(1.1rem + var(--fs-md) + var(--enum-gap) + (var(--bar-h) - var(--pause-h)) / 2); }
+
+/* Mazo: la siguiente asoma solo por la derecha. Al pasar, entra de derecha a izquierda y la anterior queda atrás. */
+.work .deck { --stack-x: 1.35rem; }
+.work .deck .slider__stage { overflow: clip; border-radius: 0.65rem; padding-right: var(--stack-x); }
+.work .deck .slide {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(100%);
+  transition: transform 0.65s var(--ease);
+  pointer-events: none;
+}
+.work .deck .slide:not(.is-active):not(.is-next):not(.is-under):not(.is-parking) { visibility: hidden; }
+.work .deck .slide.is-active { z-index: 2; transform: none; pointer-events: auto; }
+.work .deck .slide.is-active .slide__link { box-shadow: 0.35rem 0 1.3rem #000000c0; }
+.work .deck .slide.is-next,
+.work .deck .slide.is-under { z-index: 1; }
+.work .deck .slide.is-under { transform: none; }
+.work .deck .slide.is-parking { transition: none; transform: translateX(100%); }
+/* Solo la que asoma va oscura. La de debajo conserva su tono hasta que la tapa la que entra. */
+.work .deck .slide.is-next::after,
+.work .deck .slide.is-parking::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+.work .deck:has(.deck__next:hover) .slide.is-next { transform: translateX(calc(100% - 0.2rem)); }
+.work .deck .deck__next {
+  position: absolute;
+  z-index: 4;
+  top: 42%;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--glass);
+  color: var(--fg);
+  backdrop-filter: blur(80px) saturate(180%);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+.work .deck .deck__next svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.work .deck .deck__next:hover,
+.work .deck .deck__next:focus-visible { background: var(--fg); color: var(--bg); transform: translateX(0.15rem); }
+.slider__stage:has(.deck__next:hover) .cursor-pill { opacity: 0; }
+.work .deck .slider__pages { right: calc(var(--stack-x) + clamp(1.5rem, 4vw, 3.5rem)); }
+.work .deck .page.is-active .page__bar::after,
+.work .deck .page.is-done .page__bar::after { animation: none; transform: scaleX(0); }
+.work .deck .page.is-active .page__bar::after { transform: scaleX(1); }
+.work .deck .slide.is-active .slide__visual > :not(.slide__bg) { animation: none; }
 
 /* ---------- Sobre mí ---------- */
 .about__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem 1rem; }
@@ -782,6 +865,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .prose figure { margin: 2rem 0; }
 .prose figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--fs-base); }
 .prose figure img { border-radius: 0.5rem; }
+.prose .shot { width: min(22rem, 100%); border-radius: 0.6rem; outline: 1px solid #ffffff26; }
 .doc:has(.doc__hero) > .prose { max-width: none; }
 .doc__hero .doc__cover { margin: 0.85rem 0 0; }
 /* En PC la portada llena la pantalla: título a la izquierda, lámina a la derecha. */
@@ -1073,12 +1157,32 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .cursor-pill { display: none; }
   .slider { --visual-h: 25rem; }
   /* Proyectos en móvil: tarjeta alta con el texto encima; el nombre a 40 px como mínimo. */
-  .work .slider { --card-h: 37.5rem; --cap-h: 17rem; }
+  .work .slider { --card-h: 34rem; --cap-h: 15.5rem; }
   .work .slide__visual { padding: 1.25rem 1.25rem var(--cap-h); }
   .work .slide__caption { padding: 0 1.25rem 4.5rem; }
   .work .slide__title, .work .slide__period { grid-column: 1 / -1; }
   .work .slide__title { font-size: var(--fs-md); line-height: 1.25; }
   .work .slide__period, .work .slide__kind { font-size: var(--fs-base); }
+  .work .slide__client { line-height: 1.05; }
+  .work .slide__client span { display: block; margin-top: 0.15rem; font-size: var(--fs-md); }
+  .work .big-metric--side { flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 3.25rem; }
+  .work .big-metric--side small { font-size: var(--fs-base); line-height: 1.3; }
+  .work .big-metric--side small span { color: var(--fg); }
+  /* Sin el hueco de la carta de atrás: en el móvil se veía como una franja de color.
+     La foto vive en la caja del grid, dentro del padding: si no se sale, los lados quedan de color plano. */
+  .work .deck { --stack-x: 0; }
+  .work .deck .slide__bg {
+    top: 0;
+    left: -1.25rem;
+    width: calc(100% + 2.5rem);
+    max-width: none;
+    height: 100%;
+    mask-image: none;
+  }
+  /* Michi: el lienzo crema de la izquierda, multiplicado, se veía como una franja verde. El encuadre se corre al texto. */
+  .work .deck #slide-1 .slide__bg { object-position: 97% top; }
+  .work .deck .slider__pages { left: 1.25rem; right: auto; width: calc(100% - 2.5rem); }
+  .work .deck .deck__next { top: 34%; right: 0.55rem; }
   .slide__visual { grid-template-columns: 1fr; align-content: center; row-gap: 1.5rem; padding-bottom: 4rem; }
   .big-metric:not(.big-metric--side) small { display: inline; margin-left: 0.35rem; }
   .mflow { margin-bottom: 0.5rem; }

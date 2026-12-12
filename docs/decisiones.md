@@ -71,3 +71,9 @@
 - **Contexto**: las láminas de «Notas y criterio técnico» repetían el mismo recurso (una flecha entre dos formas) y encogían el patrón hasta que había que adivinar el post.
 - **Decisión**: cada lámina tiene una idea propia, con las formas grandes. Antes de generar se lee `docs/dibujos-notas.md`; al aceptarla se anota ahí la idea y las formas, para no repetirlas.
 - **Alternativas descartadas**: confiar en el prompt de cada sesión (las flechas volvieron); una sola plantilla visual para todas las notas (se leen igual).
+
+## 2026-12-12 · Tarjeta destacada con la paleta publicada
+
+- **Contexto**: las tarjetas de Michi Teach e incloudy en la home mezclaban franjas de color plano, un negro que apagaba el logo y una foto que no se veía.
+- **Decisión**: la foto va a sangre, multiplicada sobre el degradado publicado (radial de `--tint` al 55 % y lineal `135deg` con `--charcoal`). El mismo color se oscurece solo en las zonas de texto, y la foto se sigue viendo. incloudy usa esa paleta de remoto, no un negro. La pauta queda en `AGENTS.md` para el siguiente destacado.
+- **Alternativas descartadas**: un fondo plano del `--tint` (se leía como franjas); tapar la foto con negro opaco (se perdía la captura y el color del logo).
