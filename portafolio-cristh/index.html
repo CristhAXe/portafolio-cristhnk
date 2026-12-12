@@ -154,8 +154,8 @@
         <a href="#stack">Stack</a>
         <a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
         <a href="blog.html">Blog</a>
-        <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV</a>
-        <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV</a>
+        <a lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV</a>
+        <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
         <a href="#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar idioma / Change language"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span lang="es">EN</span><span lang="en">ES</span></button>
@@ -192,8 +192,8 @@
       <section class="jobs" id="experience" aria-label="Experiencia / Experience">
         <div class="section-head">
           <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
-          <a class="pill" lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV en PDF</a>
-          <a class="pill" lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV as PDF</a>
+          <a class="pill" lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV en PDF</a>
+          <a class="pill" lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV as PDF</a>
         </div>
 
         <article class="job" style="--tint: #286955" data-reveal>
@@ -201,20 +201,18 @@
           <div class="job__body">
             <p class="job__meta">Software Engineer (Backend) · <span lang="es">sep 2026 — hoy</span><span lang="en">Sep 2026 — now</span></p>
             <h3 class="job__company">JMR Consulting Association</h3>
-            <p class="job__project"><span lang="es"><strong>NEX.IA</strong> · ERP contable multiempresa para pymes peruanas</span><span lang="en"><strong>NEX.IA</strong> · multi-company accounting ERP for Peruvian small businesses</span></p>
+            <p class="job__project"><span lang="es"><strong>NEX.IA</strong> · ERP todo en uno para pymes peruanas</span><span lang="en"><strong>NEX.IA</strong> · all-in-one ERP for Peruvian SMEs</span></p>
             <ul class="job__impacts">
-              <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span><span lang="es">tests en la suite</span><span lang="en">tests in the suite</span></span></li>
-              <li><strong>5</strong><span><span lang="es">libros PLE de SUNAT aprobados a la primera</span><span lang="en">SUNAT PLE books approved first time</span></span></li>
-              <li><strong>57</strong><span><span lang="es">PRs integrados en 10 semanas</span><span lang="en">PRs merged in 10 weeks</span></span></li>
+              <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span><span lang="es">tests en verde</span><span lang="en">tests kept green</span></span></li>
+              <li><strong>5</strong><span><span lang="es">libros PLE listos para SUNAT</span><span lang="en">PLE books ready for SUNAT</span></span></li>
             </ul>
             <ul class="job__highlights">
-              <li><span lang="es"><strong>Onboarding de datos de clientes:</strong> Excel de SUNAT validado entero en dry-run, errores por hoja y fila, y carga transaccional idempotente.</span><span lang="en"><strong>Client data onboarding:</strong> SUNAT Excel fully validated in dry-run, errors per sheet and row, and an idempotent transactional load.</span></li>
-              <li><span lang="es"><strong>Requisitos contables convertidos en funcionalidades</strong>, trabajando con la contadora y el jefe contable.</span><span lang="en"><strong>Accounting requirements turned into features</strong>, working with the accountant and the head of accounting.</span></li>
-              <li><span lang="es"><strong>Migraciones Alembic:</strong> 34 tablas con PK, FK e índices, y casos borde multiempresa cubiertos con tests de integración.</span><span lang="en"><strong>Alembic migrations:</strong> 34 tables with PKs, FKs and indexes, and multi-company edge cases covered by integration tests.</span></li>
-              <li><span lang="es"><strong>Login endurecido</strong> (CWE-20, límite de bcrypt) y 455 consultas revisadas para eliminar errores 500 y fallos silenciosos.</span><span lang="en"><strong>Hardened login</strong> (CWE-20, bcrypt limit) and 455 queries reviewed to remove 500 errors and silent failures.</span></li>
-              <li><span lang="es"><strong>Desarrollo con agentes:</strong> orquesto y delego tareas a Claude y Cursor, con revisión en cada PR.</span><span lang="en"><strong>Agentic development:</strong> I orchestrate and delegate tasks to Claude and Cursor, with review on every PR.</span></li>
+              <li><span lang="es"><strong>Ingeniería agéntica:</strong> tests adversariales primero; Claude y Cursor escriben el mínimo, con CI en GitHub Actions, E2E en Playwright y pull requests.</span><span lang="en"><strong>Agentic engineering:</strong> adversarial tests first; Claude and Cursor write the minimum, with CI on GitHub Actions, Playwright E2E and pull requests.</span></li>
+              <li><span lang="es"><strong>Libros electrónicos SUNAT</strong> que pasan los validadores oficiales y quedan listos para declarar.</span><span lang="en"><strong>SUNAT electronic ledgers</strong> that pass the official validators and are ready to file.</span></li>
+              <li><span lang="es"><strong>Migración legacy:</strong> carga inicial desde Excel con plantilla, dry-run e idempotente, sin duplicados ni datos a medias.</span><span lang="en"><strong>Legacy migration:</strong> initial load from a templated Excel, dry-run and idempotent, with no duplicates or partial data.</span></li>
+              <li><span lang="es"><strong>Gobernanza de IA:</strong> un patrón de pantallas, reglas de acceso para los agentes y un centro de ayuda en la app.</span><span lang="en"><strong>AI governance:</strong> one screen pattern, access rules for the agents and an in-app help center.</span></li>
             </ul>
-            <p class="job__foot"><span class="job__stack">Python · FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · Pytest</span><a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso</span><span lang="en">View case</span></a></p>
+            <p class="job__foot"><span class="job__stack">Python · FastAPI · PostgreSQL · Pytest · Playwright</span><a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso</span><span lang="en">View case</span></a></p>
           </div>
         </article>
 
@@ -223,16 +221,17 @@
           <div class="job__body">
             <p class="job__meta">Software Developer Intern · <span lang="es">mar — sep 2026</span><span lang="en">Mar — Sep 2026</span></p>
             <h3 class="job__company">Ruiz Santamaría &amp; Asociados</h3>
-            <p class="job__project"><span lang="es"><strong>Functional Neuro Lab</strong> · plataforma en producción para analizar el estrés laboral</span><span lang="en"><strong>Functional Neuro Lab</strong> · production platform for workplace-stress analysis</span></p>
+            <p class="job__project"><span lang="es"><strong>Functional Neuro Lab</strong> · análisis del estrés laboral en producción, en web, iOS y Android</span><span lang="en"><strong>Functional Neuro Lab</strong> · occupational stress analysis in production, on web, iOS and Android</span></p>
             <ul class="job__impacts">
               <li><strong>−98%</strong><span><span lang="es">en la carga de dashboards: de 5 s a 0,1 s</span><span lang="en">dashboard load time: from 5s to 0.1s</span></span></li>
             </ul>
             <ul class="job__highlights">
-              <li><span lang="es"><strong>ETL nocturno</strong> con tablas de agregación diaria y semanal, en lugar de consultas con múltiples JOIN en tiempo real.</span><span lang="en"><strong>Nightly ETL</strong> with daily and weekly aggregation tables, instead of multi-JOIN queries at request time.</span></li>
-              <li><span lang="es"><strong>Endpoints REST</strong> con FastAPI y PostgreSQL que integran la lógica de negocio de la plataforma.</span><span lang="en"><strong>REST endpoints</strong> with FastAPI and PostgreSQL that carry the platform’s business logic.</span></li>
-              <li><span lang="es"><strong>Assets en Amazon S3</strong>, organizados y conectados con los servicios y componentes del sistema.</span><span lang="en"><strong>Assets on Amazon S3</strong>, organized and wired into the system’s services and components.</span></li>
+              <li><span lang="es"><strong>APIs REST</strong> con FastAPI, SQLAlchemy y Alembic, validación y protección de datos, conectadas al dashboard.</span><span lang="en"><strong>REST APIs</strong> with FastAPI, SQLAlchemy and Alembic, validation and data protection, wired to the dashboard.</span></li>
+              <li><span lang="es"><strong>ETL nocturno</strong> con tablas de agregación, en lugar de calcular en cada consulta.</span><span lang="en"><strong>Nightly ETL</strong> with aggregation tables, instead of computing on every request.</span></li>
+              <li><span lang="es"><strong>Dashboard en React</strong>, aparte de la app móvil: usuarios, correos, rutinas de relajación y cómo se sentían, con los mismos datos en web, iOS y Android.</span><span lang="en"><strong>React dashboard</strong>, separate from the mobile app: users, emails, relaxation routines and how people felt, with the same data on web, iOS and Android.</span></li>
+              <li><span lang="es"><strong>Assets en Amazon S3</strong>, reutilizados en las tres plataformas, con entrega asistida por IA (Gemini) y Git.</span><span lang="en"><strong>Assets on Amazon S3</strong>, reused across the three platforms, with AI-assisted delivery (Gemini) and Git.</span></li>
             </ul>
-            <p class="job__foot"><span class="job__stack">Python · FastAPI · PostgreSQL · ETL · AWS S3</span><a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso</span><span lang="en">View case</span></a></p>
+            <p class="job__foot"><span class="job__stack">Python · FastAPI · SQLAlchemy · PostgreSQL · React · AWS S3</span><a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso</span><span lang="en">View case</span></a></p>
           </div>
         </article>
       </section>
@@ -397,7 +396,7 @@
           <div class="about__cols">
             <div class="rows rows--work" data-reveal>
               <p class="rows__title"><span lang="es">Trabajo</span><span lang="en">Work</span></p>
-              <a href="proyecto-nexia.html"><span>JMR Consulting<em>Software Engineer · NEX.IA, <span lang="es">ERP contable multiempresa</span><span lang="en">multi-company accounting ERP</span></em></span><small><span lang="es">sep 2026 — hoy</span><span lang="en">Sep 2026 — now</span></small></a>
+              <a href="proyecto-nexia.html"><span>JMR Consulting<em>Software Engineer · NEX.IA, <span lang="es">ERP todo en uno</span><span lang="en">all-in-one ERP</span></em></span><small><span lang="es">sep 2026 — hoy</span><span lang="en">Sep 2026 — now</span></small></a>
               <a href="proyecto-neuro-lab.html"><span>Functional Neuro Lab<em>Software Developer Intern · <span lang="es">plataforma de estrés laboral</span><span lang="en">workplace stress platform</span></em></span><small><span lang="es">mar — sep 2026</span><span lang="en">Mar — Sep 2026</span></small></a>
             </div>
             <div class="rows" data-reveal>
@@ -574,8 +573,8 @@
           <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
           <a href="#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
           <a href="blog.html">Blog</a>
-          <a lang="es" href="https://docs.google.com/document/d/1zQCpE-aCUV5xdOjbLiHfPW3USqIxA6LR00NSul9PoS4/export?format=pdf">CV (PDF)</a>
-          <a lang="en" href="https://docs.google.com/document/d/1lrmUYM4_M9rnnRk8-6-ZsGsdMpyfAgh35FCEShWIg10/export?format=pdf">CV (PDF)</a>
+          <a lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV (PDF)</a>
+          <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV (PDF)</a>
         </div>
         <div>
           <p class="foot__title"><span lang="es">Busco roles de</span><span lang="en">Looking for</span></p>
