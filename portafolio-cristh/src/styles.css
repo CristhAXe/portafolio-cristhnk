@@ -352,6 +352,38 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .slide__visual--logo > .company { grid-column: 1; grid-row: 1; align-self: start; }
 .slide__visual--logo > .big-metric { grid-column: 1; grid-row: 2; }
 .slide__visual--logo > .fx { grid-column: 2; grid-row: 1 / span 2; }
+/* incloudy: entre tablet y portátil el texto va junto al logo, a todo el ancho, y el diagrama ocupa lo que queda. */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .slide__visual.slide__visual--incloudy {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    align-items: center;
+  }
+  .slide__visual.slide__visual--incloudy > .company { grid-column: 1; grid-row: 1; }
+  .slide__visual.slide__visual--incloudy > .company-note {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+    align-self: center;
+  }
+  .slide__visual.slide__visual--incloudy > .fx {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+  .work .slide__visual.slide__visual--incloudy > .fx { height: 100%; max-height: 100%; }
+  .slide__visual.slide__visual--incloudy { height: auto; }
+  .slide__visual.slide__visual--incloudy > .big-metric {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: end;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+}
 .slide__visual { --logo-size: clamp(4rem, 6.5vw, 6rem); }
 .company { position: relative; width: var(--logo-size); aspect-ratio: 1; border-radius: 1.2rem; box-shadow: 0 0 2.5rem color-mix(in srgb, var(--tint) 70%, transparent); }
 .company__logo { width: 100%; height: 100%; border-radius: 1.2rem; object-fit: cover; background: #fff; }
