@@ -38,7 +38,7 @@ body {
   overflow-x: clip;
 }
 
-/* Idioma: el atributo lang de <html> decide qué versión se ve. */
+/* Idioma: pinta una sola versión antes de que el JS marque `hidden` en la otra. Sin JS, esta regla evita el texto mezclado. */
 html[lang='es'] body [lang='en'],
 html[lang='en'] body [lang='es'] { display: none !important; }
 
@@ -752,49 +752,76 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .tile__more { position: relative; justify-self: start; padding-left: 1rem; font-size: var(--fs-base); font-weight: 600; }
 .tile__more::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5rem; aspect-ratio: 1; border-radius: 50%; background: #a4a4a4; transform: translateY(-50%); transition: background 0.3s; }
 .tile__link:hover .tile__more::before { background: var(--accent); }
-/* ---------- Experiencia: tarjeta por empleo con el degradado de las de proyectos; logo a la izquierda, texto compacto a la derecha ---------- */
-.job {
-  --glow: 18% 50%;
+/* ---------- Experiencia: timeline compacto. El rol es el título; la línea y el logo quedan a la izquierda. ---------- */
+.jobs { padding-top: clamp(4.5rem, 8vh, 5.5rem); }
+.jobs .section-head { margin-bottom: 1.15rem; }
+.timeline {
+  --rail: 0.9rem;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  min-height: clamp(22rem, 32vw, 28rem);
-  border-radius: 0.5rem;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at var(--glow), color-mix(in srgb, var(--tint) 70%, transparent), transparent 55%),
-    linear-gradient(90deg, color-mix(in srgb, var(--tint) 40%, var(--charcoal)), var(--charcoal) 75%);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 0 var(--rail);
+  list-style: none;
 }
-.job + .job { margin-top: 1rem; }
-/* Logo de la empresa a la izquierda: tamaño nativo nítido con esquinas redondeadas y brillo de su color. */
-.job__brand {
+.timeline::before {
+  content: '';
   position: absolute;
-  top: 50%;
-  left: clamp(2.5rem, 5.5vw, 5.5rem);
-  translate: 0 -50%;
-  width: clamp(9.5rem, 13.5vw, 12.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 1.2rem;
-  box-shadow: 0 0 3rem color-mix(in srgb, var(--tint) 80%, transparent);
+  left: 0.22rem;
+  top: 1.35rem;
+  bottom: 1.35rem;
+  width: 1px;
+  background: var(--line);
 }
-.job__body { grid-column: 2; position: relative; display: grid; align-content: center; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3.5rem); }
-.job__meta { color: color-mix(in srgb, var(--fg) 75%, transparent); font-size: var(--fs-md); }
-.job__company { font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; }
-.job__impacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 2rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line-soft); list-style: none; }
-.job__impacts li { display: grid; align-content: start; gap: 0.35rem; }
-.job__impacts strong { font-size: var(--fs-xl); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; white-space: nowrap; }
-.job__impacts li > span { max-width: 30ch; font-size: var(--fs-md); line-height: 1.3; }
-.job__project { margin-top: -0.25rem; color: color-mix(in srgb, var(--fg) 75%, transparent); font-size: var(--fs-lg); line-height: 1.15; letter-spacing: -0.02em; }
-.job__project strong { color: var(--fg); font-weight: 600; }
-/* Lo más importante del CV: frases cortas con la palabra clave en blanco. */
-.job__highlights { display: grid; gap: 0.6rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line-soft); list-style: none; }
-.job__highlights li { position: relative; padding-left: 1.1rem; color: color-mix(in srgb, var(--fg) 72%, transparent); font-size: var(--fs-md); line-height: 1.4; }
-.job__highlights li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tint) 60%, var(--fg)); }
+.job {
+  --glow: 0% 70%;
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at var(--glow), color-mix(in srgb, var(--tint) 45%, transparent), transparent 42%),
+    linear-gradient(135deg, color-mix(in srgb, var(--tint) 18%, var(--charcoal)), var(--charcoal) 68%);
+}
+.job::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--rail) + 0.22rem);
+  top: 1.2rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--tint);
+  translate: -50% 0;
+  box-shadow: 0 0 0 0.2rem var(--bg);
+}
+.job__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1.25rem; }
+.job__role { font-size: var(--fs-lg); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
+.job__when { color: color-mix(in srgb, var(--fg) 68%, transparent); font-size: var(--fs-sm); line-height: 1.2; white-space: nowrap; }
+.job__line { min-width: 0; color: color-mix(in srgb, var(--fg) 82%, transparent); font-size: var(--fs-md); line-height: 1.3; }
+.job__line strong { color: var(--fg); font-weight: 600; }
+.job__impacts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.1rem 0 0; padding: 0; list-style: none; }
+.job__impacts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  max-width: 100%;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tint) 32%, var(--charcoal));
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+}
+.job__impacts strong { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
+.job__highlights { display: grid; gap: 0.28rem; margin: 0.1rem 0 0; padding: 0; list-style: none; }
+.job__highlights li { position: relative; padding-left: 0.9rem; color: color-mix(in srgb, var(--fg) 84%, transparent); font-size: var(--fs-base); line-height: 1.35; }
+.job__highlights li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.35rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tint) 60%, var(--fg)); }
 .job__highlights strong { color: var(--fg); font-weight: 600; }
-.job__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
-.job__stack { color: color-mix(in srgb, var(--fg) 75%, transparent); font-size: var(--fs-md); }
+.job__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.job__stack { min-width: 0; color: color-mix(in srgb, var(--fg) 78%, transparent); font-size: var(--fs-sm); }
+.job__foot .pill { margin-left: auto; }
 
 
 /* ---------- Páginas de detalle: proyecto y artículo ---------- */
@@ -1077,15 +1104,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .foot__legal a:hover { color: var(--fg); }
 
 /* ---------- Móvil ---------- */
-/* Tablet y móvil: el logo arriba a la izquierda y el texto debajo, dentro de la misma tarjeta. */
-@media (max-width: 1100px) {
-  .job { --glow: 22% 0%; grid-template-columns: 1fr; }
-  .job__brand { top: 2rem; left: clamp(1.5rem, 4vw, 3.5rem); translate: none; width: 7.5rem; height: auto; }
-  .job__body { grid-column: 1; padding-top: 11rem; }
-}
 @media (max-width: 700px) {
-  .job__brand { top: 1.5rem; left: 1.25rem; width: 6.5rem; height: auto; }
-  .job__body { padding: 9rem 1.25rem 1.25rem; }
+  .job__head { flex-direction: column-reverse; align-items: flex-start; }
+  .job__when { white-space: normal; }
   .slide__client { grid-column: 1 / -1; }
   .slide__title { grid-column: 1 / -1; }
   .slide__period { grid-column: 1 / -1; justify-items: start; text-align: left; margin-top: 0.5rem; }

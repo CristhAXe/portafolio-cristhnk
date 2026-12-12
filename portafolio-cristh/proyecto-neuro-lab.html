@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" />
     <link rel="stylesheet" href="/src/styles.css" />
-    <script>document.documentElement.classList.add('js'); if (localStorage.getItem('portfolio-language') === 'en') document.documentElement.lang = 'en'</script>
+    <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
   </head>
   <body>
     <a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
@@ -42,7 +42,7 @@
         <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
         <a href="index.html#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
-      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar idioma / Change language"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span lang="es">EN</span><span lang="en">ES</span></button>
+      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar a inglés"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span lang="es">EN</span><span lang="en">ES</span></button>
     </header>
 
     <main id="main" class="doc doc--project" style="--tint: #0f6fa8">
@@ -116,7 +116,7 @@
             <div class="facts__item"><dt><span lang="es">Resultado</span><span lang="en">Result</span></dt><dd><span lang="es">Un ETL nocturno llena tablas de agregación diaria y semanal; la API solo las lee. Cada petición pasó a ser barata y predecible.</span><span lang="en">A nightly ETL fills daily and weekly aggregation tables; the API only reads them. Every request became cheap and predictable.</span></dd></div>
           </dl>
           <section class="pd__did"><h2><span lang="es">Responsabilidades y logros</span><span lang="en">Responsibilities &amp; achievements</span></h2>
-            <ul><li><span lang="es"><strong>Endpoints REST.</strong> Con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</span><span lang="en"><strong>REST endpoints.</strong> With FastAPI and PostgreSQL, carrying the business logic of the production platform.</span></li><li><span lang="es"><strong>ETL nocturno.</strong> Reduje en un 98 % el tiempo de carga de los dashboards, de 5 a 0,1 segundos, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</span><span lang="en"><strong>Nightly ETL.</strong> Cut dashboard load time by 98%, from 5 to 0.1 seconds, with daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</span></li><li><span lang="es"><strong>Assets en Amazon S3.</strong> Organicé y publiqué los de la aplicación, integrando su acceso desde los servicios y componentes del sistema.</span><span lang="en"><strong>Assets on Amazon S3.</strong> Organized and published the application’s assets, wiring their access from the system’s services and components.</span></li></ul>
+            <ul><li><span lang="es"><strong>Endpoints REST.</strong> Con FastAPI y PostgreSQL, integrando la lógica de negocio de la plataforma en producción.</span><span lang="en"><strong>REST endpoints.</strong> With FastAPI and PostgreSQL, carrying the business logic of the production platform.</span></li><li><span lang="es"><strong>ETL nocturno.</strong> Reduje en un 98 % el tiempo de carga de los dashboards, de 5 a 0,1 segundos, con tablas de agregación diaria y semanal procesadas por un ETL nocturno, en lugar de consultas con varios JOIN en tiempo real.</span><span lang="en"><strong>Nightly ETL.</strong> Cut dashboard load time by 98%, from 5 to 0.1 seconds, with daily and weekly aggregation tables processed by a nightly ETL instead of multi-JOIN queries at request time.</span></li><li><span lang="es"><strong>Assets en Amazon S3.</strong> Organicé y publiqué los de la aplicación, integrando su acceso desde los servicios y componentes del sistema.</span><span lang="en"><strong>Assets on Amazon S3.</strong> Organized and published the application’s assets, wiring their access from the system’s services and components.</span></li><li><span lang="es"><strong>Dashboard en React</strong>, aparte de la app móvil: usuarios, correos, rutinas de relajación y cómo se sentían, con los mismos datos en web, iOS y Android.</span><span lang="en"><strong>React dashboard</strong>, separate from the mobile app: users, emails, relaxation routines and how people felt, with the same data on web, iOS and Android.</span></li></ul>
           </section>
           <figure class="compare">
             <div class="compare__toggle">
