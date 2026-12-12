@@ -52,46 +52,6 @@
         <h1 class="doc__title">NEX.IA</h1>
         <p class="doc__lead"><span lang="es">Un cierre contable que se puede repetir sin miedo a duplicar asientos.</span><span lang="en">A fiscal close you can rerun without fear of duplicate entries.</span></p>
       </header>
-      <div class="slider pd__hero">
-        <div class="slide is-active">
-          <div class="slide__visual slide__visual--logo" style="--tint: #286955" aria-hidden="true">
-                  <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/jmr.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
-                  <p class="company-note"><span lang="es">ERP contable multiempresa para pymes peruanas.</span><span lang="en">Multi-company accounting ERP for Peruvian small businesses.</span></p>
-                  <p class="big-metric"><span lang="es">1.143</span><span lang="en">1,143</span><small>tests</small></p>
-                  <ol class="mflow"><li>Excel</li><li>dry-run</li><li>PLE ✓</li></ol>
-                  <svg class="fx" viewBox="0 0 600 300" fill="none">
-                    <g class="an" style="--a:pop;--d:0s"><rect class="node" x="0" y="32" width="110" height="40" rx="8"/><text x="55" y="56.5" text-anchor="middle">Excel SUNAT</text></g>
-                    <g class="an" style="--a:pop;--d:.1s"><rect class="node node--mine" x="160" y="32" width="100" height="40" rx="8"/><text x="210" y="56.5" text-anchor="middle">dry-run</text></g>
-                    <g class="an" style="--a:pop;--d:.2s"><rect class="node node--mine" x="310" y="32" width="130" height="40" rx="8"/><text lang="es" x="375" y="56.5" text-anchor="middle">carga idempotente</text><text lang="en" x="375" y="56.5" text-anchor="middle">idempotent load</text></g>
-                    <g class="an" style="--a:pop;--d:.3s"><rect class="node" x="490" y="32" width="110" height="40" rx="8"/><text x="545" y="56.5" text-anchor="middle">PostgreSQL</text></g>
-                    <path class="wire an draw" pathLength="1" d="M110 52H160" style="--a:draw;--d:.3s"/><path class="flow" d="M110 52H160"/>
-                    <path class="wire an draw" pathLength="1" d="M260 52H310" style="--a:draw;--d:.3s"/><path class="flow" d="M260 52H310"/>
-                    <path class="wire an draw" pathLength="1" d="M440 52H490" style="--a:draw;--d:.3s"/><path class="flow" d="M440 52H490"/>
-                    <rect class="pkt an" x="112" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:.6s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="112" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:.9s;--e:linear;--n:1"/>
-                    <rect class="pkt pkt--bad an" x="112" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.2s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="262" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.3s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="262" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.6s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="442" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:1.9s;--e:linear;--n:1"/>
-                    <rect class="pkt an" x="442" y="49" width="12" height="6" rx="2" style="--a:travel;--x:36px;--y:0px;--t:.5s;--d:2.2s;--e:linear;--n:1"/>
-                    <text lang="es" x="160" y="98" class="t-mono t-red an" text-anchor="start" style="--a:fade;--d:1.6s">✗ descuadre detectado</text><text lang="en" x="160" y="98" class="t-mono t-red an" text-anchor="start" style="--a:fade;--d:1.6s">✗ imbalance caught</text>
-                    <text lang="es" x="160" y="114" class="t-mono an" text-anchor="start" style="--a:fade;--d:1.8s">0 escrituras a medias</text><text lang="en" x="160" y="114" class="t-mono an" text-anchor="start" style="--a:fade;--d:1.8s">0 half-written rows</text>
-                    <text lang="es" x="310" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.4s">↻ ×2 = mismo estado</text><text lang="en" x="310" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.4s">↻ ×2 = same state</text>
-                    <text lang="es" x="490" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.8s">34 tablas · 134 índices</text><text lang="en" x="490" y="98" class="t-mono an" text-anchor="start" style="--a:fade;--d:2.8s">34 tables · 134 indexes</text>
-                    <text lang="es" x="0" y="150" class="t-small an" text-anchor="start" style="--a:fade;--d:2.9s">Libros PLE · R.S. 108-2020</text><text lang="en" x="0" y="150" class="t-small an" text-anchor="start" style="--a:fade;--d:2.9s">PLE books · R.S. 108-2020</text>
-                    <g class="an" style="--a:pop;--d:3.00s"><rect class="node node--ok" x="0" y="162" width="110" height="36" rx="18"/><text x="55" y="184.5" text-anchor="middle">5.1 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.15s"><rect class="node node--ok" x="122" y="162" width="110" height="36" rx="18"/><text x="177" y="184.5" text-anchor="middle">5.3 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.30s"><rect class="node node--ok" x="244" y="162" width="110" height="36" rx="18"/><text x="299" y="184.5" text-anchor="middle">6.1 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.45s"><rect class="node node--ok" x="366" y="162" width="110" height="36" rx="18"/><text x="421" y="184.5" text-anchor="middle">8.1 ✓</text></g>
-                    <g class="an" style="--a:pop;--d:3.60s"><rect class="node node--ok" x="488" y="162" width="110" height="36" rx="18"/><text x="543" y="184.5" text-anchor="middle">14.1 ✓</text></g>
-                    <text class="t-mono" x="0" y="246">pytest</text>
-                    <text lang="es" x="600" y="246" class="t-mono an" text-anchor="end" style="--a:fade;--d:4s">todo en verde ✓</text><text lang="en" x="600" y="246" class="t-mono an" text-anchor="end" style="--a:fade;--d:4s">all green ✓</text>
-                    <rect class="track" x="0" y="258" width="600" height="6" rx="3"/>
-                    <rect class="bar an from-left" x="0" y="258" width="600" height="6" rx="3" style="--a:grow;--t:3.6s;--d:.4s;--e:cubic-bezier(.4,0,.2,1)"/>
-                  </svg>
-                </div>
-        </div>
-      </div>
       <div class="pd">
         <aside class="pd__aside">
           <dl>
