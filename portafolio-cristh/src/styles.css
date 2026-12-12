@@ -63,15 +63,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   --bar-h: 3.25rem;
 }
 .bar > * { pointer-events: auto; }
-/* Cristal, como en antfood: gris translúcido que desenfoca y satura lo que pasa por debajo. */
+/* Cristal en la cápsula del nombre y en el resto de la barra: desenfoca lo que pasa por debajo. */
 .bar__name,
 .bar__nav,
 .bar__lang,
 .bar__menu {
   height: var(--bar-h);
   background: var(--glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(80px) saturate(180%);
+  -webkit-backdrop-filter: blur(80px) saturate(180%);
 }
 /* Marca: nombre en blanco y apellido materno en gris, en grande como el logo de un estudio. */
 .bar__name {
