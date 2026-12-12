@@ -26,8 +26,6 @@
 *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-/* Teléfonos: la base escala con el ancho (16px en 375px, como el iPhone 12 mini), así el diseño guarda la misma proporción en cualquier iPhone. */
-@media (max-width: 480px) { html { font-size: clamp(14px, 4.2667vw, 18.4px); } }
 
 body {
   margin: 0;
@@ -178,30 +176,36 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   grid-template-rows: 1fr auto;
   padding: 0 var(--pad) calc(100lvh - 100svh);
   overflow: hidden;
+  overflow-anchor: none;
   isolation: isolate;
 }
 /* En escritorio no genera caja: los hijos siguen en la cuadrícula del hero. */
 .hero__screen { display: contents; }
 .hero__log {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: min(44rem, 60%);
-  z-index: -1;
-  margin: 0;
-  padding: 5.5rem var(--pad) 0;
-  font: var(--fs-xs)/1.9 ui-monospace, Consolas, monospace;
-  color: var(--muted);
-  white-space: pre;
-  overflow: hidden;
-  opacity: 0.6;
-  mask-image: linear-gradient(to bottom, #000 0, #000 40%, transparent 88%);
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  pointer-events: none;
+  /* El sitio es blanco y negro: el video a color se aplana y se baja de brillo para que el cielo no encandile. */
+  filter: grayscale(1) contrast(1.08) brightness(0.62);
 }
-.hero__log span { display: block; }
-.hero__log b { color: var(--fg); font-weight: 400; }
-.hero__log u { color: #ffffff59; text-decoration: none; }
-.hero__log i { color: var(--accent); font-style: normal; }
-.hero__log .is-new { animation: commit-in 0.7s var(--ease) both; }
-@keyframes commit-in { from { opacity: 0; transform: translateY(-0.6em); } }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #000000b3 0%, #00000059 24%, transparent 46%),
+    linear-gradient(to top, #000 0%, #000000f2 38%, #0000008c 54%, transparent 72%),
+    linear-gradient(to right, #000000b3 0%, transparent 50%);
+}
+.hero__kicker, .hero__title, .hero__sub { text-shadow: 0 2px 16px #000; }
+.hero__body, .hero .ticker { position: relative; z-index: 2; }
 .hero__body { align-self: end; padding-bottom: clamp(2rem, 5vw, 4rem); }
 .hero__kicker { color: var(--muted); font-size: var(--fs-base); margin-bottom: 1rem; }
 .hero__title {
@@ -752,76 +756,71 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .tile__more { position: relative; justify-self: start; padding-left: 1rem; font-size: var(--fs-base); font-weight: 600; }
 .tile__more::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5rem; aspect-ratio: 1; border-radius: 50%; background: #a4a4a4; transform: translateY(-50%); transition: background 0.3s; }
 .tile__link:hover .tile__more::before { background: var(--accent); }
-/* ---------- Experiencia: timeline compacto. El rol es el título; la línea y el logo quedan a la izquierda. ---------- */
-.jobs { padding-top: clamp(4.5rem, 8vh, 5.5rem); }
-.jobs .section-head { margin-bottom: 1.15rem; }
-.timeline {
-  --rail: 0.9rem;
-  position: relative;
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0 0 0 var(--rail);
-  list-style: none;
+/* ---------- Experiencia: misma caja que Proyectos. El fondo de la sección tapa el negro; Projects no usa textura. ---------- */
+.jobs {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  background:
+    radial-gradient(42rem 24rem at 8% 12%, #2869552e, transparent 70%),
+    radial-gradient(36rem 22rem at 96% 88%, #0f6fa82b, transparent 70%),
+    #0d0f12;
 }
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 0.22rem;
-  top: 1.35rem;
-  bottom: 1.35rem;
-  width: 1px;
-  background: var(--line);
+.timeline {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 .job {
   --glow: 0% 70%;
-  position: relative;
   display: grid;
-  gap: 0.4rem;
+  gap: 1.35rem;
   min-width: 0;
-  padding: 0.85rem 1.1rem;
+  padding: 2rem;
   border-radius: 0.5rem;
   background:
     radial-gradient(circle at var(--glow), color-mix(in srgb, var(--tint) 45%, transparent), transparent 42%),
     linear-gradient(135deg, color-mix(in srgb, var(--tint) 18%, var(--charcoal)), var(--charcoal) 68%);
 }
-.job::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--rail) + 0.22rem);
-  top: 1.2rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--tint);
-  translate: -50% 0;
-  box-shadow: 0 0 0 0.2rem var(--bg);
+.job__main { display: grid; gap: 0.85rem; min-width: 0; }
+.job__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.25rem; }
+.job__role { flex: 1; min-width: 0; font-size: 1.75rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.job__when { flex: none; color: color-mix(in srgb, var(--fg) 68%, transparent); font-size: var(--fs-sm); line-height: 1.2; white-space: nowrap; }
+.job__where { min-width: 0; margin: 0; color: color-mix(in srgb, var(--fg) 82%, transparent); font-size: 1rem; line-height: 1.4; }
+.job__where strong { color: var(--fg); font-weight: 600; }
+.job__lead { margin: 0; color: color-mix(in srgb, var(--fg) 88%, transparent); font-size: 1rem; line-height: 1.6; }
+.job__side { display: grid; align-content: start; gap: 1.5rem; min-width: 0; }
+.job__impacts { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.job__impacts li { display: grid; align-content: start; gap: 0.2rem; max-width: 16rem; }
+.job__impacts strong {
+  font-size: clamp(2.5rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
 }
-.job__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1.25rem; }
-.job__role { font-size: var(--fs-lg); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
-.job__when { color: color-mix(in srgb, var(--fg) 68%, transparent); font-size: var(--fs-sm); line-height: 1.2; white-space: nowrap; }
-.job__line { min-width: 0; color: color-mix(in srgb, var(--fg) 82%, transparent); font-size: var(--fs-md); line-height: 1.3; }
-.job__line strong { color: var(--fg); font-weight: 600; }
-.job__impacts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.1rem 0 0; padding: 0; list-style: none; }
-.job__impacts li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35em;
-  max-width: 100%;
-  padding: 0.28rem 0.7rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tint) 32%, var(--charcoal));
-  font-size: var(--fs-sm);
-  line-height: 1.2;
-}
-.job__impacts strong { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
-.job__highlights { display: grid; gap: 0.28rem; margin: 0.1rem 0 0; padding: 0; list-style: none; }
-.job__highlights li { position: relative; padding-left: 0.9rem; color: color-mix(in srgb, var(--fg) 84%, transparent); font-size: var(--fs-base); line-height: 1.35; }
-.job__highlights li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.35rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tint) 60%, var(--fg)); }
+.job__impacts li > span { color: color-mix(in srgb, var(--fg) 68%, transparent); font-size: var(--fs-xs); line-height: 1.3; }
+.job__kicker { margin: 0 0 0.55rem; color: color-mix(in srgb, var(--fg) 68%, transparent); font-size: var(--fs-xs); }
+.job__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.job__chips li { padding: 0.28rem 0.65rem; border-radius: 999px; background: #ffffff14; font-size: var(--fs-xs); line-height: 1.2; }
+.job__highlights { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.job__highlights li { position: relative; padding-left: 0.9rem; color: color-mix(in srgb, var(--fg) 88%, transparent); font-size: 1rem; line-height: 1.6; }
+.job__highlights li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.35rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tint) 60%, var(--fg)); }
 .job__highlights strong { color: var(--fg); font-weight: 600; }
-.job__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-.job__stack { min-width: 0; color: color-mix(in srgb, var(--fg) 78%, transparent); font-size: var(--fs-sm); }
-.job__foot .pill { margin-left: auto; }
+.job__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+}
+@media (min-width: 1024px) {
+  .job { grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr); align-items: start; padding: clamp(2rem, 2.6vw, 2.5rem); column-gap: 0; }
+  .job__role { font-size: clamp(1.75rem, 1.8vw, 2rem); }
+  .job__side { align-self: stretch; padding-left: 1.5rem; border-left: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+  .job__impacts { flex-direction: column; flex-wrap: nowrap; }
+  .job__impacts li { max-width: none; }
+  .job__foot { grid-column: 1 / -1; }
+}
 
 
 /* ---------- Páginas de detalle: proyecto y artículo ---------- */
@@ -1105,8 +1104,6 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 700px) {
-  .job__head { flex-direction: column-reverse; align-items: flex-start; }
-  .job__when { white-space: normal; }
   .slide__client { grid-column: 1 / -1; }
   .slide__title { grid-column: 1 / -1; }
   .slide__period { grid-column: 1 / -1; justify-items: start; text-align: left; margin-top: 0.5rem; }
@@ -1148,29 +1145,41 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slide__tags, .slide__period small { display: none; }
   .slide__client, .slide__title { font-size: var(--fs-md); line-height: 1.2; }
   .slide__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--muted); }
-  /* Móvil: el inicio ocupa la pantalla completa, con el mismo fondo negro que el resto. Tres filas (historial, texto, cinta):
-     el historial ocupa solo el espacio libre y nunca pasa detrás del texto, en ninguna altura de pantalla.
-     svh es fijo: el hero no cambia de alto (ni parpadea) cuando Safari muestra o esconde sus barras. */
+  /* Móvil, como antfood: el video llena el alto visible (svh, fijo aunque Safari muestre sus barras)
+     y el texto vive en una franja negra de alto fijo. Así en un iPhone 12 mini el titular no se aplasta contra la imagen. */
   .hero { display: block; min-height: 0; padding: 0; overflow: visible; }
   .hero__screen {
+    position: relative;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    height: 100svh;
+    grid-template-rows: minmax(8rem, 1fr) auto auto;
+    min-height: 100svh;
+    height: auto;
     overflow: hidden;
     isolation: isolate;
   }
-  .hero__log {
-    position: static;
-    width: auto;
-    min-height: 0;
-    padding: 4.5rem var(--pad) 0;
-    font-size: var(--fs-xs);
-    opacity: 0.35;
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
-    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  .hero::before { content: none; }
+  .hero__screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #000000bf 0%, #00000073 22%, transparent 48%);
   }
-  .hero__log span { overflow: hidden; text-overflow: ellipsis; }
-  .hero__body { margin: 0; padding: 1rem var(--pad) 1.5rem; }
+  .hero__log {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    -webkit-mask-image: linear-gradient(to top, transparent 0, transparent 22rem, #000 28rem);
+    mask-image: linear-gradient(to top, transparent 0, transparent 22rem, #000 28rem);
+  }
+  .hero__title { line-height: 1; letter-spacing: -0.03em; }
+  .hero__sub { margin-top: 1rem; line-height: 1.4; }
+  .hero__body { margin: 0; padding: 0 var(--pad) 1.25rem; }
   .ticker { margin: 0; }
   .section-head { flex-wrap: wrap; }
   .section-head__sub { text-align: left; }
@@ -1192,6 +1201,13 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   /* Sin el hueco de la carta de atrás: en el móvil se veía como una franja de color.
      La foto vive en la caja del grid, dentro del padding: si no se sale, los lados quedan de color plano. */
   .work .deck { --stack-x: 0; }
+  .timeline { gap: 0.85rem; margin-right: 0; }
+  /* El párrafo y los logros viven en el caso: en el móvil la tarjeta es cargo, cifra y enlace. */
+  .job { gap: 0.9rem; padding: 1.15rem; }
+  .job__main { gap: 0.35rem; }
+  .job__lead, .job__highlights { display: none; }
+  .job__side { gap: 0.85rem; }
+  .job__foot { padding-top: 0.75rem; }
   .work .deck .slide__bg {
     top: 0;
     left: -1.25rem;
