@@ -52,48 +52,6 @@
         <h1 class="doc__title">Functional Neuro Lab</h1>
         <p class="doc__lead"><span lang="es">Mover el cálculo pesado a la noche para que cada consulta responda al instante.</span><span lang="en">Moving heavy work to the night so every query answers instantly.</span></p>
       </header>
-      <div class="slider pd__hero">
-        <div class="slide is-active">
-          <div class="slide__visual slide__visual--logo" style="--tint: #0f6fa8" aria-hidden="true">
-                  <div class="company"><img class="company__logo" src="/src/assets/proyectos/logos/ruiz.webp" alt="" width="200" height="200" loading="lazy" decoding="async" /></div>
-                  <p class="company-note"><span lang="es">Plataforma en producción que analiza el estrés laboral.</span><span lang="en">Production platform that analyzes workplace stress.</span></p>
-                  <p class="big-metric big-metric--side big-metric--compact">−98%<small><span lang="es">menos latencia</span><span lang="en">less latency</span><span lang="es">en los dashboards</span><span lang="en">across dashboards</span></small></p>
-                  <ol class="mflow"><li>5 s</li><li><span lang="es">ETL nocturno</span><span lang="en">nightly ETL</span></li><li><span lang="es">0,1 s</span><span lang="en">0.1s</span></li></ol>
-                  <svg class="fx" viewBox="0 0 600 300" fill="none">
-                    <!-- Paquetes primero: pasan por detrás de los nodos, como si atravesaran la API. -->
-                    <circle class="pkt pkt--bad an" cx="110" cy="48" r="5" style="--a:travel;--x:220px;--y:0px;--t:3.8s;--d:.3s;--e:linear;--n:1"/>
-                    <circle class="pkt an" cx="110" cy="172" r="5" style="--a:travel;--x:220px;--y:0px;--t:.55s;--d:0.90s;--e:linear;--n:infinite"/>
-                    <circle class="pkt an" cx="110" cy="172" r="5" style="--a:travel;--x:220px;--y:0px;--t:.55s;--d:1.08s;--e:linear;--n:infinite"/>
-                    <circle class="pkt an" cx="110" cy="172" r="5" style="--a:travel;--x:220px;--y:0px;--t:.55s;--d:1.26s;--e:linear;--n:infinite"/>
-                    <text lang="es" x="0" y="16" class="t-small an" text-anchor="start" style="--a:fade;--d:0s">Antes · cada petición recalcula</text><text lang="en" x="0" y="16" class="t-small an" text-anchor="start" style="--a:fade;--d:0s">Before · every request recomputes</text>
-                    <g class="an" style="--a:pop;--d:0s"><rect class="node" x="0" y="28" width="110" height="40" rx="8"/><text x="55" y="52.5" text-anchor="middle">Dashboard</text></g>
-                    <g class="an" style="--a:pop;--d:.1s"><rect class="node" x="170" y="28" width="100" height="40" rx="8"/><text x="220" y="52.5" text-anchor="middle">API FastAPI</text></g>
-                    <g class="an" style="--a:pop;--d:.2s"><rect class="node" x="330" y="28" width="120" height="40" rx="8"/><text x="390" y="52.5" text-anchor="middle">PostgreSQL</text></g>
-                    <path class="wire an draw" pathLength="1" d="M110 48H170" style="--a:draw;--d:.3s"/><path class="flow" d="M110 48H170"/>
-                    <path class="wire an draw" pathLength="1" d="M270 48H330" style="--a:draw;--d:.3s"/><path class="flow" d="M270 48H330"/>
-                    <path class="wire an draw" pathLength="1" d="M450 48L500 22" style="--a:draw;--d:.5s"/><g class="an" style="--a:pop;--d:.7s"><rect class="node" x="500" y="13" width="100" height="18" rx="4"/><text class="t-mono" x="550" y="26" text-anchor="middle">JOIN</text></g>
-                    <path class="wire an draw" pathLength="1" d="M450 48L500 48" style="--a:draw;--d:.5s"/><g class="an" style="--a:pop;--d:.7s"><rect class="node" x="500" y="39" width="100" height="18" rx="4"/><text class="t-mono" x="550" y="52" text-anchor="middle">JOIN</text></g>
-                    <path class="wire an draw" pathLength="1" d="M450 48L500 74" style="--a:draw;--d:.5s"/><g class="an" style="--a:pop;--d:.7s"><rect class="node" x="500" y="65" width="100" height="18" rx="4"/><text class="t-mono" x="550" y="78" text-anchor="middle">JOIN</text></g>
-                    <text lang="es" x="0" y="96" class="t-mono t-red an" text-anchor="start" style="--a:pulse;--t:1s;--n:infinite;--d:0s">5 s / petición</text><text lang="en" x="0" y="96" class="t-mono t-red an" text-anchor="start" style="--a:pulse;--t:1s;--n:infinite;--d:0s">5s / request</text>
-                    <text lang="es" x="0" y="140" class="t-small an" text-anchor="start" style="--a:fade;--d:.4s">Después · la API solo lee</text><text lang="en" x="0" y="140" class="t-small an" text-anchor="start" style="--a:fade;--d:.4s">After · the API only reads</text>
-                    <g class="an" style="--a:pop;--d:.4s"><rect class="node" x="0" y="152" width="110" height="40" rx="8"/><text x="55" y="176.5" text-anchor="middle">Dashboard</text></g>
-                    <g class="an" style="--a:pop;--d:.5s"><rect class="node" x="170" y="152" width="100" height="40" rx="8"/><text x="220" y="176.5" text-anchor="middle">API FastAPI</text></g>
-                    <g class="an" style="--a:pop;--d:.6s"><rect class="node node--mine" x="330" y="152" width="120" height="40" rx="8"/><text lang="es" x="390" y="176.5" text-anchor="middle">agregados</text><text lang="en" x="390" y="176.5" text-anchor="middle">aggregates</text></g>
-                    <path class="wire an draw" pathLength="1" d="M110 172H170" style="--a:draw;--d:.7s"/><path class="flow" d="M110 172H170"/>
-                    <path class="wire an draw" pathLength="1" d="M270 172H330" style="--a:draw;--d:.7s"/><path class="flow" d="M270 172H330"/>
-                    <text lang="es" x="0" y="220" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">0,1 s / petición</text><text lang="en" x="0" y="220" class="t-mono an" text-anchor="start" style="--a:fade;--d:.9s">0.1s / request</text>
-                    <g class="an" style="--a:pop;--d:1s"><rect class="node" x="330" y="250" width="120" height="40" rx="8"/><text lang="es" x="390" y="274.5" text-anchor="middle">ETL nocturno ☾</text><text lang="en" x="390" y="274.5" text-anchor="middle">nightly ETL ☾</text></g>
-                    <path class="flow flow--up" d="M390 250V192"/>
-                    <rect class="bar an from-bottom" x="462" y="272" width="12" height="18" rx="2" style="--a:growY;--d:1.20s"/>
-                    <rect class="bar an from-bottom" x="480" y="260" width="12" height="30" rx="2" style="--a:growY;--d:1.35s"/>
-                    <rect class="bar an from-bottom" x="498" y="266" width="12" height="24" rx="2" style="--a:growY;--d:1.50s"/>
-                    <rect class="bar an from-bottom" x="516" y="250" width="12" height="40" rx="2" style="--a:growY;--d:1.65s"/>
-                    <rect class="bar an from-bottom" x="534" y="256" width="12" height="34" rx="2" style="--a:growY;--d:1.80s"/>
-                    <text class="t-mono" x="600" y="290" text-anchor="end">02:00</text>
-                  </svg>
-                </div>
-        </div>
-      </div>
       <div class="pd">
         <aside class="pd__aside">
           <dl>
