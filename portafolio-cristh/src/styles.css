@@ -806,9 +806,12 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   /* Las barras siguen al resultado; la flecha se centra en toda la tarjeta. */
   .jobs .slider__stage { --panel: 100%; grid-template-rows: auto auto; row-gap: var(--gutter); }
   .jobs .slide, .job { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+  .jobs .slide { overflow: clip; isolation: isolate; background: var(--bg); }
   .job { height: auto; }
   .jobs .slider__pages { grid-row: 1 / 2; }
-  .job__main { padding-right: 0; }
+  .job__main { padding-right: 0; background: var(--bg); }
+  /* Solo el texto del empleo que sale: el tint (verde/azul) sigue visible en el wipe. */
+  .jobs .slide.is-under .job__main { opacity: 0; }
   .job__head, .job__company, .job__project { margin-right: 4.5rem; }
   .job__result .big-metric { margin-bottom: 0.75rem; }
 }
