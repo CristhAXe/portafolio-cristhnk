@@ -206,10 +206,15 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 }
 .hero__kicker, .hero__title, .hero__sub { text-shadow: 0 2px 16px #000; }
 .hero__body, .hero__roles { position: relative; z-index: 2; }
-.hero__body { align-self: end; padding-bottom: clamp(1.25rem, 3vw, 2rem); }
+.hero__body {
+  align-self: end;
+  padding-top: 1.25rem;
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(to bottom, #00000000 0%, #000000d9 1.25rem, #000 100%);
+}
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 .hero__roles { margin: 0 calc(var(--pad) * -1); padding: 0.85rem var(--pad); border-top: 1px solid var(--line); }
-.hero__kicker { color: var(--muted); font-size: var(--fs-base); margin-bottom: 1rem; }
+.hero__kicker { color: #f2f2f2; font-size: var(--fs-base); margin-bottom: 1rem; }
 @media (min-width: 1101px) { .hero__kicker { font-size: var(--fs-lg); } }
 .hero__title {
   max-width: 14ch;
@@ -1110,6 +1115,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .foot__swap:hover { color: var(--muted); }
 .foot__swap.is-typing::after { content: ''; display: inline-block; width: 0.06em; height: 0.75em; margin-left: 0.04em; background: var(--accent); animation: caret 0.8s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+.foot__credit:empty { display: none; }
 .foot__legal { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: var(--fs-sm); }
 .foot__legal a:hover { color: var(--fg); }
 
