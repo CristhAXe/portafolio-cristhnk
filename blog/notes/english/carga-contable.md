@@ -16,7 +16,7 @@
 
 ## Context
 
-NEX.IA is a multi-company ERP for Peruvian small businesses. To get started, each client brings their fiscal year in Excel files using SUNAT’s format. That first load is the foundation for everything else: if it goes in wrong, every book the system generates afterwards will be wrong too.
+[NEX.IA](../../../portafolio-cristh/proyecto-nexia.html) is a multi-company ERP for Peruvian small businesses. To get started, each client brings their fiscal year in Excel files using SUNAT’s format. That first load is the foundation for everything else: if it goes in wrong, every book the system generates afterwards will be wrong too.
 
 ## The problem
 

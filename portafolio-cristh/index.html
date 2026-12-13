@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Software Engineer en Arequipa, Perú. Backend en Python e IA aplicada: APIs con FastAPI y PostgreSQL, datos y RAG. Menos magia, más tests." />
-    <meta property="og:title" content="Cristhian Nunoncca Kuriaki — Software Engineer · Menos magia, más tests." />
+    <meta name="description" content="Software Engineer en Arequipa, Perú. Backend en Python e IA aplicada: APIs con FastAPI y PostgreSQL, datos y RAG. Menos magia. Más tests." />
+    <meta property="og:title" content="Cristhian Nunoncca Kuriaki — Software Engineer · Menos magia. Más tests." />
     <meta property="og:description" content="Software Engineer en Arequipa, Perú. Backend en Python e IA aplicada: APIs con FastAPI y PostgreSQL, datos y RAG. Menos magia, más tests." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cristhaxe.github.io/portafolio-cristhnk/" />
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="/src/styles.css" />
     <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
     <!-- Intro: «software engineer / applied AI» escrito a pluma sobre vidrio oscuro, una vez por sesión y nunca con movimiento reducido. -->
-    <script>if (!sessionStorage.getItem('portfolio-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sessionStorage.setItem('portfolio-intro', '1'); document.documentElement.classList.add('intro-on', 'intro-hold') }</script>
+    <script>if (!location.hash && !sessionStorage.getItem('portfolio-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sessionStorage.setItem('portfolio-intro', '1'); document.documentElement.classList.add('intro-on') }</script>
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Cristhian Nunoncca Kuriaki","jobTitle":"Software Engineer","url":"https://cristhaxe.github.io/portafolio-cristhnk/","image":"https://cristhaxe.github.io/portafolio-cristhnk/compartir/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Arequipa","addressCountry":"PE"},"worksFor":{"@type":"Organization","name":"JMR Consulting"},"knowsAbout":["Python","FastAPI","PostgreSQL","RAG","AWS","Applied AI"],"sameAs":["https://github.com/CristhAXe","https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/","https://x.com/KuCristh"]}</script>
   </head>
   <body>
@@ -163,94 +163,91 @@
     </header>
 
     <main id="main">
-      <!-- Hero: el video de la Tierra en dither ocupa toda la pantalla; el texto va encima. -->
+      <!-- Hero: el Misti en ASCII detrás del texto. -->
       <section class="hero" id="top">
         <div class="hero__screen">
         <video class="hero__log" src="/src/assets/hero/earth-lite.mp4" poster="/src/assets/hero/earth-poster.webp" preload="metadata" autoplay muted loop playsinline aria-hidden="true"></video>
         <div class="hero__body">
-          <p class="hero__kicker"><span lang="es">Software Engineer en Arequipa, Perú</span><span lang="en">Software Engineer in Arequipa, Peru</span></p>
+          <p class="hero__kicker"><span lang="es">Software Engineer · Backend &amp; Applied AI</span><span lang="en">Software Engineer · Backend &amp; Applied AI</span></p>
           <h1 class="hero__title">
-            <span lang="es">Menos magia,<br /> más tests.</span>
-            <span lang="en">Less magic,<br /> more tests.</span>
+            <span lang="es">Menos magia.<br /> Más tests.</span>
+            <span lang="en">Less magic.<br /> More tests.</span>
           </h1>
           <p class="hero__sub">
-            <span lang="es">De la necesidad de negocio al sistema en producción: construyo rápido con IA y entrego cambios diseñados, probados y revisados.</span>
-            <span lang="en">From business need to production system: I build fast with AI and ship changes that are designed, tested and reviewed.</span>
+            <span lang="es">Parto de las necesidades del negocio y trabajo con el equipo para convertirlas en software que ahorra tiempo y reduce errores.</span>
+            <span lang="en">I work with teams to turn business needs into software that saves time and reduces errors.</span>
           </p>
           <div class="hero__actions">
             <a class="pill" href="#experience"><span lang="es">Ver experiencia</span><span lang="en">See experience</span></a>
-            <a class="pill" lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV en PDF</a>
-            <a class="pill" lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">Curriculum (PDF)</a>
+            <a class="pill hero__cv" lang="es" aria-label="Descargar CV" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg></a>
+            <a class="pill hero__cv" lang="en" aria-label="Download Curriculum" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">Curriculum<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg></a>
           </div>
         </div>
         <p class="hero__roles"><a class="pill pill--ghost" href="#contact"><span lang="es">Abierto a roles · Backend Engineer (Python) · Software Engineer · AI Application Engineer</span><span lang="en">Open to roles · Backend Engineer (Python) · Software Engineer · AI Application Engineer</span></a></p>
         </div>
       </section>
 
-      <!-- Experiencia: timeline de una mirada. El rol es el único título; el resto cabe en cuatro líneas. -->
       <section class="jobs" id="experience" aria-label="Experiencia / Experience">
         <div class="section-head">
-          <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
-          <a class="pill" lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV en PDF</a>
-          <a class="pill" lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV as PDF</a>
+          <div>
+            <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+            <p class="jobs__tenure"><span lang="es"><span data-tenure>10 meses</span> desarrollando software a partir de necesidades de negocio</span><span lang="en"><span data-tenure>10 months</span> building software from business needs</span></p>
+          </div>
+          <a class="pill" lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV</a>
+          <a class="pill" lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
         </div>
 
-        <ol class="timeline">
-          <li class="job" style="--tint: #286955" data-reveal>
-            <div class="job__main">
-              <div class="job__head">
-                <h3 class="job__role">Software Engineer (Backend)</h3>
-                <p class="job__when"><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time><span lang="es"> — hoy</span><span lang="en"> — now</span></p>
-              </div>
-              <p class="job__where">JMR Consulting Association · <strong>NEX.IA</strong></p>
-              <p class="job__lead"><span lang="es">ERP multiempresa: la contabilidad del cliente llega en Excel.</span><span lang="en">Multi-company ERP: the client’s accounting arrives in Excel.</span></p>
-              <ul class="job__highlights">
-                <li><span lang="es"><strong>Ingeniería agéntica:</strong> TDD con Claude y Cursor, CI en GitHub Actions.</span><span lang="en"><strong>Agentic engineering:</strong> TDD with Claude and Cursor, CI on GitHub Actions.</span></li>
-                <li><span lang="es"><strong>SUNAT:</strong> libros electrónicos que pasan los validadores oficiales.</span><span lang="en"><strong>SUNAT:</strong> electronic ledgers that pass the official validators.</span></li>
-              </ul>
+        <div class="slider deck" aria-roledescription="carrusel">
+          <div class="slider__stage">
+            <div class="slider__pages" role="tablist" aria-label="Empleos / Jobs">
+              <button class="page is-active" type="button" role="tab" aria-selected="true" aria-controls="job-nexia" aria-label="01 · NEX.IA"><span class="page__bar"></span>01 · NEX.IA</button>
+              <button class="page" type="button" role="tab" aria-selected="false" aria-controls="job-neuro" aria-label="02 · Functional Neuro Lab"><span class="page__bar"></span>02 · Neuro Lab</button>
             </div>
-            <div class="job__side">
-              <ul class="job__impacts">
-                <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span><span lang="es">tests en verde</span><span lang="en">tests kept green</span></span></li>
-                <li><strong>5</strong><span><span lang="es">libros PLE listos para SUNAT</span><span lang="en">PLE books ready for SUNAT</span></span></li>
-              </ul>
-              <div>
-                <p class="job__kicker">Stack</p>
-                <ul class="job__chips">
-                  <li>Python</li><li>FastAPI</li><li>SQLAlchemy 2</li><li>PostgreSQL</li><li>Alembic</li><li>Pytest</li><li>Claude Code</li><li>Cursor</li>
-                </ul>
-              </div>
-            </div>
-            <p class="job__foot"><a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso de NEX.IA</span><span lang="en">View the NEX.IA case</span></a></p>
-          </li>
+            <button class="deck__next" type="button" aria-label="Siguiente empleo, 02 · Functional Neuro Lab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
 
-          <li class="job" style="--tint: #0f6fa8" data-reveal>
-            <div class="job__main">
-              <div class="job__head">
-                <h3 class="job__role">Software Developer Intern</h3>
-                <p class="job__when"><time datetime="2026-03"><span lang="es">mar</span><span lang="en">Mar</span></time><span> — </span><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time></p>
+            <article class="slide is-active" id="job-nexia" style="--tint: #286955">
+              <div class="job">
+                <div class="job__result">
+                  <p><strong class="big-metric">5</strong> <span lang="es">libros electrónicos pasaron el validador de SUNAT al primer intento.</span><span lang="en">electronic ledgers passed SUNAT’s validator on the first attempt.</span></p>
+                  <p><span lang="es">1.143 tests del proyecto en verde.</span><span lang="en">All 1,143 project tests passed.</span></p>
+                </div>
+                <div class="job__main">
+                  <p class="job__head">Software Engineer (Backend) <span class="job__when"><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time><span lang="es"> — hoy</span><span lang="en"> — present</span></span></p>
+                  <h3 class="job__company">JMR Consulting Association</h3>
+                  <p class="job__project">NEX.IA · <span lang="es">ERP multiempresa</span><span lang="en">Multi-company ERP</span></p>
+                  <p><span lang="es">Trabajé con el equipo contable para importar desde Excel el año contable completo de un cliente.</span><span lang="en">I worked with the accounting team to import a client’s full fiscal year from Excel.</span></p>
+                  <p><span lang="es">Implementé una carga transaccional e idempotente: se guarda todo o nada y los reintentos no duplican asientos.</span><span lang="en">I made the import transactional and idempotent: it saves all entries or none, and retries don’t create duplicates.</span></p>
+                  <div class="job__stack">
+                    <p class="job__label">Stack</p>
+                    <p>Python · FastAPI · PostgreSQL · SQLAlchemy 2 · Alembic · Pytest</p>
+                  </div>
+                  <a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso de NEX.IA</span><span lang="en">View the NEX.IA case</span></a>
+                </div>
               </div>
-              <p class="job__where">Ruiz Santamaría &amp; Asociados · <strong>Functional Neuro Lab</strong></p>
-              <p class="job__lead"><span lang="es">Plataforma en producción para analizar el estrés laboral.</span><span lang="en">A production platform that analyzes workplace stress.</span></p>
-              <ul class="job__highlights">
-                <li><span lang="es"><strong>APIs REST:</strong> FastAPI, SQLAlchemy y Alembic, conectadas al dashboard.</span><span lang="en"><strong>REST APIs:</strong> FastAPI, SQLAlchemy and Alembic, wired to the dashboard.</span></li>
-                <li><span lang="es"><strong>Dashboard en React:</strong> usuarios, rutinas y métricas en web, iOS y Android.</span><span lang="en"><strong>React dashboard:</strong> users, routines and metrics on web, iOS and Android.</span></li>
-              </ul>
-            </div>
-            <div class="job__side">
-              <ul class="job__impacts">
-                <li><strong>−98%</strong><span><span lang="es">en la carga de dashboards: de 5 s a 0,1 s</span><span lang="en">dashboard load time: from 5s to 0.1s</span></span></li>
-              </ul>
-              <div>
-                <p class="job__kicker">Stack</p>
-                <ul class="job__chips">
-                  <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>ETL</li><li>AWS S3</li><li>React</li>
-                </ul>
+            </article>
+
+            <article class="slide is-next" id="job-neuro" style="--tint: #0f6fa8">
+              <div class="job">
+                <div class="job__result">
+                  <p><strong class="big-metric">−98%</strong> <span lang="es">en el tiempo de carga del dashboard.</span><span lang="en">in dashboard load time.</span></p>
+                  <p><span lang="es">De 5&nbsp;s a 0,1&nbsp;s.</span><span lang="en">From 5&nbsp;s to 0.1&nbsp;s.</span></p>
+                </div>
+                <div class="job__main">
+                  <p class="job__head">Software Developer Intern <span class="job__when"><time datetime="2026-03"><span lang="es">mar</span><span lang="en">Mar</span></time> — <time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time></span></p>
+                  <h3 class="job__company">Ruiz Santamaría &amp; Asociados</h3>
+                  <p class="job__project">Functional Neuro Lab · <span lang="es">Estrés laboral</span><span lang="en">Workplace stress</span></p>
+                  <p><span lang="es">Pasé el cálculo de métricas a un ETL nocturno para que el dashboard no las recalculara en cada consulta.</span><span lang="en">I moved metric calculations to a nightly ETL job so the dashboard wouldn’t recalculate them on every request.</span></p>
+                  <p><span lang="es">Integré el dashboard con las APIs REST de producción para mostrar los mismos datos en web, iOS y Android.</span><span lang="en">I connected the dashboard to production REST APIs so web, iOS and Android showed the same data.</span></p>
+                  <div class="job__stack">
+                    <p class="job__label">Stack</p>
+                    <p>Python · FastAPI · PostgreSQL · ETL · AWS S3 · React</p>
+                  </div>
+                  <a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso de Functional Neuro Lab</span><span lang="en">View the Functional Neuro Lab case</span></a>
+                </div>
               </div>
-            </div>
-            <p class="job__foot"><a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso de Functional Neuro Lab</span><span lang="en">View the Functional Neuro Lab case</span></a></p>
-          </li>
-        </ol>
+            </article>
+          </div>
+        </div>
       </section>
 
       <!-- Proyectos: mazo manual (máx. 4). El de delante está armado; el siguiente asoma y se abre con clic. -->
@@ -278,10 +275,10 @@
                   <p class="big-metric big-metric--side"><span class="ord" lang="es">1.<sup>º</sup></span><span lang="en">1st</span><small><span lang="es">Lugar en Arequipa y Perú</span><span lang="en">Place in Arequipa &amp; Peru</span><span lang="es">2.º en LATAM</span><span lang="en">2nd in LATAM</span></small></p>
                 </div>
                 <div class="slide__caption">
-                  <p class="slide__tags">Convex, OpenAI, RAG, Tavily</p>
+                  <p class="slide__tags"><span lang="es">Producto: Convex, OpenAI, RAG y Tavily</span><span lang="en">Product: Convex, OpenAI, RAG and Tavily</span></p>
                   <p class="slide__client">Michi Teach <span>· The Next Craft Hackathon</span></p>
                   <h3 class="slide__title"><span lang="es">Un tutor con IA que entiende tu pantalla y te guía sin salir de la app.</span><span lang="en">An AI tutor that understands your screen and guides you without leaving the app.</span></h3>
-                  <p class="slide__period"><span class="slide__kind"><svg class="kind-icon kind-icon--team" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle class="kind-icon__mate" cx="17" cy="9" r="2.5" /><path class="kind-icon__mate" d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" /></svg><span lang="es">Proyecto en equipo</span><span lang="en">Team project</span></span><span lang="es">UI, app Tauri/Rust y CI</span><span lang="en">UI, Tauri/Rust app and CI</span></p>
+                  <p class="slide__period"><span class="slide__kind"><svg class="kind-icon kind-icon--team" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle class="kind-icon__mate" cx="17" cy="9" r="2.5" /><path class="kind-icon__mate" d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" /></svg><span lang="es">Proyecto en equipo</span><span lang="en">Team project</span></span><span lang="es">Mi aporte: UI, app Tauri/Rust y CI</span><span lang="en">My work: UI, Tauri/Rust app and CI</span></p>
                 </div>
               </a>
             </article>
@@ -295,10 +292,10 @@
                   <p class="big-metric big-metric--side">5<small><span lang="es">profesionales por sala</span><span lang="en">professionals per room</span><span lang="es">privada y en tiempo real</span><span lang="en">private and real time</span></small></p>
                 </div>
                 <div class="slide__caption">
-                  <p class="slide__tags">UI, Portal SDK, MongoDB, Railway, Vercel</p>
+                  <p class="slide__tags">Python, FastAPI, MongoDB, JWT</p>
                   <p class="slide__client">incloudy <span>· Realtime Hackathon 2026</span></p>
                   <h3 class="slide__title"><span lang="es">Salas privadas por caso con un mapa interactivo que guarda cada decisión.</span><span lang="en">Private case rooms with an interactive map that saves every decision.</span></h3>
-                  <p class="slide__period"><span class="slide__kind"><svg class="kind-icon kind-icon--team" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle class="kind-icon__mate" cx="17" cy="9" r="2.5" /><path class="kind-icon__mate" d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" /></svg><span lang="es">Proyecto en equipo</span><span lang="en">Team project</span></span><span lang="es">Backend, UI y despliegue</span><span lang="en">Backend, UI and deployment</span></p>
+                  <p class="slide__period"><span class="slide__kind"><svg class="kind-icon kind-icon--team" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle class="kind-icon__mate" cx="17" cy="9" r="2.5" /><path class="kind-icon__mate" d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" /></svg><span lang="es">Proyecto en equipo</span><span lang="en">Team project</span></span><span lang="es">Mi aporte: backend, UI y despliegue</span><span lang="en">My work: backend, UI and deployment</span></p>
                 </div>
               </a>
             </article>
@@ -331,7 +328,7 @@
               </figure>
               <figure class="slide gallery__slide" id="moment-2">
                 <div class="gallery__frame"><img class="gallery__blur" src="/src/assets/sobre-mi/talento-becario.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" /><img class="gallery__img" src="/src/assets/sobre-mi/talento-becario.webp" alt="Becario de Talento en movimiento en Arequipa / Talento en movimiento fellow in Arequipa" width="880" height="1100" loading="lazy" decoding="async" /></div>
-                <figcaption class="gallery__caption"><span lang="es">Becario de <b>Talento en movimiento</b> (Crea+ y Volvo): programa de liderazgo, participación, habilidades blandas, inserción laboral y mejora continua para el talento técnico del Perú.</span><span lang="en"><b>Talento en movimiento</b> fellow (Crea+ and Volvo): a program on leadership, participation, soft skills, job placement and continuous improvement for Peru’s technical talent.</span></figcaption>
+                <figcaption class="gallery__caption"><span lang="es">Becario de <b>Talento en movimiento</b>, un programa de Crea+ y Volvo para estudiantes de carreras técnicas en Perú.</span><span lang="en"><b>Talento en movimiento</b> fellow in a program run by Crea+ and Volvo for technical students in Peru.</span></figcaption>
               </figure>
               <figure class="slide gallery__slide" id="moment-3">
                 <div class="gallery__frame"><img class="gallery__blur" src="/src/assets/sobre-mi/talento-graduacion.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" /><img class="gallery__img" src="/src/assets/sobre-mi/talento-graduacion.webp" alt="Graduación de Talento en movimiento / Talento en movimiento graduation" width="1100" height="825" loading="lazy" decoding="async" /></div>
@@ -347,37 +344,29 @@
               </figure>
               <figure class="slide gallery__slide" id="moment-6">
                 <div class="gallery__frame"><img class="gallery__blur" src="/src/assets/proyectos/capturas/michi-hackathon.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" /><img class="gallery__img" src="/src/assets/proyectos/capturas/michi-hackathon.webp" alt="Collage de The Next Craft Hackathon: el salón al inicio, la presentación de Órbita, la entrega final y el correo del 2.º puesto / The Next Craft Hackathon collage: the room at the start, the Órbita talk, the final delivery and the 2nd-place email" width="1071" height="1100" loading="lazy" decoding="async" /></div>
-                <figcaption class="gallery__caption"><span lang="es"><b>The Next Craft Hackathon</b> (Crafter Station): del salón vacío al inicio a la entrega final con Michi Teach. El correo oficial nos dio el <b>2.º puesto general en LATAM</b> y USD 500 otorgados por Convex.</span><span lang="en"><b>The Next Craft Hackathon</b> (Crafter Station): from an empty room at the start to the final delivery of Michi Teach. The official email gave us <b>2nd place overall in LATAM</b> and USD 500 awarded by Convex.</span></figcaption>
+                <figcaption class="gallery__caption"><span lang="es">En <b>The Next Craft Hackathon</b> presentamos Michi Teach desde Arequipa. Convex otorgó al equipo un premio de USD 500.</span><span lang="en">We presented Michi Teach from Arequipa at <b>The Next Craft Hackathon</b>. Convex awarded our team USD 500.</span></figcaption>
               </figure>
             </div>
           </div>
           <div class="about__text" data-reveal>
             <p class="about__lead">
-              <span lang="es">Soy Cristhian, Software Engineer en Arequipa, Perú. Trabajo a base de mejoras continuas: implemento, mido y vuelvo a pulir hasta que el sistema se note cuidado para quien lo usa y para quien lo mantiene.</span>
-              <span lang="en">I’m Cristhian, a Software Engineer in Arequipa, Peru. I work through continuous improvement: I implement, measure and polish again until the system feels cared for, by the people who use it and the people who maintain it.</span>
+              <span lang="es">Antes de escribir código, pasé cuatro años y medio en la cocina. Empecé como ayudante y llegué a ser cocinero.</span>
+              <span lang="en">Before I wrote code, I spent four and a half years in kitchens. I started as a kitchen assistant and worked my way up to cook.</span>
             </p>
             <p>
-              <span lang="es">Antes del código pasé cuatro años y medio en cocinas: empecé como ayudante y terminé como cocinero. Ahí aprendí a trabajar en equipo cuando todo pasa a la vez y a dejar cada puesto un poco mejor de como lo encontré. Un día cambié los fogones por el teclado, y hoy construyo software con la misma pasión.</span>
-              <span lang="en">Before code, I spent four and a half years in kitchens: I started as a kitchen assistant and became a cook. There I learned to work as a team when everything happens at once and to leave every station a little better than I found it. One day I swapped the stove for a keyboard, and today I build software with the same passion.</span>
+              <span lang="es">Cuando llegaban todos los pedidos a la vez, tocaba coordinarse. Al terminar el turno, dejaba mi puesto listo para quien venía después.</span>
+              <span lang="en">When the orders came in all at once, we had to work together. At the end of my shift, I left my station ready for the next person.</span>
+            </p>
+            <p>
+              <span lang="es">Hoy pienso en quien va a tocar el código después de mí. Escribo pruebas, reviso los cambios con el equipo y mido si resolvimos el problema.</span>
+              <span lang="en">Today I think about the next person who’ll work on the code. I write tests, review changes with the team and measure whether we solved the problem.</span>
             </p>
           </div>
-          <dl class="about__facts" data-reveal>
-            <div><dt><span lang="es">10 meses</span><span lang="en">10 months</span></dt><dd><span lang="es">de experiencia en backend e IA aplicada</span><span lang="en">of experience in backend and applied AI</span></dd></div>
-            <div><dt><span lang="es">1.º</span><span lang="en">1st</span></dt><dd><span lang="es">Perú y 2.º LATAM en The Next Craft Hackathon</span><span lang="en">Peru and 2nd LATAM at The Next Craft Hackathon</span></dd></div>
-          </dl>
           <div class="about__cols">
             <div class="rows rows--work" data-reveal>
-              <p class="rows__title"><span lang="es">Trabajo</span><span lang="en">Work</span></p>
-              <a href="proyecto-nexia.html"><span>JMR Consulting<em>Software Engineer · NEX.IA, <span lang="es">ERP todo en uno</span><span lang="en">all-in-one ERP</span></em></span><small><span lang="es">sep 2026 — hoy</span><span lang="en">Sep 2026 — now</span></small></a>
-              <a href="proyecto-neuro-lab.html"><span>Functional Neuro Lab<em>Software Developer Intern · <span lang="es">plataforma de estrés laboral</span><span lang="en">workplace stress platform</span></em></span><small><span lang="es">mar — sep 2026</span><span lang="en">Mar — Sep 2026</span></small></a>
-            </div>
-            <div class="rows" data-reveal>
-              <p class="rows__title"><span lang="es">Capacidades</span><span lang="en">Capabilities</span></p>
-              <p><span lang="es">APIs REST mantenibles</span><span lang="en">Maintainable REST APIs</span><small>FastAPI · JWT</small></p>
-              <p><span lang="es">Datos y migraciones</span><span lang="en">Data &amp; migrations</span><small>PostgreSQL · Alembic</small></p>
-              <p><span lang="es">Rendimiento de consultas</span><span lang="en">Query performance</span><small>ETL · <span lang="es">agregados</span><span lang="en">aggregates</span></small></p>
-              <p><span lang="es">IA aplicada</span><span lang="en">Applied AI</span><small>RAG · <span lang="es">agentes</span><span lang="en">agents</span></small></p>
-              <p><span lang="es">Cloud y entrega</span><span lang="en">Cloud &amp; delivery</span><small>AWS · Docker · CI</small></p>
+              <p class="rows__title"><span lang="es">Hackathons en equipo</span><span lang="en">Team hackathons</span></p>
+              <a href="proyecto-michi-teach.html"><span>Michi Teach<em>The Next Craft Hackathon</em></span><small><span lang="es">1.º en Perú · 2.º en LATAM</span><span lang="en">1st in Peru · 2nd in LATAM</span></small></a>
+              <a href="proyecto-incloudy.html"><span>incloudy<em>Realtime Hackathon 2026</em></span><small><span lang="es">Ver proyecto</span><span lang="en">View project</span></small></a>
             </div>
             <div class="rows" data-reveal>
               <p class="rows__title"><span lang="es">Educación</span><span lang="en">Education</span></p>
@@ -402,25 +391,25 @@
         <div class="cards">
           <a class="card" href="nota-dashboards-5s.html">
             <span class="card__title"><span lang="es">Dejar de calcular en cada petición</span><span lang="en">Stop computing on every request</span></span>
-            <span class="card__tag"><span lang="es">Nota · Rendimiento</span><span lang="en">Note · Performance</span></span>
+            <span class="card__tag"><span lang="es">Nota · Rendimiento</span><span lang="en">Note · Performance</span> · Functional Neuro Lab</span>
             <span class="card__visual"><img src="/src/assets/notas/dashboards.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /><strong class="card__metric"><span lang="es">5 s → 0,1 s</span><span lang="en">5s → 0.1s</span></strong></span>
             <span class="card__more"><span lang="es">Leer nota</span><span lang="en">Read note</span></span>
           </a>
           <a class="card" href="nota-carga-contable.html">
             <span class="card__title"><span lang="es">Cargar un año contable sin dejar datos a medias</span><span lang="en">Loading a fiscal year without half-written data</span></span>
-            <span class="card__tag"><span lang="es">Nota · Datos</span><span lang="en">Note · Data</span></span>
+            <span class="card__tag"><span lang="es">Nota · Datos</span><span lang="en">Note · Data</span> · NEX.IA</span>
             <span class="card__visual"><img src="/src/assets/notas/carga.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /><strong class="card__metric">dry-run</strong></span>
             <span class="card__more"><span lang="es">Leer nota</span><span lang="en">Read note</span></span>
           </a>
           <a class="card" href="post-codigo-facil-entender-dificil.html">
             <span class="card__title"><span lang="es">Escribir código ya no es lo difícil. Lo difícil es entender el problema</span><span lang="en">Writing code is no longer the hard part. Understanding the problem is</span></span>
-            <span class="card__tag">Post</span>
+            <span class="card__tag"><span lang="es">Post · Requisitos de negocio</span><span lang="en">Post · Business requirements</span></span>
             <span class="card__visual"><img src="/src/assets/notas/entender.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /><strong class="card__metric"><span lang="es">entender &gt; escribir</span><span lang="en">understand &gt; write</span></strong></span>
             <span class="card__more"><span lang="es">Leer post</span><span lang="en">Read post</span></span>
           </a>
           <a class="card" href="post-ia-velocidad-proposito.html">
             <span class="card__title"><span lang="es">La IA nos dio velocidad. El diferenciador es qué hacemos con ese tiempo</span><span lang="en">AI gave us speed. What we do with that time is the difference</span></span>
-            <span class="card__tag">Post · <span lang="es">IA</span><span lang="en">AI</span></span>
+            <span class="card__tag"><span lang="es">Post · Estimación de costos de IA</span><span lang="en">Post · Estimating AI costs</span></span>
             <span class="card__visual"><img src="/src/assets/notas/proposito.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /><strong class="card__metric"><span lang="es">velocidad × propósito</span><span lang="en">speed × purpose</span></strong></span>
             <span class="card__more"><span lang="es">Leer post</span><span lang="en">Read post</span></span>
           </a>
@@ -448,6 +437,25 @@
             <li><span><i class="ic ic--rag"></i><span>RAG</span></span></li>
             <li><span><i class="ic ic--react"></i><span>React</span></span></li>
           </ul>
+        </div>
+        <div class="rows rows--work stack__cases">
+          <p class="rows__title"><span lang="es">Stack en la práctica</span><span lang="en">Stack in practice</span></p>
+          <a href="proyecto-nexia.html">
+            <span><span lang="es">Importación contable sin duplicados</span><span lang="en">Accounting imports without duplicates</span><em>Python · FastAPI · SQLAlchemy · PostgreSQL</em></span>
+            <small>NEX.IA</small>
+          </a>
+          <a href="proyecto-neuro-lab.html">
+            <span><span lang="es">Cálculo nocturno de métricas</span><span lang="en">Nightly metric calculations</span><em>ETL · PostgreSQL</em></span>
+            <small>Functional Neuro Lab</small>
+          </a>
+          <a href="proyecto-incloudy.html">
+            <span><span lang="es">Salas privadas en tiempo real</span><span lang="en">Real-time private rooms</span><em>FastAPI · MongoDB · JWT</em></span>
+            <small>incloudy</small>
+          </a>
+          <a href="proyecto-michi-teach.html">
+            <span><span lang="es">Tutor con OpenAI y RAG</span><span lang="en">Tutor powered by OpenAI and RAG</span><em><span lang="es">Mi aporte: app de escritorio con Tauri y Rust, builds con GitHub Actions</span><span lang="en">My contribution: a Tauri and Rust desktop app and builds with GitHub Actions</span></em></span>
+            <small>Michi Teach</small>
+          </a>
         </div>
         <details class="stack__all">
           <summary class="pill"><span lang="es">Ver todo el stack</span><span lang="en">See the full stack</span></summary>
@@ -478,7 +486,7 @@
               </ul>
             </div>
             <div class="stack__group">
-              <p class="stack__title"><span lang="es">IA aplicada</span><span lang="en">Applied AI</span></p>
+              <p class="stack__title"><span lang="es">IA en productos</span><span lang="en">AI in products</span></p>
               <ul>
                 <li><i class="ic ic--openai"></i>OpenAI</li>
                 <li><i class="ic ic--googlegemini"></i>Gemini</li>
@@ -506,7 +514,7 @@
               </ul>
             </div>
             <div class="stack__group">
-              <p class="stack__title"><span lang="es">Herramientas</span><span lang="en">Tools</span></p>
+              <p class="stack__title"><span lang="es">Desarrollo asistido por IA</span><span lang="en">AI-assisted development</span></p>
               <ul>
                 <li><i class="ic ic--claude"></i>Claude Code</li>
                 <li><i class="ic ic--cursor"></i>Cursor</li>

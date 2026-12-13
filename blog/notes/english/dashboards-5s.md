@@ -16,7 +16,7 @@
 
 ## Context
 
-Functional Neuro Lab is a production platform for workplace-stress analysis. Its dashboards show daily and weekly metrics. I worked on the backend: REST endpoints with FastAPI over PostgreSQL.
+[Functional Neuro Lab](../../../portafolio-cristh/proyecto-neuro-lab.html) is a production platform for workplace-stress analysis. Its dashboards show daily and weekly metrics. I worked on the backend: REST endpoints with FastAPI over PostgreSQL.
 
 ## The problem
 
@@ -54,7 +54,7 @@ DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_cou
 
 ## The trade-off
 
-The tables are refreshed once per night, so the dashboard shows aggregates up to the last ETL run. For metrics that are already daily and weekly, that freshness was enough, and in exchange every request went from scanning thousands of rows across multi-`JOIN`s to reading ~30–60 indexed rollup rows (**50× lower latency** and flat PostgreSQL load even under concurrent users).
+The dashboard shows data up to the last nightly ETL run. For daily and weekly metrics, we accepted that delay in exchange for reading about 30–60 indexed aggregate rows instead of joining thousands of rows on each request.
 
 > **Why an explicit rollup table instead of a materialized view?** A [`REFRESH MATERIALIZED VIEW`](https://www.postgresql.org/docs/current/rules-materializedviews.html) recomputes the entire history on every run. With an explicit table + 7-day rolling window and `ON CONFLICT DO UPDATE`, we only recompute the last week, never block readers, and if the nightly job fails we can safely re-run it without duplicating numbers. (More on designing for cost and scale in [AI gave us speed](../../post/english/ia-velocidad-proposito.md).)
 

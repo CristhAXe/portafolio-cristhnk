@@ -71,7 +71,7 @@
             </ol>
           </div>
           <h2 id="es-contexto">Contexto</h2>
-          <p>Functional Neuro Lab es una plataforma en producción para analizar el estrés laboral. Sus dashboards muestran métricas diarias y semanales. Yo trabajaba en el backend: endpoints REST con FastAPI sobre PostgreSQL.</p>
+          <p><a href="proyecto-neuro-lab.html">Functional Neuro Lab</a> es una plataforma en producción para analizar el estrés laboral. Sus dashboards muestran métricas diarias y semanales. Yo trabajaba en el backend: endpoints REST con FastAPI sobre PostgreSQL.</p>
           <h2 id="es-problema">El problema</h2>
           <p>Abrir un dashboard tardaba <strong>5 segundos</strong>. Cada petición recalculaba las métricas desde cero con consultas de varios JOIN. El coste no dependía del usuario: era el precio de recalcularlo todo, cada vez.</p>
           <figure class="compare">
@@ -100,7 +100,7 @@ GROUP BY 1, 2
 ON CONFLICT (org_id, bucket_date)
 DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_count;</code></pre>
           <h2 id="es-tradeoff">El trade-off</h2>
-          <p>Las tablas se actualizan una vez por noche, así que el dashboard muestra agregados hasta el último proceso del ETL. Para métricas que ya son diarias y semanales, esa frescura era suficiente, y a cambio cada petición pasó de escanear miles de filas con varios <code>JOIN</code> a leer unas 30–60 filas preagregadas por índice (<strong>50× menos latencia</strong> y carga constante en PostgreSQL aunque entren decenas de usuarios a la vez).</p>
+          <p>El dashboard muestra datos hasta el último ETL nocturno. Para métricas diarias y semanales aceptamos ese desfase a cambio de leer unas 30–60 filas preagregadas por índice en lugar de cruzar miles de filas en cada petición.</p>
           <aside class="sidebar-note">
             <p><strong>¿Por qué tabla explícita y no una vista materializada?</strong> Un <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html"><code>REFRESH MATERIALIZED VIEW</code></a> recalcula todo el histórico cada vez. Con una tabla explícita + ventana móvil de 7 días y <code>ON CONFLICT DO UPDATE</code> solo recomputamos la última semana, no bloqueamos lecturas y si el job nocturno falla, basta re-ejecutarlo sin riesgo de duplicar cifras. (Más sobre diseñar para costo y escala en <a href="post-ia-velocidad-proposito.html">La IA nos dio velocidad</a>.)</p>
           </aside>
@@ -129,7 +129,7 @@ DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_cou
             </ol>
           </div>
           <h2 id="en-context">Context</h2>
-          <p>Functional Neuro Lab is a production platform for workplace-stress analysis. Its dashboards show daily and weekly metrics. I worked on the backend: REST endpoints with FastAPI over PostgreSQL.</p>
+          <p><a href="proyecto-neuro-lab.html">Functional Neuro Lab</a> is a production platform for workplace-stress analysis. Its dashboards show daily and weekly metrics. I worked on the backend: REST endpoints with FastAPI over PostgreSQL.</p>
           <h2 id="en-problem">The problem</h2>
           <p>Opening a dashboard took <strong>5 seconds</strong>. Every request recomputed the metrics from scratch with multi-JOIN queries. The cost did not depend on the user: it was the price of recomputing everything, every time.</p>
           <figure class="compare">
@@ -158,7 +158,7 @@ GROUP BY 1, 2
 ON CONFLICT (org_id, bucket_date)
 DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_count;</code></pre>
           <h2 id="en-tradeoff">The trade-off</h2>
-          <p>The tables are refreshed once per night, so the dashboard shows aggregates up to the last ETL run. For metrics that are already daily and weekly, that freshness was enough, and in exchange every request went from scanning thousands of rows across multi-JOINs to reading ~30–60 indexed rollup rows (<strong>50× lower latency</strong> and flat PostgreSQL load even under concurrent users).</p>
+          <p>The dashboard shows data up to the last nightly ETL run. For daily and weekly metrics, we accepted that delay in exchange for reading about 30–60 indexed aggregate rows instead of joining thousands of rows on each request.</p>
           <aside class="sidebar-note">
             <p><strong>Why an explicit rollup table instead of a materialized view?</strong> A <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html"><code>REFRESH MATERIALIZED VIEW</code></a> recomputes the entire history on every run. With an explicit table + 7-day rolling window and <code>ON CONFLICT DO UPDATE</code>, we only recompute the last week, never block readers, and if the nightly job fails we can safely re-run it without duplicating numbers. (More on designing for cost and scale in <a href="post-ia-velocidad-proposito.html">AI gave us speed</a>.)</p>
           </aside>

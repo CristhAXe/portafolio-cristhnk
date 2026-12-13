@@ -97,7 +97,7 @@
 
           <h2 id="es-costos">3. El costo real que la IA no calcula sola</h2>
           <p>Una app generada rápido suele verse impecable con un usuario y veinte filas. El golpe llega con tráfico real: tokens sin tope, consultas lentas en cada clic y reintentos de red que duplican registros o cobros.</p>
-          <p>Hagamos una cuenta rápida: <strong>500 usuarios activos × 20 peticiones al día × 3.000 tokens</strong> son <strong>30 millones de tokens diarios</strong> (~900 M al mes). Si cada petición además recalcula métricas pesadas en base de datos, el margen desaparece antes de conseguir tracción. Con caché de lecturas, tablas agregadas (como cuento en <a href="nota-dashboards-5s.html">De 5 s a 0,1 s</a>) y un tope de 600 tokens solo cuando hay miss, el consumo cae más de un 80 %.</p>
+          <p><strong>Ejemplo hipotético, no una medición.</strong> 500 usuarios × 20 consultas diarias × 3.000 tokens por consulta suman 30 millones de tokens al día. Si la caché resuelve el 60 % sin llamar al modelo y el resto mantiene el mismo consumo medio, quedan 4.000 llamadas × 3.000 tokens = 12 millones al día. Para estimar el costo hay que separar los precios de entrada y salida y sumar el costo de la caché.</p>
           <p class="flow">Usuario → <b>Rate limit + Idempotency-Key</b> → <b>Cache / tabla agregada</b> → solo si falta: <b>LLM con presupuesto</b> → PostgreSQL</p>
           <pre><code>from dataclasses import dataclass
 from decimal import Decimal
@@ -108,7 +108,7 @@ class CostBudget:
     daily_limit_usd: Decimal = Decimal("0.25")
 
 def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, llm):
-    # 1. Evita doble ejecución y doble cobro ante reintentos
+    # 1. Reutiliza el resultado si ya se guardó
     if cached := repo.get_by_idempotency_key(user_id, idempotency_key):
         return cached
 
@@ -120,7 +120,7 @@ def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, ll
     result = llm.complete(payload, max_tokens=CostBudget.max_output_tokens)
     repo.save_result_and_spend_atomically(user_id, idempotency_key, result)
     return result</code></pre>
-          <p>Pensar esas líneas toma minutos, pero marca la diferencia entre un prototipo desechable y un sistema en el que un negocio puede confiar. Este mismo principio de <code>dry-run</code> + idempotencia es el que apliqué en <a href="nota-carga-contable.html">la carga contable de NEX.IA</a>.</p>
+          <p>El límite de 600 tokens solo afecta a la salida. El ejemplo reutiliza resultados guardados, pero dos solicitudes simultáneas podrían llamar al modelo antes de guardar el primero. Consultar el gasto previo tampoco garantiza que la siguiente llamada no supere el presupuesto. Otro caso de idempotencia: <a href="nota-carga-contable.html">la carga contable de NEX.IA</a>.</p>
           <aside class="sidebar-note">
             <p><strong>Trade-off — ¿cuándo SÍ vale la pena una app en 48 h?</strong> Cuando el objetivo es validar demanda con 5 usuarios reales o competir en un hackathon, sabiendo de antemano que ese código es descartable. El error no es prototipar rápido: es confundir un prototipo con un sistema listo para producción.</p>
           </aside>
@@ -203,7 +203,7 @@ def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, ll
 
           <h2 id="en-costs">3. The real cost AI won’t calculate for you</h2>
           <p>A fast AI-generated MVP looks great with one user and twenty rows. The hit comes with real traffic: uncapped tokens, slow queries on every click, and network retries that duplicate records or charges.</p>
-          <p>Quick math: <strong>500 active users × 20 requests/day × 3,000 tokens</strong> equals <strong>30 million tokens per day</strong> (~900M/month). Add heavy database joins on every request and unit economics collapse before traction arrives. Caching reads, precomputing rollups (as I wrote in <a href="nota-dashboards-5s.html">From 5s to 0.1s</a>) and capping output at 600 tokens on cache misses cuts consumption by over 80%.</p>
+          <p><strong>Hypothetical example, not a measurement.</strong> 500 users × 20 daily requests × 3,000 tokens per request equals 30 million tokens a day. If the cache serves 60% without calling the model and the rest use the same average number of tokens, that leaves 4,000 calls × 3,000 tokens = 12 million a day. To estimate cost, price input and output separately and add the cost of caching.</p>
           <p class="flow">User → <b>Rate limit + Idempotency-Key</b> → <b>Cache / rollup table</b> → only on miss: <b>Budgeted LLM</b> → PostgreSQL</p>
           <pre><code>from dataclasses import dataclass
 from decimal import Decimal
@@ -214,7 +214,7 @@ class CostBudget:
     daily_limit_usd: Decimal = Decimal("0.25")
 
 def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, llm):
-    # 1. Prevent duplicate execution and double billing on retries
+    # 1. Reuse a previously saved result
     if cached := repo.get_by_idempotency_key(user_id, idempotency_key):
         return cached
 
@@ -226,7 +226,7 @@ def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, ll
     result = llm.complete(payload, max_tokens=CostBudget.max_output_tokens)
     repo.save_result_and_spend_atomically(user_id, idempotency_key, result)
     return result</code></pre>
-          <p>Thinking through those twenty lines takes minutes, yet separates a disposable prototype from a system a business can trust. I applied the exact same <code>dry-run</code> + idempotency pattern in <a href="nota-carga-contable.html">NEX.IA’s fiscal-year loader</a>.</p>
+          <p>The 600-token limit only applies to output. This example reuses saved results, but two simultaneous requests could call the model before the first result is saved. Checking past spending also cannot guarantee that the next call will stay within budget. Another example of idempotency: <a href="nota-carga-contable.html">NEX.IA’s fiscal-year loader</a>.</p>
           <aside class="sidebar-note">
             <p><strong>Trade-off — when IS a 48h generic app worth it?</strong> When the goal is validating demand with 5 real users or shipping in a hackathon, knowing upfront that the code is throwaway. The mistake isn’t prototyping fast; it’s mistaking a prototype for a production system.</p>
           </aside>

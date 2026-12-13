@@ -16,7 +16,7 @@
 
 ## Contexto
 
-Functional Neuro Lab es una plataforma en producción para analizar el estrés laboral. Sus dashboards muestran métricas diarias y semanales. Yo trabajaba en el backend: endpoints REST con FastAPI sobre PostgreSQL.
+[Functional Neuro Lab](../../../portafolio-cristh/proyecto-neuro-lab.html) es una plataforma en producción para analizar el estrés laboral. Sus dashboards muestran métricas diarias y semanales. Yo trabajaba en el backend: endpoints REST con FastAPI sobre PostgreSQL.
 
 ## El problema
 
@@ -54,7 +54,7 @@ DO UPDATE SET avg_score = EXCLUDED.avg_score, sample_count = EXCLUDED.sample_cou
 
 ## El trade-off
 
-Las tablas se actualizan una vez por noche, así que el dashboard muestra agregados hasta el último proceso del ETL. Para métricas que ya son diarias y semanales, esa frescura era suficiente, y a cambio cada petición pasó de escanear miles de filas con varios `JOIN` a leer unas 30–60 filas preagregadas por índice (**50× menos latencia** y carga constante en PostgreSQL aunque entren decenas de usuarios a la vez).
+El dashboard muestra datos hasta el último ETL nocturno. Para métricas diarias y semanales aceptamos ese desfase a cambio de leer unas 30–60 filas preagregadas por índice en lugar de cruzar miles de filas en cada petición.
 
 > **¿Por qué tabla explícita y no una vista materializada?** Un [`REFRESH MATERIALIZED VIEW`](https://www.postgresql.org/docs/current/rules-materializedviews.html) recalcula todo el histórico cada vez. Con una tabla explícita + ventana móvil de 7 días y `ON CONFLICT DO UPDATE` solo recomputamos la última semana, no bloqueamos lecturas y si el job nocturno falla, basta re-ejecutarlo sin riesgo de duplicar cifras. (Más sobre diseñar para costo y escala en [La IA nos dio velocidad](../../post/spanish/ia-velocidad-proposito.md).)
 

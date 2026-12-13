@@ -65,7 +65,7 @@ flowchart LR
 
 An AI-generated MVP looks great with **1 user and 20 rows in the database**. The hit arrives with **500 concurrent users** or a real production file:
 
-> **Quick math:** 500 active users × 20 requests/day × 3,000 tokens = **30 million tokens/day** (~900M/month). With read caching, rollup tables (as in [From 5s to 0.1s](../../notes/english/dashboards-5s.md)) and a 600-token cap only on cache misses, consumption drops by over 80%.
+> **Hypothetical example, not a measurement.** 500 users × 20 daily requests × 3,000 tokens per request equals 30 million tokens a day. If the cache serves 60% without calling the model and the rest use the same average number of tokens, that leaves 4,000 calls × 3,000 tokens = 12 million a day. To estimate cost, price input and output separately and add the cost of caching.
 
 1. **Unbounded inference cost:** calling the most expensive model on every action without cache or per-user limits.
 2. **`N+1` queries or heavy `JOIN`s on every request:** works locally and takes 5 seconds in production.
@@ -93,13 +93,12 @@ from decimal import Decimal
 
 @dataclass(frozen=True)
 class CostBudget:
-    max_input_tokens: int = 2_000
     max_output_tokens: int = 600
     daily_limit_usd: Decimal = Decimal("0.25")
 
 
 def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, llm):
-    # 1. Prevent duplicate execution and double billing on network retries
+    # 1. Reuse a previously saved result
     if cached := repo.get_by_idempotency_key(user_id, idempotency_key):
         return cached
 
@@ -113,7 +112,7 @@ def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, ll
     return result
 ```
 
-Thinking through these twenty lines takes ten minutes, yet separates an expensive toy from a product that can scale without burning cash. I applied the exact same `dry-run` + idempotency pattern in [NEX.IA’s fiscal-year loader](../../notes/english/carga-contable.md).
+The 600-token limit only applies to output. This example reuses saved results, but two simultaneous requests could call the model before the first result is saved. Checking past spending also cannot guarantee that the next call will stay within budget. Another example of idempotency: [NEX.IA’s fiscal-year loader](../../notes/english/carga-contable.md).
 
 > **Trade-off — when IS a 48h generic app worth it?** When the goal is validating demand with 5 real users or shipping in a hackathon, knowing upfront that the code is throwaway. The mistake isn’t prototyping fast; it’s mistaking a prototype for a production system.
 

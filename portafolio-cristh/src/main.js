@@ -37,9 +37,41 @@ const setMenu = (open) => {
 }
 menuButton.addEventListener('click', () => setMenu(!bar.classList.contains('is-open')))
 bar.querySelectorAll('.bar__nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)))
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false) })
+bar.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !bar.contains(event.relatedTarget)) setMenu(false)
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !bar.classList.contains('is-open')) return
+  setMenu(false)
+  menuButton.focus()
+})
 
-// Proyectos: mazo manual. Momentos: cuando la barra del slide activo se llena, pasa al siguiente.
+// Cuenta meses calendario, sin duplicar el mes de transición entre dos empleos.
+const jobs = document.querySelector('.jobs')
+if (jobs) {
+  const current = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit' }).format()
+  const monthIndex = (value) => {
+    const [year, month] = value.split('-').map(Number)
+    return year * 12 + month
+  }
+  const now = monthIndex(current)
+  const months = new Set()
+  for (const period of jobs.querySelectorAll('.job__when')) {
+    const [start, end] = period.querySelectorAll('time')
+    const last = end ? Math.min(monthIndex(end.dateTime), now) : now
+    for (let month = monthIndex(start.dateTime); month <= last; month++) months.add(month)
+  }
+  for (const output of jobs.querySelectorAll('[data-tenure]')) {
+    const lang = output.parentElement.lang
+    const format = (count, unit) => new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'long' }).format(count)
+    const parts = []
+    if (months.size >= 12) parts.push(format(Math.floor(months.size / 12), 'year'))
+    if (months.size % 12) parts.push(format(months.size % 12, 'month'))
+    if (parts.length) output.textContent = new Intl.ListFormat(lang).format(parts)
+  }
+}
+
+// Experiencia y proyectos: mazos manuales. Momentos: avance automático.
 for (const slider of document.querySelectorAll('.slider[data-duration], .slider.deck')) {
   const slides = [...slider.querySelectorAll('.slide')]
   const pages = [...slider.querySelectorAll('.page')]
@@ -61,7 +93,8 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
       const en = document.documentElement.lang === 'en'
       const name = pages[(current + 1) % pages.length]?.getAttribute('aria-label') ?? ''
       nextBtn.hidden = slides.length < 2
-      nextBtn.setAttribute('aria-label', en ? `Next project, ${name}` : `Siguiente proyecto, ${name}`)
+      const next = jobs?.contains(slider) ? (en ? 'Next job' : 'Siguiente empleo') : (en ? 'Next project' : 'Siguiente proyecto')
+      nextBtn.setAttribute('aria-label', `${next}, ${name}`)
     }
     const paintSlides = () => {
       const next = (current + 1) % slides.length
@@ -129,6 +162,38 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
     label()
     pages.forEach((page, i) => page.addEventListener('click', () => go(i)))
     nextBtn?.addEventListener('click', () => go(current + 1))
+    slider.addEventListener('keydown', (event) => {
+      if (busy || !pages.includes(event.target) || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      event.preventDefault()
+      const target = (current + (event.key === 'ArrowRight' ? 1 : -1) + pages.length) % pages.length
+      pages[target].focus({ preventScroll: true })
+      go(target)
+    })
+
+    let start
+    let swiped = false
+    slider.addEventListener('dragstart', (event) => event.preventDefault())
+    slider.addEventListener('pointerdown', (event) => {
+      swiped = false
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return
+      if (event.pointerType === 'mouse' && event.target.closest('.job__main')) return
+      start = event
+      event.target.setPointerCapture(event.pointerId)
+    })
+    slider.addEventListener('pointercancel', () => { start = null })
+    slider.addEventListener('pointerup', (event) => {
+      if (event.pointerId !== start?.pointerId) return
+      const dx = event.clientX - start.clientX
+      const dy = event.clientY - start.clientY
+      start = null
+      if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return
+      swiped = true
+      go(current + (dx < 0 ? 1 : -1))
+    })
+    // Un gesto sobre la foto de un proyecto no debe abrir su enlace.
+    slider.addEventListener('click', (event) => {
+      if (swiped && event.detail) event.preventDefault()
+    }, true)
     document.getElementById('lang-toggle').addEventListener('click', label)
   } else {
     const show = (index) => {
@@ -287,14 +352,14 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     clearTimeout(timer)
     removeEventListener('pointerdown', release)
     removeEventListener('keydown', release)
-    document.documentElement.classList.remove('intro-hold')
+    removeEventListener('scroll', release)
     intro.classList.add('is-out')
     const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : penEnd()
     // Radio final: hasta la esquina más lejana. Empieza lento y acelera hacia los bordes.
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
     const start = performance.now()
     const frame = (now) => {
-      const progress = Math.min((now - start) / 800, 1)
+      const progress = Math.min((now - start) / 450, 1)
       const radius = end * progress ** 2.2
       const mask = `radial-gradient(circle at ${x}px ${y}px, transparent ${radius}px, #000 ${radius + 1}px)`
       intro.style.webkitMaskImage = mask
@@ -304,16 +369,11 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     }
     requestAnimationFrame(frame)
   }
-  // Se abre cuando la pluma termina de verdad (no a un tiempo fijo desde que carga el JS) y deja la palabra a la vista un momento.
-  // Duración de la escritura según los tiempos de cada trazo (--t + --d).
-  const writing = Math.max(...[...intro.querySelectorAll('mask path')].map((path) =>
-    parseFloat(path.style.getPropertyValue('--t')) + parseFloat(path.style.getPropertyValue('--d')))) * 1000
-  const hold = 500
-  // Se abre cuando la pluma termina, contando desde que empezó a escribir de verdad (no desde que carga este JS).
-  const first = intro.getAnimations({ subtree: true }).find((animation) => animation.animationName === 'intro-pen')
-  const elapsed = first?.startTime != null ? document.timeline.currentTime - first.startTime : 0
-  const timer = setTimeout(release, Math.max(writing - elapsed, 0) + hold)
-  // Solo se salta con un toque o una tecla: deslizar sin querer al abrir la página en el móvil lo cortaba.
+  // Usa el tiempo restante de los trazos aunque el JS llegue después del primer fotograma.
+  const strokes = intro.getAnimations({ subtree: true }).filter((animation) => animation.animationName === 'intro-pen')
+  const remaining = Math.max(0, ...strokes.map(({ effect, currentTime }) => effect.getComputedTiming().endTime - (currentTime ?? 0)))
+  const timer = setTimeout(release, remaining + 100)
   addEventListener('pointerdown', release, { passive: true })
   addEventListener('keydown', release)
+  addEventListener('scroll', release, { passive: true })
 }
