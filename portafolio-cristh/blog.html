@@ -50,7 +50,7 @@
       <header class="blog__head">
         <p class="blog__kicker">Blog</p>
         <h1 class="blog__title"><span lang="es">Notas y criterio técnico</span><span lang="en">Notes &amp; engineering judgment</span></h1>
-        <p class="blog__intro"><span lang="es">Lo que aprendo construyendo backend e IA aplicada: decisiones, números y trade-offs de casos reales.</span><span lang="en">What I learn building backend and applied AI: decisions, numbers and trade-offs from real cases.</span></p>
+        <p class="blog__intro"><span lang="es">En las notas explico decisiones de proyectos reales. En los posts exploro cómo definir requisitos y estimar costos.</span><span lang="en">My notes explain decisions from real projects. My posts explore how to define requirements and estimate costs.</span></p>
         <div class="blog__filters" role="group" aria-label="Filtrar / Filter">
           <button class="filter is-active" type="button" data-filter="all"><span lang="es">Todo</span><span lang="en">All</span></button>
           <button class="filter" type="button" data-filter="notes"><span lang="es">Notas</span><span lang="en">Notes</span></button>
@@ -63,7 +63,7 @@
             <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/dashboards.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
             <span class="tile__meta"><span lang="es">Nota · Rendimiento</span><span lang="en">Note · Performance</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time></span>
             <span class="tile__title"><span lang="es">De 5 s a 0,1 s: dejar de calcular en cada petición</span><span lang="en">From 5s to 0.1s: stop computing on every request</span></span>
-            <span class="tile__text"><span lang="es">Una plataforma en producción recalculaba sus métricas con varios JOIN en cada petición. Sacar ese cálculo a un ETL nocturno cambió el tiempo de respuesta.</span><span lang="en">A production platform recomputed its metrics with multiple JOINs on every request. Moving that work to a nightly ETL changed the response time.</span></span>
+            <span class="tile__text"><span lang="es">En Functional Neuro Lab, el dashboard carga más rápido porque usa las métricas del último ETL nocturno. ¿Cuándo es aceptable ese desfase?</span><span lang="en">At Functional Neuro Lab, the dashboard loads faster by using metrics from the last nightly ETL run. When is that delay acceptable?</span></span>
             <span class="tile__more"><span lang="es">Leer nota</span><span lang="en">Read note</span></span>
           </a>
         </article>
@@ -72,7 +72,7 @@
             <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/carga.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
             <span class="tile__meta"><span lang="es">Nota · Datos</span><span lang="en">Note · Data</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time></span>
             <span class="tile__title"><span lang="es">Cargar un año contable sin dejar datos a medias</span><span lang="en">Loading a fiscal year without half-written data</span></span>
-            <span class="tile__text"><span lang="es">Cada cliente de NEX.IA llega con su año contable en Excel. Validarlo entero antes de escribir y cargarlo de forma idempotente evita registros a medias.</span><span lang="en">Every NEX.IA client arrives with their fiscal year in Excel. Validating it fully before writing and loading it idempotently avoids half-written records.</span></span>
+            <span class="tile__text"><span lang="es">Cómo validamos el Excel completo en NEX.IA antes de guardar los asientos y por qué un reintento no los duplica.</span><span lang="en">How we validated the entire Excel file in NEX.IA before saving entries and why retries don’t create duplicates.</span></span>
             <span class="tile__more"><span lang="es">Leer nota</span><span lang="en">Read note</span></span>
           </a>
         </article>
@@ -81,7 +81,7 @@
             <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/entender.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
             <span class="tile__meta">Post · <time datetime="2026-11-27"><span lang="es">27 nov 2026</span><span lang="en">Nov 27, 2026</span></time></span>
             <span class="tile__title"><span lang="es">Escribir código ya no es lo difícil. Lo difícil es entender el problema</span><span lang="en">Writing code is no longer the hard part. Understanding the problem is</span></span>
-            <span class="tile__text"><span lang="es">El verdadero reto del software es transformar lo que la gente pide en lo que el sistema realmente hace.</span><span lang="en">The real challenge in software is turning what people ask for into what the system actually does.</span></span>
+            <span class="tile__text"><span lang="es">¿Qué pasa con una nota de crédito sin factura de origen? Las preguntas que hicimos al equipo contable antes de modelar los datos.</span><span lang="en">What happens to a credit note without its original invoice? Questions we asked the accounting team before modeling the data.</span></span>
             <span class="tile__more"><span lang="es">Leer post</span><span lang="en">Read post</span></span>
           </a>
         </article>
@@ -90,7 +90,7 @@
             <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/proposito.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
             <span class="tile__meta"><span lang="es">Post · IA</span><span lang="en">Post · AI</span> · <time datetime="2026-11-08"><span lang="es">8 nov 2026</span><span lang="en">Nov 8, 2026</span></time></span>
             <span class="tile__title"><span lang="es">La IA nos dio velocidad. El diferenciador es qué hacemos con ese tiempo</span><span lang="en">AI gave us speed. What we do with that time is the difference</span></span>
-            <span class="tile__text"><span lang="es">Construir un MVP en 48 horas ya no alcanza: cómo invertir el tiempo ganado en costos, arquitectura y propósito.</span><span lang="en">Building an MVP in 48 hours is no longer enough: how to invest the time saved in cost, architecture and purpose.</span></span>
+            <span class="tile__text"><span lang="es">Un ejemplo hipotético con 500 usuarios para estimar el consumo de tokens y entender qué limita un presupuesto por usuario.</span><span lang="en">A hypothetical example with 500 users to estimate token usage and explore the limits of a per-user budget.</span></span>
             <span class="tile__more"><span lang="es">Leer post</span><span lang="en">Read post</span></span>
           </a>
         </article>

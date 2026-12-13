@@ -16,7 +16,7 @@
 
 ## Contexto
 
-NEX.IA es un ERP multiempresa para pymes peruanas. Para empezar a usarlo, cada cliente trae su año contable en archivos Excel con el formato de SUNAT. Esa primera carga es la base de todo lo demás: si entra mal, los libros que el sistema genere después también saldrán mal.
+[NEX.IA](../../../portafolio-cristh/proyecto-nexia.html) es un ERP multiempresa para pymes peruanas. Para empezar a usarlo, cada cliente trae su año contable en archivos Excel con el formato de SUNAT. Esa primera carga es la base de todo lo demás: si entra mal, los libros que el sistema genere después también saldrán mal.
 
 ## El problema
 

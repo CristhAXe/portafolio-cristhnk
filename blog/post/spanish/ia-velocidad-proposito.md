@@ -65,7 +65,7 @@ flowchart LR
 
 Un MVP generado con IA suele verse bien con **1 usuario y 20 filas en la base de datos**. El problema aparece cuando llegan **500 usuarios concurrentes** o un archivo real de producción:
 
-> **Cuenta rápida:** 500 usuarios activos × 20 peticiones/día × 3.000 tokens = **30 millones de tokens diarios** (~900 M/mes). Con caché de lecturas, tablas agregadas (como en [De 5 s a 0,1 s](../../notes/spanish/dashboards-5s.md)) y un tope de 600 tokens solo en cache miss, el consumo baja más de un 80 %.
+> **Ejemplo hipotético, no una medición.** 500 usuarios × 20 consultas diarias × 3.000 tokens por consulta suman 30 millones de tokens al día. Si la caché resuelve el 60 % sin llamar al modelo y el resto mantiene el mismo consumo medio, quedan 4.000 llamadas × 3.000 tokens = 12 millones al día. Para estimar el costo hay que separar los precios de entrada y salida y sumar el costo de la caché.
 
 1. **Costo de inferencia descontrolado:** llamar al modelo más caro en cada acción sin caché ni límites por usuario.
 2. **Consultas `N+1` o `JOIN` pesados por petición:** la app "funciona" en local y tarda 5 segundos en producción.
@@ -93,13 +93,12 @@ from decimal import Decimal
 
 @dataclass(frozen=True)
 class CostBudget:
-    max_input_tokens: int = 2_000
     max_output_tokens: int = 600
     daily_limit_usd: Decimal = Decimal("0.25")
 
 
 def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, llm):
-    # 1. Evita doble cobro y doble ejecución ante reintentos de red
+    # 1. Reutiliza el resultado si ya se guardó
     if cached := repo.get_by_idempotency_key(user_id, idempotency_key):
         return cached
 
@@ -113,7 +112,7 @@ def execute_ai_action(user_id: str, idempotency_key: str, payload: str, repo, ll
     return result
 ```
 
-Pensar en estas 20 líneas toma 10 minutos, pero separa un juguete caro de un producto que puede crecer sin quemar caja. Este mismo principio de `dry-run` + idempotencia es el que apliqué en [la carga contable de NEX.IA](../../notes/spanish/carga-contable.md).
+El límite de 600 tokens solo afecta a la salida. El ejemplo reutiliza resultados guardados, pero dos solicitudes simultáneas podrían llamar al modelo antes de guardar el primero. Consultar el gasto previo tampoco garantiza que la siguiente llamada no supere el presupuesto. Otro caso de idempotencia: [la carga contable de NEX.IA](../../notes/spanish/carga-contable.md).
 
 > **Trade-off — ¿cuándo SÍ vale la pena una app en 48 h?** Cuando el objetivo es validar demanda con 5 usuarios reales o competir en un hackathon, sabiendo de antemano que ese código es descartable. El error no es prototipar rápido: es confundir un prototipo con un sistema listo para producción.
 

@@ -66,7 +66,7 @@ Skipping these questions and jumping straight into code is the fastest way to bu
 
 The hardest challenge is building software for an industry you don’t know yet: accounting, healthcare, logistics, finance. They have their own vocabulary, legal exceptions and rules that never show up in framework tutorials.
 
-On NEX.IA (34 tables, 134 indexes and 1,143 tests), I sat down with the accountant and head accountant before touching tables or endpoints. A credit note without a source invoice or a USD exchange difference isn’t a “weird bug”—it’s daily operations. Spending **2 hours** clarifying those rules saved weeks of reworking migrations, queries and tests, and let all 5 SUNAT PLE books pass validation on the first attempt (covered in [Loading a fiscal year without half-written data](../../notes/english/carga-contable.md)).
+On NEX.IA (34 tables, 134 indexes and 1,143 tests), I sat down with the accountant and head accountant before touching tables or endpoints. A credit note without a source invoice or a USD exchange difference isn’t a “weird bug”—it’s daily operations. We spent two hours clarifying those rules with the accounting team. All five PLE ledgers passed SUNAT’s validator on the first attempt (covered in [Loading a fiscal year without half-written data](../../notes/english/carga-contable.md)).
 
 > **Trade-off — when NOT to over-specify?** Understanding the problem doesn’t mean writing a 40-page spec before coding. If you’ve spent half a day debating hypotheticals without real data, you’re in analysis paralysis: ask for 3 real examples (including a messy one), write a small typed contract, and validate with a quick prototype.
 
@@ -98,7 +98,7 @@ class ReportRequest(BaseModel):
         return self
 ```
 
-Walking through these fields with stakeholders surfaces hidden rules immediately (*“oh, for SUNAT voided invoices must still appear with zero amount”*). Catching that before coding saves weeks of rework.
+Walking through these fields with stakeholders surfaces hidden rules immediately (*“oh, for SUNAT voided invoices must still appear with zero amount”*). That lets us adjust the contract before coding.
 
 ---
 

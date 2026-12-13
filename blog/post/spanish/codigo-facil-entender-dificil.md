@@ -66,7 +66,7 @@ Saltarse estas preguntas y empezar a programar es la forma más rápida de const
 
 Lo más complicado es construir software para un rubro que no conoces: contabilidad, salud, logística, finanzas. Son mundos con vocabulario propio, excepciones legales y reglas que no aparecen en ningún tutorial de framework.
 
-En NEX.IA (34 tablas, 134 índices y 1.143 tests) me tocó sentarme con la contadora y el jefe contable antes de tocar tablas o endpoints. Una nota de crédito sin factura de origen o una diferencia de cambio en dólares no es "un bug raro": es el día a día del negocio. Invertir **2 horas** aclarando esas reglas nos ahorró semanas de rehacer migraciones, consultas y tests, y permitió que los 5 libros PLE pasaran el validador de SUNAT al primer intento (lo cuento en detalle en [Cargar un año contable sin datos a medias](../../notes/spanish/carga-contable.md)).
+En NEX.IA (34 tablas, 134 índices y 1.143 tests) me tocó sentarme con la contadora y el jefe contable antes de tocar tablas o endpoints. Una nota de crédito sin factura de origen o una diferencia de cambio en dólares no es "un bug raro": es el día a día del negocio. Aclaramos esas reglas con el equipo contable en dos horas. Los cinco libros PLE pasaron el validador de SUNAT al primer intento (lo cuento en detalle en [Cargar un año contable sin datos a medias](../../notes/spanish/carga-contable.md)).
 
 > **Trade-off — ¿cuándo NO sobre-especificar?** Entender el problema no significa escribir un documento de 40 páginas antes de programar. Si llevas más de medio día discutiendo casos hipotéticos sin datos reales, estás en parálisis por análisis: pide 3 ejemplos reales (incluyendo uno feo), escribe un contrato pequeño y valida con un prototipo rápido.
 
@@ -98,7 +98,7 @@ class ReportRequest(BaseModel):
         return self
 ```
 
-Cuando el negocio revisa esos campos, surgen enseguida las preguntas reales (*"ah, para SUNAT los anulados sí van con monto cero"*). Ese hallazgo antes de programar ahorra semanas de retrabajo.
+Cuando el negocio revisa esos campos, surgen enseguida las preguntas reales (*"ah, para SUNAT los anulados sí van con monto cero"*). Así podemos ajustar el contrato antes de programar.
 
 ---
 
