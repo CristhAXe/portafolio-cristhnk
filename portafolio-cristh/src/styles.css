@@ -205,8 +205,10 @@ a.pill:hover::after { transform: translateX(0.25rem); }
     linear-gradient(to right, #000000b3 0%, transparent 50%);
 }
 .hero__kicker, .hero__title, .hero__sub { text-shadow: 0 2px 16px #000; }
-.hero__body, .hero .ticker { position: relative; z-index: 2; }
-.hero__body { align-self: end; padding-bottom: clamp(2rem, 5vw, 4rem); }
+.hero__body, .hero__roles { position: relative; z-index: 2; }
+.hero__body { align-self: end; padding-bottom: clamp(1.25rem, 3vw, 2rem); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.hero__roles { margin: 0 calc(var(--pad) * -1); padding: 0.85rem var(--pad); border-top: 1px solid var(--line); }
 .hero__kicker { color: var(--muted); font-size: var(--fs-base); margin-bottom: 1rem; }
 @media (min-width: 1101px) { .hero__kicker { font-size: var(--fs-lg); } }
 .hero__title {
@@ -1195,7 +1197,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .hero__title { line-height: 1; letter-spacing: -0.03em; }
   .hero__sub { margin-top: 1rem; line-height: 1.4; }
   .hero__body { margin: 0; padding: 0 var(--pad) 1.25rem; }
-  .ticker { margin: 0; }
+  .hero__roles { margin: 0; }
+  .hero__actions .pill, .hero__roles .pill { max-width: 100%; white-space: normal; }
   .section-head { flex-wrap: wrap; }
   .section-head__sub { text-align: left; }
   .slider__stage { cursor: auto; }

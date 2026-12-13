@@ -22,7 +22,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%2716%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f00%27/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="" /></noscript>
     <link rel="stylesheet" href="/src/styles.css" />
     <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
     <!-- Intro: «software engineer / applied AI» escrito a pluma sobre vidrio oscuro, una vez por sesión y nunca con movimiento reducido. -->
@@ -165,7 +166,7 @@
       <!-- Hero: el video de la Tierra en dither ocupa toda la pantalla; el texto va encima. -->
       <section class="hero" id="top">
         <div class="hero__screen">
-        <video class="hero__log" src="/src/assets/hero/earth-lite.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+        <video class="hero__log" src="/src/assets/hero/earth-lite.mp4" poster="/src/assets/hero/earth-poster.webp" preload="metadata" autoplay muted loop playsinline aria-hidden="true"></video>
         <div class="hero__body">
           <p class="hero__kicker"><span lang="es">Software Engineer en Arequipa, Perú</span><span lang="en">Software Engineer in Arequipa, Peru</span></p>
           <h1 class="hero__title">
@@ -176,15 +177,13 @@
             <span lang="es">De la necesidad de negocio al sistema en producción: construyo rápido con IA y entrego cambios diseñados, probados y revisados.</span>
             <span lang="en">From business need to production system: I build fast with AI and ship changes that are designed, tested and reviewed.</span>
           </p>
+          <div class="hero__actions">
+            <a class="pill" href="#experience"><span lang="es">Ver experiencia</span><span lang="en">See experience</span></a>
+            <a class="pill" lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV en PDF</a>
+            <a class="pill" lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">Résumé (PDF)</a>
+          </div>
         </div>
-        <a class="ticker" href="#contact">
-          <span class="ticker__track">
-            <span lang="es">Abierto a roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span><span lang="en">Open to roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span>
-            <span lang="es">Abierto a roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span><span lang="en">Open to roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span>
-            <span lang="es">Abierto a roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span><span lang="en">Open to roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span>
-            <span lang="es">Abierto a roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span><span lang="en">Open to roles: Backend Engineer (Python) · Software Engineer · AI Application Engineer →</span>
-          </span>
-        </a>
+        <p class="hero__roles"><a class="pill pill--ghost" href="#contact"><span lang="es">Abierto a roles · Backend Python</span><span lang="en">Open to roles · Backend Python</span></a></p>
         </div>
       </section>
 
