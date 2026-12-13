@@ -87,6 +87,7 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
   }
 
   if (manual) {
+    const projectDeck = slider.closest('.work')
     const nextBtn = slider.querySelector('.deck__next')
     const label = () => {
       if (!nextBtn) return
@@ -113,12 +114,18 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
       const outgoing = slides[current]
       const incoming = slides[target]
       busy = true
+      if (projectDeck) slider.classList.add('is-sliding')
       peek?.remove()
       // La copia se pinta un frame antes: si nace en el mismo frame, Chrome deja la transición en currentTime 0.
       if ((target + 1) % slides.length === current) {
         peek = outgoing.cloneNode(true)
         peek.removeAttribute('id')
         peek.className = 'slide is-next'
+        // shortcut: peek sin imágenes en Proyectos, basta el tint y el overlay para el wipe inverso
+        if (projectDeck) {
+          peek.classList.add('slide--peek')
+          peek.querySelectorAll('img').forEach((img) => img.remove())
+        }
         peek.setAttribute('inert', '')
         peek.setAttribute('aria-hidden', 'true')
         outgoing.after(peek)
@@ -146,6 +153,7 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
           peek = null
           void outgoing.offsetWidth
           outgoing.classList.remove('is-parking')
+          if (projectDeck) slider.classList.remove('is-sliding')
           busy = false
           paintSlides()
           label()
