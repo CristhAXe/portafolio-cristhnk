@@ -1120,9 +1120,15 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .about__text, .about__facts, .about__cols { grid-column: 1 / -1; padding-left: 0; }
   .foot__lead, .foot__mail { grid-column: 1 / -1; }
   .foot__cols { grid-template-columns: 1fr 1fr; }
-  .bar { inset: 0.6rem var(--pad) auto; --bar-h: 2.5rem; }
-  /* Móvil: solo el nombre y "Menú"; el menú se abre a pantalla completa, como en antfood. */
-  .bar__name { padding: 0 0.9rem; font-size: var(--fs-base); }
+  .bar { top: 0.6rem; left: var(--pad); right: auto; width: calc(100vw - 2 * var(--pad)); --bar-h: 2.5rem; }
+  /* Móvil: solo el nombre y "Menú"; el menú se abre a pantalla completa, como en antfood.
+     El nombre cede ancho para que el globo de idioma no se salga en 320px. */
+  .bar__name { min-width: 0; padding: 0 0.9rem; overflow: hidden; font-size: var(--fs-base); }
+  .bar__name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 360px) {
+    .bar__name { padding: 0 0.6rem; font-size: 0.8125rem; }
+    .bar__menu { padding: 0 0.7rem; }
+  }
   .bar__menu { display: block; }
   .bar__nav { display: none; }
   .bar__name, .bar__menu, .bar__lang { position: relative; z-index: 2; }
@@ -1211,12 +1217,17 @@ a.pill:hover::after { transform: translateX(0.25rem); }
      La foto vive en la caja del grid, dentro del padding: si no se sale, los lados quedan de color plano. */
   .work .deck { --stack-x: 0; }
   .timeline { gap: 0.85rem; margin-right: 0; }
-  /* El párrafo y los logros viven en el caso: en el móvil la tarjeta es cargo, cifra y enlace. */
-  .job { gap: 0.9rem; padding: 1.15rem; }
-  .job__main { gap: 0.35rem; }
-  .job__lead, .job__highlights { display: none; }
+  /* En móvil: rol, fecha, dos logros y el botón. El párrafo de contexto no. */
+  .job { gap: 0.9rem; padding: 1.15rem; min-width: 0; }
+  .job__main { gap: 0.55rem; }
+  .job__head { flex-wrap: wrap; }
+  .job__when { white-space: normal; }
+  .job__lead { display: none; }
+  .job__highlights li:nth-child(n + 3) { display: none; }
+  .job__where, .job__highlights li { overflow-wrap: anywhere; }
   .job__side { gap: 0.85rem; }
-  .job__foot { padding-top: 0.75rem; }
+  .job__foot { min-width: 0; padding-top: 0.75rem; }
+  .job__foot .pill { max-width: 100%; white-space: normal; text-align: center; justify-content: center; }
   .work .deck .slide__bg {
     top: 0;
     left: -1.25rem;
