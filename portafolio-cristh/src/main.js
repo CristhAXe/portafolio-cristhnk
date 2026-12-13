@@ -12,6 +12,9 @@ const applyLanguage = (lang) => {
   }
   const toggle = document.getElementById('lang-toggle')
   if (toggle) toggle.setAttribute('aria-label', lang === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés')
+  const swap = document.querySelector('.foot__swap')
+  const word = swap?.querySelector(`[lang="${lang}"]`)?.textContent
+  if (swap && word) swap.setAttribute('aria-label', lang === 'en' ? `${word}, change word` : `${word}, cambiar palabra`)
 }
 applyLanguage(document.documentElement.lang === 'en' ? 'en' : 'es')
 
@@ -233,34 +236,49 @@ for (const button of filters) {
   })
 }
 
-// Footer: "Let's ___." — al hacer clic, la palabra se borra y se escribe la siguiente.
+// Footer: «Vamos a ___» / «Let's ___». La palabra visible va en el nombre accesible.
 const swap = document.querySelector('.foot__swap')
 if (swap) {
-  const words = swap.dataset.words.split(',')
+  const list = (code) => (code === 'en' ? swap.dataset.wordsEn : swap.dataset.wordsEs).split(',')
+  const active = () => (document.documentElement.lang === 'en' ? 'en' : 'es')
+  const slot = (code = active()) => swap.querySelector(`[lang="${code}"]`)
+  const label = () => {
+    const word = slot()?.textContent ?? ''
+    swap.setAttribute('aria-label', active() === 'en' ? `${word}, change word` : `${word}, cambiar palabra`)
+  }
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-  let index = 0
+  let index = Math.max(0, list(active()).indexOf(slot()?.textContent ?? ''))
   let typing = false
+  label()
   swap.addEventListener('click', async () => {
     if (typing) return
+    const code = active()
+    const words = list(code)
     index = (index + 1) % words.length
+    const other = code === 'en' ? 'es' : 'en'
+    const otherSlot = slot(other)
+    if (otherSlot) otherSlot.textContent = list(other)[index]
+    const target = slot(code)
     if (reducedMotion) {
-      swap.textContent = words[index]
+      target.textContent = words[index]
+      label()
       return
     }
     typing = true
     swap.classList.add('is-typing')
-    while (swap.textContent) {
-      swap.textContent = swap.textContent.slice(0, -1)
+    while (target.textContent) {
+      target.textContent = target.textContent.slice(0, -1)
       await wait(50)
     }
     await wait(180)
     for (const char of words[index]) {
-      swap.textContent += char
+      target.textContent += char
       await wait(80 + Math.random() * 60)
     }
     await wait(400)
     swap.classList.remove('is-typing')
     typing = false
+    label()
   })
 }
 
