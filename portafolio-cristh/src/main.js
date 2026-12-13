@@ -12,6 +12,9 @@ const applyLanguage = (lang) => {
   }
   const toggle = document.getElementById('lang-toggle')
   if (toggle) toggle.setAttribute('aria-label', lang === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés')
+  const swap = document.querySelector('.foot__swap')
+  const word = swap?.textContent
+  if (swap && word && !swap.querySelector('[lang]')) swap.setAttribute('aria-label', lang === 'en' ? `${word}, change word` : `${word}, cambiar palabra`)
 }
 applyLanguage(document.documentElement.lang === 'en' ? 'en' : 'es')
 
@@ -233,18 +236,24 @@ for (const button of filters) {
   })
 }
 
-// Footer: "Let's ___." — al hacer clic, la palabra se borra y se escribe la siguiente.
+// Footer: "Let's ___." La frase se queda en inglés; el nombre accesible lleva esa palabra.
 const swap = document.querySelector('.foot__swap')
 if (swap) {
   const words = swap.dataset.words.split(',')
+  const label = () => {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es'
+    swap.setAttribute('aria-label', lang === 'en' ? `${swap.textContent}, change word` : `${swap.textContent}, cambiar palabra`)
+  }
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-  let index = 0
+  let index = Math.max(0, words.indexOf(swap.textContent))
   let typing = false
+  label()
   swap.addEventListener('click', async () => {
     if (typing) return
     index = (index + 1) % words.length
     if (reducedMotion) {
       swap.textContent = words[index]
+      label()
       return
     }
     typing = true
@@ -261,6 +270,7 @@ if (swap) {
     await wait(400)
     swap.classList.remove('is-typing')
     typing = false
+    label()
   })
 }
 
