@@ -83,3 +83,9 @@
 - **Contexto**: cada frase estaba dos veces en el HTML y la inactiva solo se ocultaba con `display: none`. Un lector o un scraper que no aplica esa regla leía español e inglés mezclados.
 - **Decisión**: al cargar, el idioma sale de `localStorage` o, en la primera visita, de `navigator.language` (`es` → español, cualquier otro → inglés). El JS pone `hidden` en los nodos del otro idioma y actualiza `<html lang>` y la etiqueta del botón. El CSS se queda para el primer pintado y para cuando no hay JS.
 - **Alternativas descartadas**: borrar el otro idioma del HTML (el botón no podría cambiar de idioma en la misma página); una ruta `/en/` en este paso (es el arreglo de SEO, no el del toggle).
+
+## 2026-12-14 · Colores del tema en tokens y preferencias del sistema
+
+- **Contexto**: una auditoría del tema encontró unos 30 colores escritos a mano en `styles.css` (velos, superficies, el papel de las láminas), texto secundario a 3,8:1 sobre el color de Michi Teach y ninguna respuesta a `prefers-reduced-transparency`, `prefers-contrast` ni `forced-colors`.
+- **Decisión**: tokens nuevos (`--surface*`, `--scrim*`, `--solid`, `--paper`, `--fg-soft`, `--dot`, `--node`), `--accent-text` y `--focus` aparte del rojo de formas, `--on-tint-muted` (85 % de blanco) para el texto sobre el color de un proyecto, selección en rojo, scrollbar oscura y media queries para transparencia reducida (barra opaca), más contraste y colores forzados. El aspecto no cambia salvo en contraste.
+- **Alternativas descartadas**: un modo claro (contradice «solo modo oscuro»); cambiar `--accent` a `#ff3b30` en todo (el punto rojo puro es la firma del sitio).

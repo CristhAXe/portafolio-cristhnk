@@ -28,7 +28,7 @@
     <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
     <!-- Intro: «software engineer / applied AI» escrito a pluma sobre vidrio oscuro, una vez por sesión y nunca con movimiento reducido. -->
     <script>if (!location.hash && !sessionStorage.getItem('portfolio-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sessionStorage.setItem('portfolio-intro', '1'); document.documentElement.classList.add('intro-on') }</script>
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Cristhian Nunoncca Kuriaki","jobTitle":"Software Engineer","url":"https://cristhaxe.github.io/portafolio-cristhnk/","image":"https://cristhaxe.github.io/portafolio-cristhnk/compartir/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Arequipa","addressCountry":"PE"},"worksFor":{"@type":"Organization","name":"JMR Consulting"},"knowsAbout":["Python","FastAPI","PostgreSQL","RAG","AWS","Applied AI"],"sameAs":["https://github.com/CristhAXe","https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/","https://x.com/KuCristh"]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Cristhian Nunoncca Kuriaki","jobTitle":"Software Engineer","url":"https://cristhaxe.github.io/portafolio-cristhnk/","image":"https://cristhaxe.github.io/portafolio-cristhnk/compartir/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Arequipa","addressCountry":"PE"},"worksFor":{"@type":"Organization","name":"JMR Consulting"},"knowsLanguage":[{"@type":"Language","name":"Spanish","alternateName":"es"},{"@type":"Language","name":"English","alternateName":"en"}],"knowsAbout":["Python","FastAPI","PostgreSQL","RAG","AWS","Applied AI"],"sameAs":["https://github.com/CristhAXe","https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/","https://x.com/KuCristh"]}</script>
   </head>
   <body>
     <!-- Intro: el hero ya está cargado detrás; el vidrio se aclara al terminar de escribirse el cargo. Trazos de la fuente Sacramento (SIL Open Font License), convertidos a SVG: no se descarga ninguna fuente. -->
@@ -208,18 +208,33 @@
             <article class="slide is-active" id="job-nexia" style="--tint: #286955">
               <div class="job">
                 <div class="job__result">
+                  <img class="job__logo" src="/src/assets/proyectos/logos/jmr.webp" alt="" width="200" height="200" loading="lazy" decoding="async" />
                   <p><strong class="big-metric">5</strong> <span lang="es">libros electrónicos pasaron el validador de SUNAT al primer intento.</span><span lang="en">electronic ledgers passed SUNAT’s validator on the first attempt.</span></p>
-                  <p><span lang="es">1.143 tests del proyecto en verde.</span><span lang="en">All 1,143 project tests passed.</span></p>
+                  <ul class="job__stats">
+                    <li><strong><span lang="es">1.143</span><span lang="en">1,143</span></strong><span lang="es">tests del proyecto en verde</span><span lang="en">project tests passing</span></li>
+                    <li><strong>34</strong><span lang="es">tablas migradas con Alembic</span><span lang="en">tables migrated with Alembic</span></li>
+                    <li><strong>57</strong><span lang="es">PRs en 10 semanas</span><span lang="en">PRs in 10 weeks</span></li>
+                  </ul>
                 </div>
                 <div class="job__main">
                   <p class="job__head">Software Engineer (Backend) <span class="job__when"><time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time><span lang="es"> — hoy</span><span lang="en"> — present</span></span></p>
                   <h3 class="job__company">JMR Consulting Association</h3>
                   <p class="job__project">NEX.IA · <span lang="es">ERP multiempresa</span><span lang="en">Multi-company ERP</span></p>
-                  <p><span lang="es">Trabajé con el equipo contable para importar desde Excel el año contable completo de un cliente.</span><span lang="en">I worked with the accounting team to import a client’s full fiscal year from Excel.</span></p>
-                  <p><span lang="es">Implementé una carga transaccional e idempotente: se guarda todo o nada y los reintentos no duplican asientos.</span><span lang="en">I made the import transactional and idempotent: it saves all entries or none, and retries don’t create duplicates.</span></p>
-                  <div class="job__stack">
-                    <p class="job__label">Stack</p>
-                    <p>Python · FastAPI · PostgreSQL · SQLAlchemy 2 · Alembic · Pytest</p>
+                  <p class="job__about"><span lang="es">Un ERP para pymes peruanas: cada cliente llega con su contabilidad en Excel y necesita reportes que cumplan la normativa de SUNAT, sin errores.</span><span lang="en">An ERP for Peruvian small businesses: each client arrives with their accounting in Excel and needs reports that comply with SUNAT rules, without errors.</span></p>
+                  <div class="job__skills">
+                      <p class="job__label"><span lang="es">Cómo trabajé</span><span lang="en">How I worked</span></p>
+                      <ul class="job__chips"><li><span lang="es">Requisitos con el equipo contable</span><span lang="en">Requirements with the accounting team</span></li><li><span lang="es">Normativa SUNAT → funcionalidades</span><span lang="en">Tax rules → features</span></li><li><span lang="es">Casos borde con tests</span><span lang="en">Edge cases with tests</span></li><li><span lang="es">Desarrollo con agentes (Claude, Cursor)</span><span lang="en">Agentic development (Claude, Cursor)</span></li><li><span lang="es">Gobernanza de IA</span><span lang="en">AI governance</span></li></ul>
+                    </div>
+                  <ul class="job__highlights">
+                    <li><span lang="es"><strong>Carga idempotente.</strong> Importé con el equipo contable el año completo de un cliente desde Excel: se guarda todo o nada y los reintentos no duplican asientos.</span><span lang="en"><strong>Idempotent import.</strong> With the accounting team, I imported a client’s full fiscal year from Excel: it saves all entries or none, and retries don’t create duplicates.</span></li>
+                    <li><span lang="es"><strong>Libros PLE de SUNAT.</strong> Formatos 5.1, 5.3, 6.1, 8.1 y 14.1, construidos junto a la contadora y el jefe contable.</span><span lang="en"><strong>SUNAT PLE books.</strong> Formats 5.1, 5.3, 6.1, 8.1 and 14.1, built with the accountant and the head accountant.</span></li>
+                    <li><span lang="es"><strong>Calidad.</strong> Endurecí el login y revisé 455 consultas para corregir errores 500 y fallos silenciosos.</span><span lang="en"><strong>Quality.</strong> I hardened the login and reviewed 455 queries to fix 500 errors and silent failures.</span></li>
+                  </ul>
+                  <div class="job__facts">
+                    <div class="job__stack">
+                      <p class="job__label">Stack</p>
+                      <p>Python · FastAPI · PostgreSQL · SQLAlchemy 2 · Alembic · Pytest</p>
+                    </div>
                   </div>
                   <a class="pill" href="proyecto-nexia.html"><span lang="es">Ver caso de NEX.IA</span><span lang="en">View the NEX.IA case</span></a>
                 </div>
@@ -229,18 +244,33 @@
             <article class="slide is-next" id="job-neuro" style="--tint: #0f6fa8">
               <div class="job">
                 <div class="job__result">
+                  <img class="job__logo" src="/src/assets/proyectos/logos/ruiz.webp" alt="" width="200" height="200" loading="lazy" decoding="async" />
                   <p><strong class="big-metric">−98%</strong> <span lang="es">en el tiempo de carga del dashboard.</span><span lang="en">in dashboard load time.</span></p>
-                  <p><span lang="es">De 5&nbsp;s a 0,1&nbsp;s.</span><span lang="en">From 5&nbsp;s to 0.1&nbsp;s.</span></p>
+                  <ul class="job__stats">
+                    <li><strong><span lang="es">5&nbsp;s → 0,1&nbsp;s</span><span lang="en">5&nbsp;s → 0.1&nbsp;s</span></strong><span lang="es">por petición</span><span lang="en">per request</span></li>
+                    <li><strong>3</strong><span lang="es">plataformas con los mismos datos</span><span lang="en">platforms with the same data</span></li>
+                    <li><strong>7</strong><span lang="es">meses en producción</span><span lang="en">months in production</span></li>
+                  </ul>
                 </div>
                 <div class="job__main">
                   <p class="job__head">Software Developer Intern <span class="job__when"><time datetime="2026-03"><span lang="es">mar</span><span lang="en">Mar</span></time> — <time datetime="2026-09"><span lang="es">sep 2026</span><span lang="en">Sep 2026</span></time></span></p>
                   <h3 class="job__company">Ruiz Santamaría &amp; Asociados</h3>
                   <p class="job__project">Functional Neuro Lab · <span lang="es">Estrés laboral</span><span lang="en">Workplace stress</span></p>
-                  <p><span lang="es">Pasé el cálculo de métricas a un ETL nocturno para que el dashboard no las recalculara en cada consulta.</span><span lang="en">I moved metric calculations to a nightly ETL job so the dashboard wouldn’t recalculate them on every request.</span></p>
-                  <p><span lang="es">Integré el dashboard con las APIs REST de producción para mostrar los mismos datos en web, iOS y Android.</span><span lang="en">I connected the dashboard to production REST APIs so web, iOS and Android showed the same data.</span></p>
-                  <div class="job__stack">
-                    <p class="job__label">Stack</p>
-                    <p>Python · FastAPI · PostgreSQL · ETL · AWS S3 · React</p>
+                  <p class="job__about"><span lang="es">Una plataforma en producción para analizar el estrés laboral: registra cómo se sienten las personas y sus rutinas de relajación, y muestra métricas diarias y semanales.</span><span lang="en">A production platform for workplace-stress analysis: it records how people feel and their relaxation routines, and shows daily and weekly metrics.</span></p>
+                  <div class="job__skills">
+                      <p class="job__label"><span lang="es">Cómo trabajé</span><span lang="en">How I worked</span></p>
+                      <ul class="job__chips"><li><span lang="es">Lógica de negocio en producción</span><span lang="en">Business logic in production</span></li><li><span lang="es">Optimización de rendimiento</span><span lang="en">Performance optimization</span></li><li><span lang="es">Diseño de agregaciones (ETL)</span><span lang="en">Aggregation design (ETL)</span></li><li><span lang="es">Integración web y móvil</span><span lang="en">Web & mobile integration</span></li></ul>
+                    </div>
+                  <ul class="job__highlights">
+                    <li><span lang="es"><strong>ETL nocturno.</strong> Pasé el cálculo de métricas a tablas de agregación diaria y semanal: el dashboard ya no las recalcula en cada consulta.</span><span lang="en"><strong>Nightly ETL.</strong> I moved metric calculations into daily and weekly aggregation tables, so the dashboard no longer recalculates them on every request.</span></li>
+                    <li><span lang="es"><strong>APIs REST de producción.</strong> Integré el dashboard para mostrar los mismos datos en web, iOS y Android.</span><span lang="en"><strong>Production REST APIs.</strong> I connected the dashboard so web, iOS and Android showed the same data.</span></li>
+                    <li><span lang="es"><strong>Amazon S3.</strong> Organicé y publiqué los recursos de la aplicación y configuré el acceso desde los servicios.</span><span lang="en"><strong>Amazon S3.</strong> I organized and published the app’s assets and configured access for its services.</span></li>
+                  </ul>
+                  <div class="job__facts">
+                    <div class="job__stack">
+                      <p class="job__label">Stack</p>
+                      <p>Python · FastAPI · PostgreSQL · ETL · AWS S3 · React</p>
+                    </div>
                   </div>
                   <a class="pill" href="proyecto-neuro-lab.html"><span lang="es">Ver caso de Functional Neuro Lab</span><span lang="en">View the Functional Neuro Lab case</span></a>
                 </div>
@@ -361,23 +391,34 @@
               <span lang="es">Hoy pienso en quien va a tocar el código después de mí. Escribo pruebas, reviso los cambios con el equipo y mido si resolvimos el problema.</span>
               <span lang="en">Today I think about the next person who’ll work on the code. I write tests, review changes with the team and measure whether we solved the problem.</span>
             </p>
+            <p>
+              <span lang="es">Y escucho antes de construir: en NEX.IA me siento con la contadora y el jefe contable para entender qué necesitan, y lo convierto en requisitos, código y tests.</span><span lang="en">And I listen before I build: at NEX.IA I sit down with the accountant and the head accountant to understand what they need, then turn it into requirements, code and tests.</span>
+            </p>
+            <dl class="about__facts">
+              <div><dt><span lang="es">Base</span><span lang="en">Based in</span></dt><dd>Arequipa, <span lang="es">Perú</span><span lang="en">Peru</span> · UTC−5</dd></div>
+              <div><dt><span lang="es">Modalidad</span><span lang="en">Work mode</span></dt><dd><span lang="es">Remoto / Híbrido</span><span lang="en">Remote / Hybrid</span></dd></div>
+              <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español nativo · Inglés B1</span><span lang="en">Spanish (native) · English B1</span></dd></div>
+              <div><dt><span lang="es">Formación</span><span lang="en">Education</span></dt><dd><span lang="es">Carrera técnica · egreso dic 2026</span><span lang="en">Technical degree · graduating Dec 2026</span></dd></div>
+            </dl>
           </div>
           <div class="about__cols">
-            <div class="rows rows--work" data-reveal>
-              <p class="rows__title"><span lang="es">Hackathons en equipo</span><span lang="en">Team hackathons</span></p>
-              <a href="proyecto-michi-teach.html"><span>Michi Teach<em>The Next Craft Hackathon</em></span><small><span lang="es">1.º en Perú · 2.º en LATAM</span><span lang="en">1st in Peru · 2nd in LATAM</span></small></a>
-              <a href="proyecto-incloudy.html"><span>incloudy<em>Realtime Hackathon 2026</em></span><small><span lang="es">Ver proyecto</span><span lang="en">View project</span></small></a>
+            <div class="rows rows--principles" data-reveal>
+              <p class="rows__title"><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></p>
+              <p><span><span lang="es">Preguntar antes de asumir</span><span lang="en">Ask before assuming</span><em><span lang="es">Antes de modelar los datos de NEX.IA, las preguntas fueron al equipo contable.</span><span lang="en">Before modeling NEX.IA’s data, the questions went to the accounting team.</span></em></span><small>docs:</small></p>
+              <p><span><span lang="es">Escuchar primero, construir después</span><span lang="en">Listen first, build later</span><em><span lang="es">Los requisitos salen del negocio, no del editor.</span><span lang="en">Requirements come from the business, not the editor.</span></em></span><small>feat:</small></p>
+              <p><span><span lang="es">Dejar cada puesto mejor de como lo encontré</span><span lang="en">Leave every station better than I found it</span><em><span lang="es">Tests y revisión para quien toque el código después.</span><span lang="en">Tests and reviews for whoever touches the code next.</span></em></span><small>refactor:</small></p>
+              <p><span><span lang="es">Constancia > talento</span><span lang="en">Consistency > talent</span><em><span lang="es">1 % mejor cada día.</span><span lang="en">1% better every day.</span></em></span><small>merge:</small></p>
             </div>
             <div class="rows" data-reveal>
               <p class="rows__title"><span lang="es">Educación</span><span lang="en">Education</span></p>
-              <p><span>ISAM — Instituto Superior Antúnez de Mayolo<em><span lang="es">Desarrollo de Sistemas de Información · en curso</span><span lang="en">Information Systems Development · in progress</span></em></span><small>2024 — 2026</small></p>
+              <p><span>ISAM — Instituto Superior Antúnez de Mayolo<em><span lang="es">Carrera técnica en Desarrollo de Sistemas de Información · egreso dic 2026</span><span lang="en">Technical degree in Information Systems Development · graduating Dec 2026</span></em></span><small>2024 — 2026</small></p>
               <p><span>Crea+ · Volvo<em><span lang="es">Talento en movimiento: liderazgo, habilidades blandas, inserción laboral y mejora continua</span><span lang="en">Talento en movimiento: leadership, soft skills, job placement and continuous improvement</span></em></span><small><span lang="es">Becario</span><span lang="en">Fellow</span></small></p>
             </div>
             <div class="rows" data-reveal>
               <p class="rows__title"><span lang="es">Cursos</span><span lang="en">Courses</span></p>
-              <p><span>OPIT<em>Summer Tech Bootcamp · AI, Cloud &amp; Cybersecurity</em></span><small>2026</small></p>
-              <p><span>Anthropic<em>Claude Code in Action</em></span><small><span lang="es">Curso</span><span lang="en">Course</span></small></p>
-              <p><span>Microsoft<em>AI Skills Fest</em></span><small>2026</small></p>
+              <p><span>OPIT<em>Summer Tech Bootcamp · AI, Cloud &amp; Cybersecurity</em></span><small><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></small></p>
+              <p><span>Anthropic<em>Claude Code in Action</em></span><small><span lang="es">jun 2026</span><span lang="en">Jun 2026</span></small></p>
+              <p><span>Microsoft<em>AI Skills Fest</em></span><small><span lang="es">jun 2026</span><span lang="en">Jun 2026</span></small></p>
             </div>
           </div>
         </div>
