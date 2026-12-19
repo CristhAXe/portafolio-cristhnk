@@ -361,14 +361,12 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   mask-image: radial-gradient(circle at 15% 15%, transparent 0, #0006 22%, #000 55%);
 }
 /* Michi e incloudy: el tint ya va en *-card.webp. */
-#slide-1 .slide__bg,
-#slide-2 .slide__bg { opacity: 1; mask-image: none; }
-#slide-2 .slide__bg { object-position: center; }
-.work .deck.is-sliding .slide.is-active .slide__link { box-shadow: none; }
-.work .deck .slide--peek .slide__visual::after { display: none; }
+.slide--michi .slide__bg,
+.slide--incloudy .slide__bg { opacity: 1; mask-image: none; }
+.slide--incloudy .slide__bg { object-position: center; }
 /* Oscuro solo en logo/frase (arriba) y cifra/pie (abajo); el centro deja ver la foto. */
-#slide-1 .slide__visual::after,
-#slide-2 .slide__visual::after {
+.slide--michi .slide__visual::after,
+.slide--incloudy .slide__visual::after {
   z-index: 0;
   inset: 0;
   height: auto;
@@ -377,7 +375,7 @@ a.pill:hover::after { transform: translateX(0.25rem); }
     linear-gradient(to bottom, color-mix(in srgb, var(--tint) 42%, #000) 0%, transparent 32%),
     linear-gradient(to top, color-mix(in srgb, var(--tint) 55%, #000) 0%, color-mix(in srgb, var(--tint) 28%, #000) 36%, transparent 58%);
 }
-#slide-2 .slide__visual::after {
+.slide--incloudy .slide__visual::after {
   background:
     linear-gradient(to bottom, color-mix(in srgb, var(--tint) 38%, var(--charcoal)) 0%, transparent 32%),
     linear-gradient(to top, color-mix(in srgb, var(--tint) 28%, var(--charcoal)) 0%, var(--charcoal) 22%, transparent 58%);
@@ -574,36 +572,76 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .slider__toggle::before { content: ''; width: 1.35rem; height: 1.7rem; border-inline: 0.42rem solid currentColor; }
 .slider__toggle[aria-pressed='true']::before { width: 1.2rem; height: 1.7rem; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
-/* ---------- Proyectos: carrusel grande ---------- */
-/* La captura cubre las tres filas. El pie reserva lo que mide el texto en cada idioma. */
-.work .slide__link { grid-template-rows: auto 1fr auto; height: 100%; min-height: 90svh; gap: 1.25rem; border-radius: 0.5rem; overflow: hidden; }
-.work .slide__visual.slide__visual--logo { grid-area: 1 / 1 / -1; grid-template-rows: subgrid; height: auto; border-radius: 0; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem) 0; }
-.work .slide__visual > .slide__bg { z-index: 0; }
+/* ---------- Proyectos: carrusel infinito deslizable (2 en PC, 1 en móvil) ---------- */
+.work { overflow-x: clip; }
+.work .section-head { align-items: center; margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem); }
+.work__carousel {
+  --work-gap: clamp(1rem, 1.8vw, 1.5rem);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.work__carousel.is-dragging { cursor: grabbing; }
+.work__next {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: 0.85rem;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--surface-strong);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+.work__next svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.work__next:hover,
+.work__next:focus-visible { background: var(--fg); color: var(--bg); transform: translateX(0.15rem); }
+.work__track {
+  display: flex;
+  gap: var(--work-gap);
+  will-change: transform;
+}
+.work__card {
+  flex: 0 0 calc((100% - var(--work-gap)) / 2);
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+/* La captura cubre las tres filas. Sin indicadores abajo, el pie respira con su padding natural. */
+.work .slide__link { grid-template-rows: auto 1fr auto; height: 100%; min-height: clamp(32rem, 70svh, 44rem); gap: 1.25rem; border-radius: 0.5rem; overflow: hidden; }
+.work .slide__visual.slide__visual--logo { grid-area: 1 / 1 / -1; grid-template-rows: subgrid; height: auto; border-radius: 0; padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.5vw, 2.25rem) 0; grid-template-columns: 1fr; }
+.work .slide__visual > .slide__bg { grid-area: auto; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .work .slide__visual > :not(.slide__bg) { z-index: 2; }
-.work .slide__caption { grid-area: 3 / 1; }
+.work .slide__visual > .company-note { max-width: 22rem; }
+.work .slide__visual > .big-metric { align-self: end; }
+.work .big-metric--side { font-size: clamp(3.25rem, 6vw, 6.5rem); gap: clamp(0.65rem, 1.2vw, 1.1rem); }
+.work .big-metric--side small { font-size: var(--fs-md); line-height: 1.25; }
+.work .slide__caption { grid-area: 3 / 1; z-index: 2; align-self: end; align-items: end; padding: 0 clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.5vw, 2.25rem); font-size: var(--fs-md); }
 .work .slide__tags, .work .slide__client span, .work .slide__period, .work .big-metric--side small { color: var(--on-tint-muted); }
-/* Texto: encima del visual y por arriba de las barras de progreso. */
-.work .slide__caption { z-index: 2; align-self: end; align-items: end; padding: 0 clamp(1.5rem, 4vw, 3.5rem) calc(clamp(1rem, 3vw, 2.5rem) + 3.15rem); font-size: var(--fs-md); }
-.work .slide__tags { margin-bottom: 0.5rem; font-size: var(--fs-lg); }
-.work .slide__client { grid-column: 1 / -1; font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; }
-.work .slide__client span { font-size: var(--fs-lg); letter-spacing: -0.02em; }
-.work .slide__title { grid-column: 1 / 8; margin-top: 0.75rem; font-size: var(--fs-lg); line-height: 1.15; letter-spacing: -0.02em; }
-.work .slide__period { font-size: var(--fs-md); }
+.work .slide__tags { margin-bottom: 0.35rem; font-size: var(--fs-base); }
+.work .slide__client { grid-column: 1 / -1; font-size: clamp(2.1rem, 3.6vw, 3.5rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; }
+.work .slide__client span { font-size: var(--fs-md); letter-spacing: -0.02em; }
+.work .slide__title { grid-column: 1 / -1; margin-top: 0.5rem; font-size: var(--fs-md); line-height: 1.2; letter-spacing: -0.015em; }
+.work .slide__period { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line-soft); text-align: left; font-size: var(--fs-base); }
 .work .slide__period small { font-size: var(--fs-base); }
-.work .slide__kind { font-size: var(--fs-md); }
-.work .kind-icon { width: 1.4rem; height: 1.4rem; }
-.work .slide__period { grid-column: 9 / -1; }
-/* Barras y pausa: al pie de la tarjeta. En Proyectos cada tramo lleva su número.
-   La pausa se centra en la barra (el número cuelga debajo y no cuenta para el eje). */
-.work .slider { --bar-h: 0.65rem; --enum-gap: 0.55rem; }
-.work .slider__pages, .work .slider__toggle { top: auto; bottom: 1.1rem; }
-.work .slider__pages { counter-reset: slide; align-items: start; gap: 0.65rem; }
-.work .page { counter-increment: slide; display: grid; justify-items: stretch; gap: var(--enum-gap); padding: 0; text-align: left; }
-.work .page::after { content: counter(slide, decimal-leading-zero); justify-self: start; color: var(--muted); font-size: var(--fs-md); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
-.work .page.is-active::after { color: var(--fg); }
-.work .page__bar { height: var(--bar-h); border-radius: 999px; background: var(--surface-hover); }
-.work .page.is-done .page__bar::after { background: #ffffff66; }
-.work .slider__toggle { bottom: calc(1.1rem + var(--fs-md) + var(--enum-gap) + (var(--bar-h) - var(--pause-h)) / 2); }
+.work .slide__kind { font-size: var(--fs-base); }
+.work .kind-icon { width: 1.25rem; height: 1.25rem; }
+.work .slide.is-active .slide__visual > :not(.slide__bg) { animation: none; }
+.work .slide.is-active .slide__visual > .company { animation: none; }
 
 /* Mazo: la siguiente asoma solo por la derecha. Al pasar, entra de derecha a izquierda y la anterior queda atrás. */
 .work .deck { --stack-x: 1.35rem; }
@@ -1250,10 +1288,12 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .slider__stage { cursor: auto; }
   .cursor-pill { display: none; }
   .slider { --visual-h: 25rem; }
-  /* Proyectos en móvil: tarjeta alta con el texto encima; el nombre a 40 px como mínimo. */
-  .work .slide__link { min-height: 34rem; gap: 1rem; }
+  /* Proyectos en móvil: 1 proyecto por slide, deslizable e infinito. */
+  .work__card { flex: 0 0 100%; }
+  .work__next { top: 34%; right: 0.55rem; translate: none; }
+  .work .slide__link { min-height: 32rem; gap: 1rem; }
   .work .slide__visual.slide__visual--logo { padding: 1.25rem 1.25rem 0; }
-  .work .slide__caption { padding: 0 1.25rem 4.5rem; }
+  .work .slide__caption { padding: 0 1.25rem 1.5rem; }
   .work .slide__title, .work .slide__period { grid-column: 1 / -1; }
   .work .slide__title { font-size: var(--fs-md); line-height: 1.25; }
   .work .slide__period, .work .slide__kind { font-size: var(--fs-base); }
@@ -1262,27 +1302,21 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .work .big-metric--side { flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 3.25rem; }
   .work .big-metric--side small { font-size: var(--fs-base); line-height: 1.3; }
   .work .big-metric--side small span { color: var(--fg); }
-  /* Sin el hueco de la carta de atrás: en el móvil se veía como una franja de color.
-     La foto vive en la caja del grid, dentro del padding: si no se sale, los lados quedan de color plano. */
-  .work .deck { --stack-x: 0; }
-  .work .deck .slide__bg {
-    top: 0;
-    left: -1.25rem;
-    width: calc(100% + 2.5rem);
-    max-width: none;
+  .work .slide__bg {
+    inset: 0;
+    width: 100%;
     height: 100%;
+    max-width: none;
     mask-image: none;
   }
-  /* Michi: el lienzo crema de la izquierda, multiplicado, se veía como una franja verde. El encuadre se corre al texto. */
-  .work .deck #slide-1 .slide__bg { object-position: 97% top; }
-  .work .deck .slider__pages { left: 1.25rem; right: auto; width: calc(100% - 2.5rem); }
+  .work .slide--michi .slide__bg { object-position: 97% top; }
   .deck .deck__next { top: 34%; right: 0.55rem; }
   .slide__visual { grid-template-columns: 1fr; align-content: center; row-gap: 1.5rem; padding-bottom: 4rem; }
   .big-metric:not(.big-metric--side) small { display: inline; margin-left: 0.35rem; }
   .mflow { margin-bottom: 0.5rem; }
   .slide__visual--logo { grid-template-rows: none; }
   .slide__visual:has(.company-note) { grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; }
-  .slide__visual:has(.company-note) > :not(.company, .company-note) { grid-column: 1 / -1; }
+  .slide__visual:has(.company-note) > :not(.company, .company-note, .slide__bg) { grid-column: 1 / -1; }
   .slide__visual > .company-note { grid-column: 2; margin: 0; font-size: var(--fs-base); line-height: 1.3; }
   .slide__visual.slide__visual--michi { grid-template-columns: auto minmax(0, 1fr) auto; }
   .slide__visual.slide__visual--michi > .company-note { grid-column: 2 / -1; }
@@ -1311,6 +1345,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   html { scroll-behavior: auto; }
   .ticker__track { animation: none; }
   .logos { overflow-x: auto; mask-image: none; }
+  .work__carousel { overflow-x: auto; cursor: auto; scroll-snap-type: x mandatory; }
+  .work__card { scroll-snap-align: start; }
 }
 
 /* ---------- Preferencias del sistema y detalles del tema ---------- */
@@ -1320,6 +1356,11 @@ html { scrollbar-color: #333 var(--bg); }
 /* Sin transparencias: barra, menú y vidrios opacos (además, no se lee el contenido a través de la barra). */
 @media (prefers-reduced-transparency: reduce) {
   .bar__name, .bar__nav, .bar__lang, .bar__menu, .work .deck .deck__next, .intro {
+    background: var(--solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .work__next:not(:hover):not(:focus-visible) {
     background: var(--solid);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
