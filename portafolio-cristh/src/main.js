@@ -259,6 +259,7 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
 if (!reducedMotion) {
   for (const row of document.querySelectorAll('[data-marquee]')) {
     const track = row.querySelector('.logos__track')
+    if (!track) continue
     for (const item of [...track.children]) {
       const copy = item.cloneNode(true)
       // Sin `inert`: un elemento inert ignora el mouse y la copia no animaría al pasar por encima.
@@ -269,6 +270,148 @@ if (!reducedMotion) {
     }
     row.classList.add('is-running')
   }
+}
+
+// Proyectos: carrusel infinito manual (2 por vista en PC, 1 en móvil), con flecha y arrastre.
+const workCarousel = document.querySelector('[data-work-carousel]')
+if (workCarousel) {
+  const track = workCarousel.querySelector('.work__track')
+  const nextBtn = workCarousel.querySelector('.work__next')
+  const originals = [...track.children]
+  for (const item of originals) {
+    const copy = item.cloneNode(true)
+    copy.removeAttribute('id')
+    copy.setAttribute('aria-hidden', 'true')
+    copy.querySelectorAll('a').forEach((link) => { link.tabIndex = -1 })
+    track.append(copy)
+  }
+
+  const labelNext = () => {
+    if (!nextBtn) return
+    nextBtn.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Next project' : 'Siguiente proyecto')
+  }
+  labelNext()
+  document.getElementById('lang-toggle')?.addEventListener('click', labelNext)
+
+  let loopWidth = 0
+  let stepWidth = 0
+  let offset = 0
+  let animFrame = 0
+  let pointerId = null
+  let dragging = false
+  let dragged = false
+  let startX = 0
+  let startY = 0
+  let startOffset = 0
+
+  const measure = () => {
+    const first = track.children[0]
+    const second = track.children[1]
+    const firstClone = track.children[originals.length]
+    if (!first || !firstClone) return
+    loopWidth = firstClone.offsetLeft - first.offsetLeft
+    stepWidth = second ? second.offsetLeft - first.offsetLeft : loopWidth
+  }
+  const wrap = (value) => (loopWidth > 0 ? ((value % loopWidth) + loopWidth) % loopWidth : 0)
+  const render = () => { track.style.transform = `translate3d(${-offset}px, 0, 0)` }
+
+  const stopAnim = () => {
+    if (animFrame) cancelAnimationFrame(animFrame)
+    animFrame = 0
+  }
+
+  const animateBy = (delta) => {
+    if (!loopWidth || !delta) return
+    stopAnim()
+    if (reducedMotion) {
+      offset = wrap(offset + delta)
+      render()
+      return
+    }
+    const from = offset
+    const duration = 480
+    const start = performance.now()
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration)
+      const eased = 1 - (1 - t) ** 3
+      offset = wrap(from + delta * eased)
+      render()
+      if (t < 1) animFrame = requestAnimationFrame(step)
+      else animFrame = 0
+    }
+    animFrame = requestAnimationFrame(step)
+  }
+
+  measure()
+  new ResizeObserver(() => {
+    const index = stepWidth > 0 ? Math.round(offset / stepWidth) : 0
+    measure()
+    offset = wrap(index * stepWidth)
+    render()
+  }).observe(workCarousel)
+
+  nextBtn?.addEventListener('click', () => {
+    if (!stepWidth) return
+    const currentIndex = Math.round(offset / stepWidth)
+    const target = (currentIndex + 1) * stepWidth
+    animateBy(target - offset)
+  })
+
+  workCarousel.addEventListener('dragstart', (event) => event.preventDefault())
+
+  workCarousel.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return
+    stopAnim()
+    pointerId = event.pointerId
+    dragging = false
+    dragged = false
+    startX = event.clientX
+    startY = event.clientY
+    startOffset = offset
+  })
+
+  workCarousel.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== pointerId) return
+    const dx = event.clientX - startX
+    const dy = event.clientY - startY
+    if (!dragging) {
+      if (Math.abs(dx) < 6) return
+      if (Math.abs(dy) > Math.abs(dx)) { pointerId = null; return }
+      dragging = true
+      dragged = true
+      workCarousel.classList.add('is-dragging')
+      workCarousel.setPointerCapture(event.pointerId)
+    }
+    offset = wrap(startOffset - dx)
+    render()
+  })
+
+  const release = (event) => {
+    if (event.pointerId !== pointerId) return
+    const dx = event.clientX - startX
+    pointerId = null
+    if (!dragging) return
+    dragging = false
+    workCarousel.classList.remove('is-dragging')
+    if (!stepWidth) return
+    const baseIndex = Math.round(startOffset / stepWidth)
+    const threshold = Math.min(80, stepWidth * 0.2)
+    const shift = Math.abs(dx) >= threshold ? (dx < 0 ? 1 : -1) : 0
+    const rawTarget = (baseIndex + shift) * stepWidth
+    let delta = (rawTarget - offset) % loopWidth
+    if (delta > loopWidth / 2) delta -= loopWidth
+    if (delta < -loopWidth / 2) delta += loopWidth
+    animateBy(delta)
+  }
+  workCarousel.addEventListener('pointerup', release)
+  workCarousel.addEventListener('pointercancel', release)
+
+  // Arrastrar no debe disparar el clic del enlace de la tarjeta.
+  workCarousel.addEventListener('click', (event) => {
+    if (!dragged) return
+    dragged = false
+    event.preventDefault()
+  }, true)
 }
 
 
