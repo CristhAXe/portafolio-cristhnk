@@ -280,23 +280,17 @@
         </div>
       </section>
 
-      <!-- Proyectos: mazo manual (máx. 4). El de delante está armado; el siguiente asoma y se abre con clic. -->
+      <!-- Proyectos: carrusel continuo de 2 tarjetas a la vez; al agregar más, se suman solas al recorrido. -->
       <section class="work" id="work" aria-label="Proyectos / Projects">
         <div class="section-head">
           <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
           <a class="pill" href="proyectos.html"><span lang="es">Ver todos los proyectos</span><span lang="en">View all projects</span></a>
         </div>
 
-        <div class="slider deck" aria-roledescription="carrusel">
-          <div class="slider__stage">
-            <span class="cursor-pill" aria-hidden="true"><span lang="es">Ver proyecto</span><span lang="en">View project</span></span>
-            <div class="slider__pages" role="tablist" aria-label="Proyectos / Projects">
-              <button class="page is-active" type="button" role="tab" aria-selected="true" aria-controls="slide-1" aria-label="01 · Michi Teach"><span class="page__bar"></span></button>
-              <button class="page" type="button" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="02 · incloudy"><span class="page__bar"></span></button>
-            </div>
-            <button class="deck__next" type="button" aria-label="Siguiente proyecto, 02 · incloudy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
-
-            <article class="slide is-active" id="slide-1" style="--tint: #6f7f6c">
+        <div class="work__carousel" data-work-carousel aria-roledescription="carrusel">
+          <button class="work__next" type="button" aria-label="Siguiente proyecto"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+          <div class="work__track">
+            <article class="slide work__card slide--michi is-active" style="--tint: #6f7f6c">
               <a class="slide__link" href="proyecto-michi-teach.html">
                 <div class="slide__visual slide__visual--logo" style="--tint: #6f7f6c" aria-hidden="true">
                   <img class="slide__bg" src="/src/assets/proyectos/capturas/michi-teach-web-card.webp" alt="" width="1400" height="1470" decoding="async" />
@@ -313,7 +307,7 @@
               </a>
             </article>
 
-            <article class="slide is-next" id="slide-2" style="--tint: #f74d03">
+            <article class="slide work__card slide--incloudy is-active" style="--tint: #f74d03">
               <a class="slide__link" href="proyecto-incloudy.html">
                 <div class="slide__visual slide__visual--logo slide__visual--incloudy" style="--tint: #f74d03" aria-hidden="true">
                   <img class="slide__bg" src="/src/assets/proyectos/capturas/incloudy-card.webp" alt="" width="1200" height="614" decoding="async" />
@@ -330,9 +324,7 @@
               </a>
             </article>
           </div>
-
         </div>
-
       </section>
 
       <!-- Sobre mí: dos columnas de texto y listas con filas separadas por línea. -->
