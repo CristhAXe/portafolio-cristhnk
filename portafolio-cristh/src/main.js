@@ -3,9 +3,11 @@ const whenVisible = (el, onChange, threshold = 0) =>
   new IntersectionObserver(([entry]) => onChange(entry.isIntersecting && entry.intersectionRatio >= threshold), { threshold }).observe(el)
 
 // Idioma: el texto inactivo lleva `hidden`, así un lector o un scraper no lo lee.
-const applyLanguage = (lang) => {
+const applyLanguage = (lang, persist = false) => {
   document.documentElement.lang = lang
-  try { localStorage.setItem('portfolio-language', lang) } catch { /* modo privado: vale el lang de esta carga */ }
+  if (persist) {
+    try { localStorage.setItem('portfolio-language', lang) } catch { /* modo privado: vale el lang de esta carga */ }
+  }
   for (const el of document.querySelectorAll('[lang="es"], [lang="en"]')) {
     if (el === document.documentElement) continue
     el.hidden = el.lang !== lang
@@ -16,7 +18,7 @@ const applyLanguage = (lang) => {
   const word = swap?.textContent
   if (swap && word && !swap.querySelector('[lang]')) swap.setAttribute('aria-label', lang === 'en' ? `${word}, change word` : `${word}, cambiar palabra`)
 }
-applyLanguage(document.documentElement.lang === 'en' ? 'en' : 'es')
+applyLanguage(document.documentElement.lang === 'es' ? 'es' : 'en')
 
 const heroFilm = document.querySelector('.hero__log')
 if (heroFilm instanceof HTMLVideoElement) {
@@ -25,7 +27,7 @@ if (heroFilm instanceof HTMLVideoElement) {
   else whenVisible(document.querySelector('.hero'), (visible) => { if (visible) play(); else heroFilm.pause() })
 }
 document.getElementById('lang-toggle').addEventListener('click', () => {
-  applyLanguage(document.documentElement.lang === 'en' ? 'es' : 'en')
+  applyLanguage(document.documentElement.lang === 'en' ? 'es' : 'en', true)
 })
 
 // Menú móvil: se abre a pantalla completa y se cierra al elegir una opción o con Escape.
@@ -46,7 +48,7 @@ document.addEventListener('keydown', (event) => {
   menuButton.focus()
 })
 
-// Scrollspy en la home: resalta la sección visible en la barra superior.
+// Scrollspy en la home: resalta la sección visible en la barra superior (incluyendo Contacto al llegar al pie).
 const navLinks = [...bar.querySelectorAll('.bar__nav a[href^="#"]')]
 if (navLinks.length) {
   const sections = navLinks
@@ -55,9 +57,16 @@ if (navLinks.length) {
   if (sections.length) {
     const visible = new Set()
     const syncNav = () => {
-      let active = null
-      for (const [link, section] of sections) {
-        if (visible.has(section)) { active = link; break }
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 48
+      let active = atBottom ? sections[sections.length - 1][0] : null
+      if (!active) {
+        let bestDist = Infinity
+        const readingLine = innerHeight * 0.3
+        for (const [link, section] of sections) {
+          if (!visible.has(section)) continue
+          const dist = Math.abs(section.getBoundingClientRect().top - readingLine)
+          if (dist < bestDist) { bestDist = dist; active = link }
+        }
       }
       for (const [link] of sections) {
         if (link === active) link.setAttribute('aria-current', 'true')
@@ -70,8 +79,9 @@ if (navLinks.length) {
         else visible.delete(entry.target)
       }
       syncNav()
-    }, { rootMargin: '-25% 0px -55% 0px' })
+    }, { rootMargin: '-20% 0px -45% 0px' })
     for (const [, section] of sections) spy.observe(section)
+    addEventListener('scroll', syncNav, { passive: true })
   }
 }
 
@@ -112,6 +122,7 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
       page.classList.toggle('is-active', i === current)
       page.classList.toggle('is-done', !manual && i < current)
       page.setAttribute('aria-selected', String(i === current))
+      if (page.getAttribute('role') === 'tab') page.tabIndex = i === current ? 0 : -1
     })
   }
 
@@ -239,11 +250,37 @@ for (const slider of document.querySelectorAll('.slider[data-duration], .slider.
       paintPages()
     }
 
+    paintPages()
     slider.style.setProperty('--duration', `${slider.dataset.duration}ms`)
     let userPaused = false
     pages.forEach((page, i) => {
       page.addEventListener('click', () => show(i))
       if (!reducedMotion) page.addEventListener('animationend', () => { if (!userPaused) show(current + 1) })
+    })
+
+    // Teclado WAI-ARIA en tablist y gesto táctil en la galería de Sobre mí.
+    slider.addEventListener('keydown', (event) => {
+      if (!pages.includes(event.target)) return
+      const moves = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: pages.length - 1 }
+      if (!(event.key in moves)) return
+      event.preventDefault()
+      show(moves[event.key])
+      pages[current].focus({ preventScroll: true })
+    })
+
+    let touchStart = null
+    slider.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return
+      touchStart = event
+    })
+    slider.addEventListener('pointercancel', () => { touchStart = null })
+    slider.addEventListener('pointerup', (event) => {
+      if (event.pointerId !== touchStart?.pointerId) return
+      const dx = event.clientX - touchStart.clientX
+      const dy = event.clientY - touchStart.clientY
+      touchStart = null
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return
+      show(current + (dx < 0 ? 1 : -1))
     })
 
     // Sigue corriendo con el mouse encima; solo avanza mientras se ve
@@ -414,6 +451,23 @@ if (workCarousel) {
     animateBy(target - offset)
   })
 
+  workCarousel.addEventListener('keydown', (event) => {
+    if (isStatic || !stepWidth || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+    event.preventDefault()
+    const dir = event.key === 'ArrowRight' ? 1 : -1
+    const target = (Math.round(offset / stepWidth) + dir) * stepWidth
+    animateBy(target - offset)
+  })
+
+  originals.forEach((card, i) => {
+    card.addEventListener('focusin', () => {
+      if (isStatic || !stepWidth) return
+      workCarousel.scrollLeft = 0
+      offset = wrap(i * stepWidth)
+      render()
+    })
+  })
+
   workCarousel.addEventListener('dragstart', (event) => event.preventDefault())
 
   workCarousel.addEventListener('pointerdown', (event) => {
@@ -527,6 +581,7 @@ if (!reducedMotion) {
 // Copiar correo.
 for (const button of document.querySelectorAll('[data-copy]')) {
   let timer = 0
+  button.setAttribute('aria-live', 'polite')
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy)
@@ -552,13 +607,101 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealer.observe(el))
 // Blog y proyectos: cada filtro muestra solo las tarjetas que llevan esa etiqueta en data-tags.
 const filters = document.querySelectorAll('[data-filter]')
 for (const button of filters) {
+  button.setAttribute('aria-pressed', String(button.classList.contains('is-active')))
   button.addEventListener('click', () => {
     const tag = button.dataset.filter
-    filters.forEach((other) => other.classList.toggle('is-active', other === button))
+    filters.forEach((other) => {
+      const active = other === button
+      other.classList.toggle('is-active', active)
+      other.setAttribute('aria-pressed', String(active))
+    })
+    let visibleIdx = 0
     document.querySelectorAll('[data-tags]').forEach((item) => {
-      item.hidden = tag !== 'all' && !item.dataset.tags.split(' ').includes(tag)
+      const hide = tag !== 'all' && !item.dataset.tags.split(' ').includes(tag)
+      item.hidden = hide
+      if (!hide) item.style.setProperty('--i', String(visibleIdx++))
     })
   })
+}
+
+// Artículos editoriales: barra de progreso de lectura, índice activo y botón para copiar código.
+const articleDoc = document.querySelector('.theme-editorial .doc:has(.doc__hero)')
+if (articleDoc) {
+  const progressBar = document.createElement('div')
+  progressBar.className = 'read-progress'
+  progressBar.setAttribute('aria-hidden', 'true')
+  const tint = articleDoc.style.getPropertyValue('--tint')
+  if (tint) progressBar.style.setProperty('--tint', tint)
+  document.body.prepend(progressBar)
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const syncProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight
+      progressBar.style.setProperty('--progress', String(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0))
+    }
+    syncProgress()
+    addEventListener('scroll', syncProgress, { passive: true })
+  }
+
+  // Resalta en el índice (.toc) la sección actual del artículo en el idioma activo.
+  const tocLinks = [...articleDoc.querySelectorAll('.toc a[href^="#"]')]
+  if (tocLinks.length) {
+    const pairs = tocLinks
+      .map((link) => [link, document.getElementById(link.getAttribute('href').slice(1))])
+      .filter(([, heading]) => heading)
+    const syncToc = () => {
+      let currentLink = null
+      const threshold = innerHeight * 0.32
+      for (const [link, heading] of pairs) {
+        if (heading.closest('[hidden]')) continue
+        if (heading.getBoundingClientRect().top <= threshold) currentLink = link
+      }
+      for (const [link] of pairs) {
+        if (link === currentLink) link.setAttribute('aria-current', 'true')
+        else link.removeAttribute('aria-current')
+      }
+    }
+    syncToc()
+    addEventListener('scroll', syncToc, { passive: true })
+    document.getElementById('lang-toggle')?.addEventListener('click', syncToc)
+  }
+}
+
+// Bloques de código fuente (SQL/Python): botón discreto para copiar, omitiendo diagramas ASCII.
+const codeBlocks = [...document.querySelectorAll('.prose pre > code')].filter(
+  (code) => !/[─│├└►]/.test(code.textContent),
+)
+if (codeBlocks.length) {
+  const copyBtns = codeBlocks.map((code) => {
+    const pre = code.parentElement
+    const wrap = document.createElement('div')
+    wrap.className = 'code-wrap'
+    pre.before(wrap)
+    wrap.append(pre)
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'code-copy'
+    btn.setAttribute('aria-live', 'polite')
+    let timer = 0
+    const paint = () => {
+      const en = document.documentElement.lang === 'en'
+      const copied = btn.classList.contains('is-copied')
+      btn.textContent = copied ? (en ? 'Copied ✓' : 'Copiado ✓') : (en ? 'Copy' : 'Copiar')
+      btn.setAttribute('aria-label', copied ? btn.textContent : (en ? 'Copy code' : 'Copiar código'))
+    }
+    paint()
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        btn.classList.add('is-copied')
+        paint()
+        clearTimeout(timer)
+        timer = setTimeout(() => { btn.classList.remove('is-copied'); paint() }, 1800)
+      } catch { /* portapapeles no disponible */ }
+    })
+    wrap.append(btn)
+    return paint
+  })
+  document.getElementById('lang-toggle')?.addEventListener('click', () => copyBtns.forEach((fn) => fn()))
 }
 
 // Footer: "Let's ___." La frase se queda en inglés; el nombre accesible lleva esa palabra.
@@ -599,20 +742,27 @@ if (swap) {
   })
 }
 
-// Intro tipográfica: se muestra breve sobre vidrio oscuro y abre un círculo hacia el hero.
+// Intro: «software engineer» y «applied AI» se escriben a la vez; al terminar (o al tocar o pulsar una tecla)
+// se abre un círculo en el vidrio que deja ver la página y entra el titular.
 const intro = document.getElementById('intro')
 if (intro && document.documentElement.classList.contains('intro-on')) {
+  // El círculo nace donde termina la pluma: el centro de la última letra escrita.
+  const penEnd = () => {
+    const box = intro.querySelector('.intro__word--sub .intro__ink:last-of-type')?.getBoundingClientRect()
+    return box?.width ? [box.left + box.width / 2, box.top + box.height / 2] : [innerWidth / 2, innerHeight / 2]
+  }
   const release = (event) => {
     clearTimeout(timer)
     removeEventListener('pointerdown', release)
     removeEventListener('keydown', release)
     removeEventListener('scroll', release)
     intro.classList.add('is-out')
-    const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : [innerWidth / 2, innerHeight / 2]
+    const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : penEnd()
+    // Radio final: hasta la esquina más lejana. Empieza lento y acelera hacia los bordes.
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
     const start = performance.now()
     const frame = (now) => {
-      const progress = Math.min((now - start) / 420, 1)
+      const progress = Math.min((now - start) / 450, 1)
       const radius = end * progress ** 2.2
       const mask = `radial-gradient(circle at ${x}px ${y}px, transparent ${radius}px, #000 ${radius + 1}px)`
       intro.style.webkitMaskImage = mask
@@ -622,7 +772,10 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     }
     requestAnimationFrame(frame)
   }
-  const timer = setTimeout(release, 1100)
+  // Usa el tiempo restante de los trazos aunque el JS llegue después del primer fotograma.
+  const strokes = intro.getAnimations({ subtree: true }).filter((animation) => animation.animationName === 'intro-pen')
+  const remaining = Math.max(0, ...strokes.map(({ effect, currentTime }) => effect.getComputedTiming().endTime - (currentTime ?? 0)))
+  const timer = setTimeout(release, remaining + 100)
   addEventListener('pointerdown', release, { passive: true })
   addEventListener('keydown', release)
   addEventListener('scroll', release, { passive: true })

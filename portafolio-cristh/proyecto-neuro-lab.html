@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" /></noscript>
     <link rel="stylesheet" href="/src/styles.css" />
-    <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
+    <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');document.documentElement.lang=stored==='es'||stored==='en'?stored:'en'}catch(e){}</script>
   </head>
   <body>
     <a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
@@ -43,7 +43,7 @@
         <a class="bar__ext" lang="es" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV</a>
         <a class="bar__ext" lang="en" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
       </nav>
-      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar a inglés"><span class="bar__lang-opt" data-lang-opt="es">ES</span><span class="bar__lang-sep" aria-hidden="true">/</span><span class="bar__lang-opt" data-lang-opt="en">EN</span></button>
+      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Switch to Spanish"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4.2" ry="9.5" /><path d="M2.8 9.2h18.4M2.8 14.8h18.4" /></svg></button>
     </header>
 
     <main id="main" class="doc doc--project" style="--tint: #0f6fa8">
@@ -134,9 +134,9 @@
         </div>
         <div>
           <p class="foot__title"><span lang="es">Redes</span><span lang="en">Socials</span></p>
-          <a href="https://github.com/CristhAXe">GitHub</a>
-          <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a>
-          <a href="https://x.com/KuCristh">X</a>
+          <a href="https://github.com/CristhAXe" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/KuCristh" target="_blank" rel="noopener">X</a>
         </div>
       </div>
       <p class="foot__word">Let’s <button class="foot__swap" type="button" data-words="improve,build,work,ship,scale,talk" aria-label="improve, cambiar palabra">improve</button><span class="foot__dot">.</span></p>
