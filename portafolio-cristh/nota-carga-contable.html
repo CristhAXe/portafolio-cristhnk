@@ -27,23 +27,19 @@
     <link rel="stylesheet" href="/src/styles.css" />
     <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
   </head>
-  <body>
+  <body class="theme-editorial">
     <a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
 
-    <header class="bar">
-      <a class="bar__name" href="index.html">Cristhian Nunoncca <span>Kuriaki</span></a>
+    <header class="bar bar--editorial">
+      <a class="bar__name" href="blog.html">← Blog</a>
       <button class="bar__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="bar-nav"><span class="bar__menu-open"><span lang="es">Menú</span><span lang="en">Menu</span></span><span class="bar__menu-close"><span lang="es">Cerrar</span><span lang="en">Close</span></span></button>
       <nav class="bar__nav" id="bar-nav" aria-label="Menú / Menu">
-        <a href="index.html#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
-        <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
-        <a href="index.html#stack">Stack</a>
-        <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="index.html"><span lang="es">Portafolio</span><span lang="en">Portfolio</span></a>
         <a href="blog.html" aria-current="page">Blog</a>
-        <a lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV</a>
-        <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
+        <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
         <a href="index.html#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
-      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar a inglés"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span lang="es">EN</span><span lang="en">ES</span></button>
+      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar a inglés"><span class="bar__lang-opt" data-lang-opt="es">ES</span><span class="bar__lang-sep" aria-hidden="true">/</span><span class="bar__lang-opt" data-lang-opt="en">EN</span></button>
     </header>
 
     <main id="main" class="doc" style="--tint: #286955">
@@ -55,7 +51,7 @@
           <div class="doc__hero">
           <h1>Cargar un año contable sin dejar datos a medias</h1>
           <figure class="doc__cover"><img src="/src/assets/notas/carga.webp" alt="" width="1100" height="825" /></figure>
-          <p class="doc__facts"><time datetime="2026-11-29">29 nov 2026</time><span>5 min de lectura</span></p>
+          <p class="doc__facts"><time datetime="2026-11-29">29 nov 2026</time><span aria-hidden="true">·</span><span>5 min de lectura</span></p>
           </div>
           <p class="lede">Cómo diseñé la carga de datos de NEX.IA para que un error no deje la contabilidad rota y un reintento no duplique nada.</p>
           <div class="toc">
@@ -116,7 +112,7 @@ COMMIT; -- Si falla una fila o constraint, ROLLBACK total del año contable</cod
           <div class="doc__hero">
           <h1>Loading a fiscal year without half-written data</h1>
           <figure class="doc__cover"><img src="/src/assets/notas/carga.webp" alt="" width="1100" height="825" /></figure>
-          <p class="doc__facts"><time datetime="2026-11-29">Nov 29, 2026</time><span>5 min read</span></p>
+          <p class="doc__facts"><time datetime="2026-11-29">Nov 29, 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
           </div>
           <p class="lede">How I designed NEX.IA’s data load so an error doesn’t break the books and a retry doesn’t duplicate anything.</p>
           <div class="toc">
@@ -198,8 +194,8 @@ COMMIT; -- Any row or constraint failure triggers a full ROLLBACK</code></pre>
           <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
           <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
           <a href="blog.html">Blog</a>
-          <a lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV (PDF)</a>
-          <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV (PDF)</a>
+          <a lang="es" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV (PDF)</a>
+          <a lang="en" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV (PDF)</a>
         </div>
         <div>
           <p class="foot__title"><span lang="es">Busco roles de</span><span lang="en">Looking for</span></p>

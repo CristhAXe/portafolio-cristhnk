@@ -46,6 +46,35 @@ document.addEventListener('keydown', (event) => {
   menuButton.focus()
 })
 
+// Scrollspy en la home: resalta la sección visible en la barra superior.
+const navLinks = [...bar.querySelectorAll('.bar__nav a[href^="#"]')]
+if (navLinks.length) {
+  const sections = navLinks
+    .map((link) => [link, document.getElementById(link.getAttribute('href').slice(1))])
+    .filter(([, section]) => section)
+  if (sections.length) {
+    const visible = new Set()
+    const syncNav = () => {
+      let active = null
+      for (const [link, section] of sections) {
+        if (visible.has(section)) { active = link; break }
+      }
+      for (const [link] of sections) {
+        if (link === active) link.setAttribute('aria-current', 'true')
+        else link.removeAttribute('aria-current')
+      }
+    }
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      syncNav()
+    }, { rootMargin: '-25% 0px -55% 0px' })
+    for (const [, section] of sections) spy.observe(section)
+  }
+}
+
 // Cuenta meses calendario, sin duplicar el mes de transición entre dos empleos.
 const jobs = document.querySelector('.jobs')
 if (jobs) {
@@ -272,19 +301,21 @@ if (!reducedMotion) {
   }
 }
 
-// Proyectos: carrusel infinito manual (2 por vista en PC, 1 en móvil), con flecha y arrastre.
+// Proyectos: carrusel infinito manual solo cuando hace falta (>2 en PC o en móvil).
 const workCarousel = document.querySelector('[data-work-carousel]')
 if (workCarousel) {
   const track = workCarousel.querySelector('.work__track')
   const nextBtn = workCarousel.querySelector('.work__next')
+  const statusEl = workCarousel.querySelector('.work__status')
   const originals = [...track.children]
-  for (const item of originals) {
+  const clones = originals.map((item) => {
     const copy = item.cloneNode(true)
     copy.removeAttribute('id')
     copy.setAttribute('aria-hidden', 'true')
     copy.querySelectorAll('a').forEach((link) => { link.tabIndex = -1 })
     track.append(copy)
-  }
+    return copy
+  })
 
   const labelNext = () => {
     if (!nextBtn) return
@@ -293,6 +324,7 @@ if (workCarousel) {
   labelNext()
   document.getElementById('lang-toggle')?.addEventListener('click', labelNext)
 
+  let isStatic = false
   let loopWidth = 0
   let stepWidth = 0
   let offset = 0
@@ -304,16 +336,39 @@ if (workCarousel) {
   let startY = 0
   let startOffset = 0
 
+  const syncStatus = () => {
+    if (!statusEl) return
+    statusEl.hidden = isStatic || originals.length < 2
+    if (statusEl.hidden || !stepWidth) return
+    const idx = ((Math.round(offset / stepWidth) % originals.length) + originals.length) % originals.length
+    statusEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(originals.length).padStart(2, '0')}`
+  }
+
   const measure = () => {
+    isStatic = originals.length <= 2 && window.innerWidth > 700
+    workCarousel.classList.toggle('is-static', isStatic)
+    clones.forEach((copy) => { copy.hidden = isStatic })
+    if (isStatic) {
+      loopWidth = 0
+      stepWidth = 0
+      offset = 0
+      track.style.transform = ''
+      syncStatus()
+      return
+    }
     const first = track.children[0]
     const second = track.children[1]
-    const firstClone = track.children[originals.length]
+    const firstClone = clones[0]
     if (!first || !firstClone) return
     loopWidth = firstClone.offsetLeft - first.offsetLeft
     stepWidth = second ? second.offsetLeft - first.offsetLeft : loopWidth
+    syncStatus()
   }
   const wrap = (value) => (loopWidth > 0 ? ((value % loopWidth) + loopWidth) % loopWidth : 0)
-  const render = () => { track.style.transform = `translate3d(${-offset}px, 0, 0)` }
+  const render = () => {
+    track.style.transform = `translate3d(${-offset}px, 0, 0)`
+    syncStatus()
+  }
 
   const stopAnim = () => {
     if (animFrame) cancelAnimationFrame(animFrame)
@@ -321,7 +376,7 @@ if (workCarousel) {
   }
 
   const animateBy = (delta) => {
-    if (!loopWidth || !delta) return
+    if (isStatic || !loopWidth || !delta) return
     stopAnim()
     if (reducedMotion) {
       offset = wrap(offset + delta)
@@ -346,12 +401,14 @@ if (workCarousel) {
   new ResizeObserver(() => {
     const index = stepWidth > 0 ? Math.round(offset / stepWidth) : 0
     measure()
-    offset = wrap(index * stepWidth)
-    render()
+    if (!isStatic) {
+      offset = wrap(index * stepWidth)
+      render()
+    }
   }).observe(workCarousel)
 
   nextBtn?.addEventListener('click', () => {
-    if (!stepWidth) return
+    if (isStatic || !stepWidth) return
     const currentIndex = Math.round(offset / stepWidth)
     const target = (currentIndex + 1) * stepWidth
     animateBy(target - offset)
@@ -360,7 +417,7 @@ if (workCarousel) {
   workCarousel.addEventListener('dragstart', (event) => event.preventDefault())
 
   workCarousel.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return
+    if (isStatic || !event.isPrimary || event.button !== 0 || event.target.closest('button')) return
     stopAnim()
     pointerId = event.pointerId
     dragging = false
@@ -371,7 +428,7 @@ if (workCarousel) {
   })
 
   workCarousel.addEventListener('pointermove', (event) => {
-    if (event.pointerId !== pointerId) return
+    if (isStatic || event.pointerId !== pointerId) return
     const dx = event.clientX - startX
     const dy = event.clientY - startY
     if (!dragging) {
@@ -393,7 +450,7 @@ if (workCarousel) {
     if (!dragging) return
     dragging = false
     workCarousel.classList.remove('is-dragging')
-    if (!stepWidth) return
+    if (isStatic || !stepWidth) return
     const baseIndex = Math.round(startOffset / stepWidth)
     const threshold = Math.min(80, stepWidth * 0.2)
     const shift = Math.abs(dx) >= threshold ? (dx < 0 ? 1 : -1) : 0
@@ -412,6 +469,58 @@ if (workCarousel) {
     dragged = false
     event.preventDefault()
   }, true)
+
+  // Cápsula "Ver proyecto →" que sigue al cursor en PC.
+  const workPill = workCarousel.querySelector('.cursor-pill')
+  if (workPill && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    workCarousel.addEventListener('pointermove', (event) => {
+      const rect = workCarousel.getBoundingClientRect()
+      workPill.style.setProperty('--x', `${event.clientX - rect.left}px`)
+      workPill.style.setProperty('--y', `${event.clientY - rect.top}px`)
+    })
+  }
+}
+
+// Experiencia: conteo rápido (600 ms) de las cifras al entrar en pantalla.
+if (!reducedMotion) {
+  const metricNodes = [...document.querySelectorAll('.exp__metrics strong')]
+  if (metricNodes.length) {
+    const animateMetric = (strong) => {
+      const targets = [...strong.querySelectorAll(':scope > span[lang]')]
+      const nodes = targets.length ? targets : [strong]
+      const parsed = nodes.map((node) => {
+        const raw = node.textContent.trim()
+        const match = raw.match(/^([^0-9]*)([0-9][0-9.,]*)(.*)$/)
+        if (!match) return null
+        const [, prefix, numStr, suffix] = match
+        const sep = numStr.includes('.') ? '.' : numStr.includes(',') ? ',' : ''
+        const value = Number(numStr.replace(/[.,]/g, ''))
+        return { node, prefix, value, sep, suffix }
+      }).filter(Boolean)
+      if (!parsed.length) return
+      const duration = 600
+      const start = performance.now()
+      const fmt = (n, sep) => (sep ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(n))
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration)
+        const eased = 1 - (1 - t) ** 3
+        for (const item of parsed) {
+          const current = Math.round(item.value * eased)
+          item.node.textContent = `${item.prefix}${fmt(current, item.sep)}${item.suffix}`
+        }
+        if (t < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+    const metricObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        metricObserver.unobserve(entry.target)
+        animateMetric(entry.target)
+      }
+    }, { threshold: 0.4 })
+    metricNodes.forEach((node) => metricObserver.observe(node))
+  }
 }
 
 
@@ -490,27 +599,20 @@ if (swap) {
   })
 }
 
-// Intro: «software engineer» y «applied AI» se escriben a la vez; al terminar (o al tocar o pulsar una tecla)
-// se abre un círculo en el vidrio que deja ver la página y entra el titular.
+// Intro tipográfica: se muestra breve sobre vidrio oscuro y abre un círculo hacia el hero.
 const intro = document.getElementById('intro')
 if (intro && document.documentElement.classList.contains('intro-on')) {
-  // El círculo nace donde termina la pluma: el centro de la última letra escrita.
-  const penEnd = () => {
-    const box = intro.querySelector('.intro__word--sub .intro__ink:last-of-type')?.getBoundingClientRect()
-    return box?.width ? [box.left + box.width / 2, box.top + box.height / 2] : [innerWidth / 2, innerHeight / 2]
-  }
   const release = (event) => {
     clearTimeout(timer)
     removeEventListener('pointerdown', release)
     removeEventListener('keydown', release)
     removeEventListener('scroll', release)
     intro.classList.add('is-out')
-    const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : penEnd()
-    // Radio final: hasta la esquina más lejana. Empieza lento y acelera hacia los bordes.
+    const [x, y] = event?.type === 'pointerdown' ? [event.clientX, event.clientY] : [innerWidth / 2, innerHeight / 2]
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
     const start = performance.now()
     const frame = (now) => {
-      const progress = Math.min((now - start) / 450, 1)
+      const progress = Math.min((now - start) / 420, 1)
       const radius = end * progress ** 2.2
       const mask = `radial-gradient(circle at ${x}px ${y}px, transparent ${radius}px, #000 ${radius + 1}px)`
       intro.style.webkitMaskImage = mask
@@ -520,10 +622,7 @@ if (intro && document.documentElement.classList.contains('intro-on')) {
     }
     requestAnimationFrame(frame)
   }
-  // Usa el tiempo restante de los trazos aunque el JS llegue después del primer fotograma.
-  const strokes = intro.getAnimations({ subtree: true }).filter((animation) => animation.animationName === 'intro-pen')
-  const remaining = Math.max(0, ...strokes.map(({ effect, currentTime }) => effect.getComputedTiming().endTime - (currentTime ?? 0)))
-  const timer = setTimeout(release, remaining + 100)
+  const timer = setTimeout(release, 1100)
   addEventListener('pointerdown', release, { passive: true })
   addEventListener('keydown', release)
   addEventListener('scroll', release, { passive: true })

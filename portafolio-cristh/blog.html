@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Notas técnicas y posts de Cristhian Nunoncca Kuriaki sobre backend, datos, IA aplicada y criterio de ingeniería." />
+    <meta name="description" content="Reflexiones, aprendizajes y notas de ingeniería de Cristhian Nunoncca Kuriaki sobre software, negocio e IA aplicada." />
     <meta property="og:title" content="Blog — Cristhian Nunoncca Kuriaki" />
-    <meta property="og:description" content="Notas técnicas y posts de Cristhian Nunoncca Kuriaki sobre backend, datos, IA aplicada y criterio de ingeniería." />
+    <meta property="og:description" content="Reflexiones, aprendizajes y notas de ingeniería de Cristhian Nunoncca Kuriaki sobre software, negocio e IA aplicada." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cristhaxe.github.io/portafolio-cristhnk/blog.html" />
     <link rel="canonical" href="https://cristhaxe.github.io/portafolio-cristhnk/blog.html" />
@@ -22,121 +22,91 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%2716%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23f00%27/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" /></noscript>
     <link rel="stylesheet" href="/src/styles.css" />
     <script>document.documentElement.classList.add('js');try{var stored=localStorage.getItem('portfolio-language');var lang=stored==='es'||stored==='en'?stored:(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';document.documentElement.lang=lang;if(stored!=='es'&&stored!=='en')localStorage.setItem('portfolio-language',lang)}catch(e){}</script>
   </head>
-  <body>
+  <body class="theme-editorial">
     <a class="skip" href="#main"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
 
-    <header class="bar">
-      <a class="bar__name" href="index.html">Cristhian Nunoncca <span>Kuriaki</span></a>
+    <header class="bar bar--editorial">
+      <a class="bar__name" href="index.html">← <span lang="es">Portafolio</span><span lang="en">Portfolio</span></a>
       <button class="bar__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="bar-nav"><span class="bar__menu-open"><span lang="es">Menú</span><span lang="en">Menu</span></span><span class="bar__menu-close"><span lang="es">Cerrar</span><span lang="en">Close</span></span></button>
       <nav class="bar__nav" id="bar-nav" aria-label="Menú / Menu">
+        <a href="blog.html" aria-current="page">Blog</a>
         <a href="index.html#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
         <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
-        <a href="index.html#stack">Stack</a>
-        <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
-        <a href="blog.html" aria-current="page">Blog</a>
-        <a lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV</a>
-        <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
         <a href="index.html#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
-      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar a inglés"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span lang="es">EN</span><span lang="en">ES</span></button>
+      <button class="bar__lang" id="lang-toggle" type="button" aria-label="Cambiar a inglés"><span class="bar__lang-opt" data-lang-opt="es">ES</span><span class="bar__lang-sep" aria-hidden="true">/</span><span class="bar__lang-opt" data-lang-opt="en">EN</span></button>
     </header>
 
-    <main id="main" class="blog">
-      <header class="blog__head">
-        <p class="blog__kicker">Blog</p>
-        <h1 class="blog__title"><span lang="es">Notas y criterio técnico</span><span lang="en">Notes &amp; engineering judgment</span></h1>
-        <p class="blog__intro"><span lang="es">En las notas explico decisiones de proyectos reales. En los posts exploro cómo definir requisitos y estimar costos.</span><span lang="en">My notes explain decisions from real projects. My posts explore how to define requirements and estimate costs.</span></p>
+    <main id="main" class="ed">
+      <header class="ed__head">
+        <p class="ed__kicker">Cristhian Nunoncca Kuriaki · Blog</p>
+        <h1 class="ed__title"><span lang="es">Reflexiones y aprendizajes</span><span lang="en">Reflections &amp; learnings</span></h1>
+        <p class="ed__intro"><span lang="es">Notas personales sobre entender problemas antes de programar, trabajar con IA con criterio y lecciones construyendo software real.</span><span lang="en">Personal notes on understanding problems before coding, using AI with judgment, and lessons from building real software.</span></p>
         <div class="blog__filters" role="group" aria-label="Filtrar / Filter">
-          <button class="filter is-active" type="button" data-filter="all"><span lang="es">Todo</span><span lang="en">All</span></button>
-          <button class="filter" type="button" data-filter="notes"><span lang="es">Notas</span><span lang="en">Notes</span></button>
-          <button class="filter" type="button" data-filter="posts">Posts</button>
+          <button class="filter is-active" type="button" data-filter="all"><span lang="es">Todo</span><span lang="en">All</span> <span class="filter__count">(4)</span></button>
+          <button class="filter" type="button" data-filter="posts"><span lang="es">Reflexiones</span><span lang="en">Reflections</span> <span class="filter__count">(2)</span></button>
+          <button class="filter" type="button" data-filter="notes"><span lang="es">Ingeniería</span><span lang="en">Engineering</span> <span class="filter__count">(2)</span></button>
         </div>
       </header>
-      <div class="tiles">
-        <article class="tile" data-tags="notes" style="--tint: #0f6fa8">
-          <a class="tile__link" href="nota-dashboards-5s.html">
-            <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/dashboards.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
-            <span class="tile__meta"><span lang="es">Nota · Rendimiento</span><span lang="en">Note · Performance</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time></span>
-            <span class="tile__title"><span lang="es">De 5 s a 0,1 s: dejar de calcular en cada petición</span><span lang="en">From 5s to 0.1s: stop computing on every request</span></span>
-            <span class="tile__text"><span lang="es">En Functional Neuro Lab, el dashboard carga más rápido porque usa las métricas del último ETL nocturno. ¿Cuándo es aceptable ese desfase?</span><span lang="en">At Functional Neuro Lab, the dashboard loads faster by using metrics from the last nightly ETL run. When is that delay acceptable?</span></span>
-            <span class="tile__more"><span lang="es">Leer nota</span><span lang="en">Read note</span></span>
+
+      <div class="feed">
+        <article class="feed__item" data-tags="posts">
+          <a class="feed__link" href="post-codigo-facil-entender-dificil.html">
+            <div class="feed__body">
+              <p class="feed__meta"><span lang="es">Reflexión</span><span lang="en">Reflection</span> · <time datetime="2026-11-27"><span lang="es">27 nov 2026</span><span lang="en">Nov 27, 2026</span></time> · 7 min</p>
+              <h2 class="feed__title"><span lang="es">Escribir código ya no es lo difícil. Lo difícil es entender el problema</span><span lang="en">Writing code is no longer the hard part. Understanding the problem is</span></h2>
+              <p class="feed__excerpt"><span lang="es">¿Qué pasa con una nota de crédito sin factura de origen? Las preguntas que hay que hacerle al negocio antes de abrir el editor.</span><span lang="en">What happens to a credit note without its original invoice? The questions to ask the business before opening the editor.</span></p>
+            </div>
+            <div class="feed__thumb"><img src="/src/assets/notas/entender.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></div>
           </a>
         </article>
-        <article class="tile" data-tags="notes" style="--tint: #286955">
-          <a class="tile__link" href="nota-carga-contable.html">
-            <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/carga.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
-            <span class="tile__meta"><span lang="es">Nota · Datos</span><span lang="en">Note · Data</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time></span>
-            <span class="tile__title"><span lang="es">Cargar un año contable sin dejar datos a medias</span><span lang="en">Loading a fiscal year without half-written data</span></span>
-            <span class="tile__text"><span lang="es">Cómo validamos el Excel completo en NEX.IA antes de guardar los asientos y por qué un reintento no los duplica.</span><span lang="en">How we validated the entire Excel file in NEX.IA before saving entries and why retries don’t create duplicates.</span></span>
-            <span class="tile__more"><span lang="es">Leer nota</span><span lang="en">Read note</span></span>
+
+        <article class="feed__item" data-tags="posts">
+          <a class="feed__link" href="post-ia-velocidad-proposito.html">
+            <div class="feed__body">
+              <p class="feed__meta"><span lang="es">Reflexión · IA</span><span lang="en">Reflection · AI</span> · <time datetime="2026-11-08"><span lang="es">8 nov 2026</span><span lang="en">Nov 8, 2026</span></time> · 8 min</p>
+              <h2 class="feed__title"><span lang="es">La IA nos dio velocidad. El diferenciador es qué hacemos con ese tiempo</span><span lang="en">AI gave us speed. What we do with that time is the difference</span></h2>
+              <p class="feed__excerpt"><span lang="es">Un ejemplo con 500 usuarios para estimar consumo de tokens y pensar en costos, límites y propósito antes de generar pantallas.</span><span lang="en">An example with 500 users to estimate token usage and think through costs, limits and purpose before generating screens.</span></p>
+            </div>
+            <div class="feed__thumb"><img src="/src/assets/notas/proposito.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></div>
           </a>
         </article>
-        <article class="tile" data-tags="posts" style="--tint: #8a5a2b">
-          <a class="tile__link" href="post-codigo-facil-entender-dificil.html">
-            <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/entender.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
-            <span class="tile__meta">Post · <time datetime="2026-11-27"><span lang="es">27 nov 2026</span><span lang="en">Nov 27, 2026</span></time></span>
-            <span class="tile__title"><span lang="es">Escribir código ya no es lo difícil. Lo difícil es entender el problema</span><span lang="en">Writing code is no longer the hard part. Understanding the problem is</span></span>
-            <span class="tile__text"><span lang="es">¿Qué pasa con una nota de crédito sin factura de origen? Las preguntas que hicimos al equipo contable antes de modelar los datos.</span><span lang="en">What happens to a credit note without its original invoice? Questions we asked the accounting team before modeling the data.</span></span>
-            <span class="tile__more"><span lang="es">Leer post</span><span lang="en">Read post</span></span>
+
+        <article class="feed__item" data-tags="notes">
+          <a class="feed__link" href="nota-dashboards-5s.html">
+            <div class="feed__body">
+              <p class="feed__meta"><span lang="es">Ingeniería · Rendimiento</span><span lang="en">Engineering · Performance</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time> · 4 min</p>
+              <h2 class="feed__title"><span lang="es">De 5 s a 0,1 s: dejar de calcular en cada petición</span><span lang="en">From 5s to 0.1s: stop computing on every request</span></h2>
+              <p class="feed__excerpt"><span lang="es">Por qué mover el cálculo pesado a un ETL nocturno con tablas de agregación suele ganar frente a optimizar JOINs en vivo.</span><span lang="en">Why moving heavy computation to a nightly ETL with rollup tables often beats tuning live JOINs.</span></p>
+            </div>
+            <div class="feed__thumb"><img src="/src/assets/notas/dashboards.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></div>
           </a>
         </article>
-        <article class="tile" data-tags="posts" style="--tint: #7a3b3b">
-          <a class="tile__link" href="post-ia-velocidad-proposito.html">
-            <span class="tile__visual tile__visual--drawing"><img src="/src/assets/notas/proposito.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></span>
-            <span class="tile__meta"><span lang="es">Post · IA</span><span lang="en">Post · AI</span> · <time datetime="2026-11-08"><span lang="es">8 nov 2026</span><span lang="en">Nov 8, 2026</span></time></span>
-            <span class="tile__title"><span lang="es">La IA nos dio velocidad. El diferenciador es qué hacemos con ese tiempo</span><span lang="en">AI gave us speed. What we do with that time is the difference</span></span>
-            <span class="tile__text"><span lang="es">Un ejemplo hipotético con 500 usuarios para estimar el consumo de tokens y entender qué limita un presupuesto por usuario.</span><span lang="en">A hypothetical example with 500 users to estimate token usage and explore the limits of a per-user budget.</span></span>
-            <span class="tile__more"><span lang="es">Leer post</span><span lang="en">Read post</span></span>
+
+        <article class="feed__item" data-tags="notes">
+          <a class="feed__link" href="nota-carga-contable.html">
+            <div class="feed__body">
+              <p class="feed__meta"><span lang="es">Ingeniería · Datos</span><span lang="en">Engineering · Data</span> · <time datetime="2026-11-29"><span lang="es">29 nov 2026</span><span lang="en">Nov 29, 2026</span></time> · 5 min</p>
+              <h2 class="feed__title"><span lang="es">Cargar un año contable sin dejar datos a medias</span><span lang="en">Loading a fiscal year without half-written data</span></h2>
+              <p class="feed__excerpt"><span lang="es">Validación dry-run, transacción única y claves naturales idempotentes para que un reintento nunca duplique registros.</span><span lang="en">Dry-run validation, single transaction and idempotent natural keys so retries never duplicate records.</span></p>
+            </div>
+            <div class="feed__thumb"><img src="/src/assets/notas/carga.webp" alt="" width="1100" height="825" loading="lazy" decoding="async" /></div>
           </a>
         </article>
       </div>
     </main>
 
-    <footer class="foot" id="contact">
-      <div class="foot__cta">
-        <p class="foot__lead"><span lang="es">¿Tienes un sistema que merece cuidado? Hablemos.</span><span lang="en">Got a system that deserves some care? Let’s talk.</span></p>
-        <div class="foot__mail">
-          <a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a>
-          <button class="pill" type="button" data-copy="znkcristh@protonmail.com"><span class="copy__idle"><span lang="es">Copiar</span><span lang="en">Copy</span></span><span class="copy__done"><span lang="es">Copiado ✓</span><span lang="en">Copied ✓</span></span></button>
-        </div>
-      </div>
-      <div class="foot__cols">
-        <div>
-          <p class="foot__title">Cristhian</p>
-          <a href="index.html#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
-          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
-          <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
-          <a href="blog.html">Blog</a>
-          <a lang="es" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV (PDF)</a>
-          <a lang="en" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV (PDF)</a>
-        </div>
-        <div>
-          <p class="foot__title"><span lang="es">Busco roles de</span><span lang="en">Looking for</span></p>
-          <p>Backend Engineer (Python)</p>
-          <p>Software Engineer</p>
-          <p>AI Application Engineer</p>
-        </div>
-        <div>
-          <p class="foot__title"><span lang="es">Base</span><span lang="en">Based in</span></p>
-          <p>Arequipa</p>
-          <p><span lang="es">Perú · UTC−5</span><span lang="en">Peru · UTC−5</span></p>
-          <p><span lang="es">Remoto / Híbrido</span><span lang="en">Remote / Hybrid</span></p>
-        </div>
-        <div>
-          <p class="foot__title"><span lang="es">Redes</span><span lang="en">Socials</span></p>
-          <a href="https://github.com/CristhAXe">GitHub</a>
-          <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/">LinkedIn</a>
-          <a href="https://x.com/KuCristh">X</a>
-        </div>
-      </div>
-      <p class="foot__word">Let’s <button class="foot__swap" type="button" data-words="improve,build,work,ship,scale,talk" aria-label="improve, cambiar palabra">improve</button><span class="foot__dot">.</span></p>
-      <div class="foot__legal">
-        <span>© 2026 Cristhian Nunoncca Kuriaki</span>
+    <footer class="ed__foot">
+      <p>© 2026 Cristhian Nunoncca Kuriaki</p>
+      <div class="ed__foot-links">
+        <a href="index.html"><span lang="es">Portafolio</span><span lang="en">Portfolio</span></a>
+        <a href="https://github.com/CristhAXe" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#main"><span lang="es">↑ Arriba</span><span lang="en">↑ Top</span></a>
       </div>
     </footer>
