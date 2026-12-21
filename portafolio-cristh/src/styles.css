@@ -85,8 +85,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .bar__menu {
   height: var(--bar-h);
   background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 16%, transparent), color-mix(in srgb, var(--fg) 6%, transparent));
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
   box-shadow:
     inset 0 1px 0 var(--glass-shine),
     inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent),
@@ -1589,7 +1589,7 @@ html { scrollbar-color: var(--scrollbar) var(--bg); }
 
 /* Sin transparencias: barra, menú y vidrios opacos (además, no se lee el contenido a través de la barra). */
 @media (prefers-reduced-transparency: reduce) {
-  .bar__name, .bar__nav, .bar__lang, .bar__menu, .cursor-pill, .work .deck .deck__next, .intro {
+  .cursor-pill, .work .deck .deck__next, .intro {
     background: var(--solid);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
