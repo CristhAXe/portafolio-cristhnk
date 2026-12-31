@@ -39,6 +39,7 @@ Todos desde `portafolio-cristh/`:
   - `stack/`: iconos SVG de la sección Stack.
   - `contacto/`: Arequipa en líneas blancas sobre negro; es la fuente de `city.js`, no se muestra tal cual.
   - `notas/`: dibujos de las tarjetas de Notas y criterio técnico (WebP ≤ 1100 px). Las ideas ya usadas están en `docs/dibujos-notas.md`.
+- `portafolio-cristh/public/favicon.svg`: la marca, una C que abraza a la n con el punto rojo en la abertura (Cristhian Nunoncca). `favicon.ico` (16, 32 y 48 px) y `apple-touch-icon.png` (180 px, cuadrado) salen de ese SVG; si cambia, se regeneran los dos.
 - `portafolio-cristh/public/compartir/og-image.png`: imagen de vista previa al compartir el enlace (PNG a propósito: LinkedIn y WhatsApp no siempre muestran WebP).
 - `blog/notes/{spanish,english}/*.md` y `blog/post/{spanish,english}/*.md`: versiones Markdown de cada artículo, separadas por idioma.
 - `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.
