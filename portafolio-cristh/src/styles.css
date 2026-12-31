@@ -1433,19 +1433,22 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   .city__body { width: 52%; }
   .city__message { max-width: 34em; }
 }
-.city__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 1.35em; }
-.city__link { display: inline-flex; align-items: center; gap: 0.55em; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--fg-soft); font: inherit; line-height: 1; white-space: nowrap; }
-.city__link > span { padding-bottom: 0.18em; border-bottom: 1px solid var(--line); transition: border-color 0.25s; }
-.city__link:hover { color: var(--fg); }
-.city__link:hover > span { border-color: var(--accent); }
+/* WhatsApp y correo, a la misma altura. El correo es una cápsula partida: la dirección abre Gmail y el icono la copia. */
+.city__actions { display: flex; flex-wrap: wrap; gap: 0.6em; }
+.city__mail { display: flex; min-height: max(2.75rem, 2.9em); border-radius: 999px; background: var(--surface-strong); }
+.city__address, .city__copy { display: inline-flex; align-items: center; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; line-height: 1; white-space: nowrap; transition: background 0.3s; }
+.city__address { flex: 1; gap: 0.6em; padding: 0 0.9em 0 1.3em; border-radius: 999px 0 0 999px; }
+.city__copy { flex: none; justify-content: center; min-width: 3.25rem; padding: 0 0.25em 0 0; border-left: 1px solid var(--line-soft); border-radius: 0 999px 999px 0; }
+.city__copy svg { display: block; }
+.city__address:hover, .city__copy:hover { background: var(--surface); }
 .city svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .city .city__wa-icon { fill: currentColor; stroke: none; }
 .city .pill { gap: 0.6em; min-height: max(2.75rem, 2.9em); padding: 0 1.3em; font-size: inherit; }
 .city a.pill::after { content: none; }
 .city .pill[hidden] { display: none; }
-/* Sin WhatsApp configurado, el correo pasa a ser el botón principal. */
-.city .pill[hidden] + .city__mail [data-via='gmail'] { min-height: max(2.75rem, 2.9em); padding: 0 1.3em; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 600; }
-.city .pill[hidden] + .city__mail [data-via='gmail'] > span { padding: 0; border: 0; }
+/* Sin WhatsApp configurado, el correo pasa a ser la acción principal. */
+.city .pill[hidden] + .city__mail { background: var(--fg); color: var(--bg); }
+
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .foot { margin-top: 1em; padding: 0 var(--pad) 1rem; font-size: var(--fs-base); }
@@ -1524,6 +1527,9 @@ a.pill:hover::after { transform: translateX(0.25rem); }
   }
   .city__body { width: auto; min-width: 0; padding-right: var(--pad); }
   .city__ask { font-size: 1.35em; }
+  .city__actions { justify-self: stretch; }
+  .city__actions > * { flex: 1 1 100%; justify-content: center; }
+  .city__address { gap: 0.5em; padding: 0 0.4em 0 1em; }
   .city__call { font-size: min(21vw, 6em); }
   .bar { top: 0.6rem; left: var(--pad); right: auto; width: calc(100vw - 2 * var(--pad)); --bar-h: 2.5rem; }
   /* Móvil: solo los 2 primeros nombres (oculta Kuriaki) para que salga completo sin cortarse;
