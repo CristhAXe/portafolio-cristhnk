@@ -854,8 +854,8 @@ a.pill:hover::after { transform: translateX(0.25rem); }
 .gallery .slider__toggle { right: 1rem; }
 .about__text { grid-column: 5 / -1; display: grid; gap: 1.25rem; align-content: start; color: var(--muted); font-size: var(--fs-md); }
 .about__lead { color: var(--fg); font-size: var(--fs-lg); line-height: 1.12; letter-spacing: -0.02em; }
-/* Columnas de al menos 20rem y como máximo 3 (cada una ≥ un tercio del ancho): siempre llenan el ancho, sin columnas vacías. */
-.about__cols { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, (100% - 5rem) / 3)), 1fr)); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
+/* Educación y Cursos: mitad y mitad, o una bajo la otra si no caben 20rem por columna. Con un máximo de 3 quedaba una columna vacía. */
+.about__cols { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, (100% - 2.5rem) / 2)), 1fr)); gap: 2.5rem clamp(1rem, 3vw, 2.5rem); }
 /* La columna derecha arranca una columna antes y usa ese hueco: el texto gana ~70 px de ancho y conserva aire junto a la foto. */
 .about__text, .about__cols { padding-left: clamp(1.5rem, 3vw, 3rem); }
 
