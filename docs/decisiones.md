@@ -114,3 +114,9 @@
 - **Pie**: de cuatro columnas a tres. Se quitaron los enlaces de navegación (repetían la barra fija) y X.
 - **WhatsApp**: enlace por nombre de usuario (`wa.me/<usuario>?text=…`), así el número no queda público.
 - **Origen del dibujo**: ilustración propia; el encuadre parte de una foto de «Pablito_Aqp».
+
+## 2026-12-30 · Marca propia como icono del sitio
+
+- **Contexto**: el icono era un punto rojo dentro de un círculo negro y en la pestaña parecía un disco.
+- **Decisión**: una C que abraza a la n, con el punto rojo de «Let's improve.» en la abertura. Lleva nombre y apellido y se lee a 16 px. Vive en `public/favicon.svg`, con `.ico` y un PNG para la pantalla de inicio del móvil.
+- **Alternativas descartadas**: el Misti (con el punto encima parecía el icono de una persona), el símbolo de terminal (lo usan muchos desarrolladores) y un cuadrado con c, n, u y el punto (denso a 16 px).
