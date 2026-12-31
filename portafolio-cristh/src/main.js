@@ -594,6 +594,38 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   })
 }
 
+// Contacto: WhatsApp y Gmail se abren con el saludo que se lee en pantalla, en el idioma activo (cada página nombra lo que se está viendo).
+// WHATSAPP: nombre de usuario sin «@» (también vale un número con código de país, solo dígitos). Vacío: el botón no sale y el correo pasa a ser el principal.
+const WHATSAPP = 'cristhiannunkur'
+const greeting = document.querySelector('.city__message')
+if (greeting) {
+  const email = document.querySelector('.city [data-copy]').dataset.copy
+  const whatsapp = document.querySelector('[data-via="whatsapp"]')
+  const gmail = document.querySelector('[data-via="gmail"]')
+  const syncLinks = () => {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es'
+    // Termina en espacio para seguir escribiendo sin corregir nada.
+    const text = encodeURIComponent(`${greeting.querySelector(`[lang="${lang}"]`).textContent} `)
+    const subject = encodeURIComponent(lang === 'en' ? 'Hi Cristhian, I’m writing from your portfolio' : 'Hola Cristhian, te escribo desde tu portafolio')
+    whatsapp.href = `https://wa.me/${WHATSAPP}?text=${text}`
+    gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${text}`
+  }
+  whatsapp.hidden = !WHATSAPP
+  document.getElementById('lang-toggle').addEventListener('click', syncLinks)
+  syncLinks()
+}
+
+// Arequipa hecha de caracteres: el módulo y el dibujo se descargan al acercarse a Contacto.
+const citySection = document.querySelector('.city')
+if (citySection) {
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    nearby.disconnect()
+    import('./city.js').then(({ startCity }) => startCity(citySection, reducedMotion)).catch(() => { /* sin dibujo, el contacto sigue ahí */ })
+  }, { rootMargin: '600px 0px' })
+  nearby.observe(citySection)
+}
+
 // Bloques que aparecen al entrar en pantalla.
 const revealer = new IntersectionObserver((entries) => {
   for (const entry of entries) {
