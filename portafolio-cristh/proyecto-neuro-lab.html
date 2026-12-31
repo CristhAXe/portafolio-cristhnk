@@ -39,9 +39,9 @@
         <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
         <a href="blog.html">Blog</a>
         <a href="index.html#stack">Stack</a>
-        <a href="index.html#contact"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
         <a class="bar__ext" lang="es" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV</a>
         <a class="bar__ext" lang="en" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV</a>
+        <a class="bar__cta" href="#contact"><span lang="es">Escríbeme</span><span lang="en">Let’s talk</span></a>
       </nav>
       <button class="bar__lang" id="lang-toggle" type="button" aria-label="Switch to Spanish"><svg class="bar__globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4.2" ry="9.5" /><path d="M2.8 9.2h18.4M2.8 14.8h18.4" /></svg></button>
     </header>
@@ -102,24 +102,23 @@
       </a>
     </main>
 
-    <footer class="foot" id="contact">
-      <div class="foot__cta">
-        <p class="foot__lead"><span lang="es">¿Tienes un sistema que merece cuidado? Hablemos.</span><span lang="en">Got a system that deserves some care? Let’s talk.</span></p>
-        <div class="foot__mail">
-          <a href="mailto:znkcristh@protonmail.com">znkcristh@protonmail.com</a>
-          <button class="pill" type="button" data-copy="znkcristh@protonmail.com"><span class="copy__idle"><span lang="es">Copiar</span><span lang="en">Copy</span></span><span class="copy__done"><span lang="es">Copiado ✓</span><span lang="en">Copied ✓</span></span></button>
+    <section class="city" id="contact" aria-label="Contacto / Contact">
+      <div class="city__view" aria-hidden="true"><canvas></canvas></div>
+      <div class="city__body">
+        <p class="city__lead"><span lang="es"><span class="city__ask">¿Tienes un sistema que merece cuidado?</span> <strong class="city__call">Hablemos.</strong></span><span lang="en"><span class="city__ask">Got a system that deserves some care?</span> <strong class="city__call">Let’s talk.</strong></span></p>
+        <p class="city__message"><span lang="es">Hola Cristhian, vi <b>tu trabajo en Functional Neuro Lab</b> y me gustaría conversar contigo.</span><span lang="en">Hi Cristhian, I saw <b>your work on Functional Neuro Lab</b> and I’d like to talk with you.</span></p>
+        <div class="city__actions">
+          <a class="pill" data-via="whatsapp" target="_blank" rel="noopener" hidden><svg class="city__wa-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9A11.82 11.82 0 0 0 12.05 0Zm0 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.37 4.63Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07a8.1 8.1 0 0 1-2.39-1.47 9 9 0 0 1-1.65-2.06c-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.01-1.03 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.7.23 1.35.2 1.86.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34Z" /></svg><span lang="es">Seguir en WhatsApp</span><span lang="en">Continue on WhatsApp</span></a>
+          <div class="city__mail">
+            <a class="city__address" data-via="gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=znkcristh@protonmail.com&amp;su=Hi%20Cristhian%2C%20I%E2%80%99m%20writing%20from%20your%20portfolio&amp;body=Hi%20Cristhian%2C%20I%20saw%20your%20work%20on%20Functional%20Neuro%20Lab%20and%20I%E2%80%99d%20like%20to%20talk%20with%20you."><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg><span><span class="sr-only"><span lang="es">Escribir a</span><span lang="en">Write to</span> </span>znkcristh@protonmail.com</span></a>
+            <button class="city__copy" type="button" data-copy="znkcristh@protonmail.com"><span class="copy__idle"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5" /><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5" /></svg><span class="sr-only"><span lang="es">Copiar correo</span><span lang="en">Copy email</span></span></span><span class="copy__done"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg><span class="sr-only"><span lang="es">Correo copiado</span><span lang="en">Email copied</span></span></span></button>
+          </div>
         </div>
       </div>
+    </section>
+
+    <footer class="foot">
       <div class="foot__cols">
-        <div>
-          <p class="foot__title">Cristhian</p>
-          <a href="index.html#experience"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
-          <a href="proyectos.html"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
-          <a href="index.html#about"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
-          <a href="blog.html">Blog</a>
-          <a lang="es" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf">CV (PDF)</a>
-          <a lang="en" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf">CV (PDF)</a>
-        </div>
         <div>
           <p class="foot__title"><span lang="es">Busco roles de</span><span lang="en">Looking for</span></p>
           <p>Backend Engineer (Python)</p>
@@ -128,15 +127,16 @@
         </div>
         <div>
           <p class="foot__title"><span lang="es">Base</span><span lang="en">Based in</span></p>
-          <p>Arequipa</p>
-          <p><span lang="es">Perú · UTC−5</span><span lang="en">Peru · UTC−5</span></p>
+          <p><span lang="es">Arequipa, Perú</span><span lang="en">Arequipa, Peru</span></p>
+          <p>UTC−5</p>
           <p><span lang="es">Remoto / Híbrido</span><span lang="en">Remote / Hybrid</span></p>
         </div>
         <div>
-          <p class="foot__title"><span lang="es">Redes</span><span lang="en">Socials</span></p>
-          <a href="https://github.com/CristhAXe" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://x.com/KuCristh" target="_blank" rel="noopener">X</a>
+          <p class="foot__title"><span lang="es">Más de mí</span><span lang="en">More about me</span></p>
+          <a href="https://github.com/CristhAXe" target="_blank" rel="noopener"><svg class="foot__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg><span>GitHub</span><span class="foot__what"><span lang="es">Mi código</span><span lang="en">My code</span></span></a>
+          <a href="https://www.linkedin.com/in/cristhian-nunoncca-kuriaki/" target="_blank" rel="noopener"><svg class="foot__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-3.27-1.74-4.79-4.07-4.79-1.88 0-2.72 1.03-3.19 1.76V8.5H9.81c.04.95 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47v5.9h3.44v-6.48Z" /></svg><span>LinkedIn</span><span class="foot__what"><span lang="es">Mi trayectoria</span><span lang="en">My career</span></span></a>
+          <a lang="es" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1o0YbSSe0XF938EJcij-VAHSb1A27BjjVVxP71FLISPc/export?format=pdf"><svg class="foot__icon foot__icon--line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg><span>CV<span class="foot__pdf"> (PDF)</span></span><span class="foot__what">PDF en español</span></a>
+          <a lang="en" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1EA4N3cRoaVHHfp_9EyR6Q-CXGEbsQ0tBMUEEnoIIUns/export?format=pdf"><svg class="foot__icon foot__icon--line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg><span>CV<span class="foot__pdf"> (PDF)</span></span><span class="foot__what">PDF in English</span></a>
         </div>
       </div>
       <p class="foot__word">Let’s <button class="foot__swap" type="button" data-words="improve,build,work,ship,scale,talk" aria-label="improve, cambiar palabra">improve</button><span class="foot__dot">.</span></p>
