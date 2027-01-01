@@ -120,3 +120,10 @@
 - **Contexto**: el icono era un punto rojo dentro de un círculo negro y en la pestaña parecía un disco.
 - **Decisión**: una C que abraza a la n, con el punto rojo de «Let's improve.» en la abertura. Lleva nombre y apellido y se lee a 16 px. Vive en `public/favicon.svg`, con `.ico` y un PNG para la pantalla de inicio del móvil.
 - **Alternativas descartadas**: el Misti (con el punto encima parecía el icono de una persona), el símbolo de terminal (lo usan muchos desarrolladores) y un cuadrado con c, n, u y el punto (denso a 16 px).
+
+## 2027-01-01 · Pie con marcador de puntos
+
+- **Contexto**: «Let's talk.» y «Let's improve.» se leían como la misma frase dos veces, y el pie pesaba más que el contacto.
+- **Decisión**: el pie deja de cerrar con una frase. Un marcador de puntos da la hora de Arequipa y cuántas horas la separan del visitante; al señalar un rol escribe un resultado ya publicado (5 s → 0,1 s, 1.143 tests, 1.º en Perú) y enlaza a su caso. El punto rojo del cierre anterior sigue ahí: son los dos puntos del reloj, y uno crece hasta cubrir el pie. El CV va primero en los enlaces porque es lo que más busca un recruiter.
+- **Alternativas descartadas**: otra frase de cierre o la firma en grande (repetían el problema); un pie de una línea (sobrio, pero no decía nada); un juego con los puntos (competía con «Hablemos.»); el sol sobre el Misti (salía dos veces seguidas); un reloj a todo lo alto (ocupaba más que los roles y nadie sabía de quién era la hora).
+- **Coste**: las cifras se actualizan a mano en las 11 páginas. En táctil, CV, LinkedIn y GitHub esperan 0,75 s antes de abrirse para que se vea el rojo; si el navegador bloquea la pestaña nueva, se abren en la misma.

@@ -14,9 +14,6 @@ const applyLanguage = (lang, persist = false) => {
   }
   const toggle = document.getElementById('lang-toggle')
   if (toggle) toggle.setAttribute('aria-label', lang === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés')
-  const swap = document.querySelector('.foot__swap')
-  const word = swap?.textContent
-  if (swap && word && !swap.querySelector('[lang]')) swap.setAttribute('aria-label', lang === 'en' ? `${word}, change word` : `${word}, cambiar palabra`)
 }
 applyLanguage(document.documentElement.lang === 'es' ? 'es' : 'en')
 
@@ -615,16 +612,20 @@ if (greeting) {
   syncLinks()
 }
 
-// Arequipa hecha de caracteres: el módulo y el dibujo se descargan al acercarse a Contacto.
-const citySection = document.querySelector('.city')
-if (citySection) {
+// La ciudad de Contacto y el marcador del pie se descargan al acercarse.
+const loadNear = (section, load) => {
+  if (!section) return
   const nearby = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     nearby.disconnect()
-    import('./city.js').then(({ startCity }) => startCity(citySection, reducedMotion)).catch(() => { /* sin dibujo, el contacto sigue ahí */ })
+    load().catch(() => { /* sin dibujo, los textos y enlaces siguen ahí */ })
   }, { rootMargin: '600px 0px' })
-  nearby.observe(citySection)
+  nearby.observe(section)
 }
+const citySection = document.querySelector('.city')
+loadNear(citySection, () => import('./city.js').then(({ startCity }) => startCity(citySection, reducedMotion)))
+const foot = document.querySelector('.foot')
+loadNear(foot, () => import('./foot.js').then(({ startFoot }) => startFoot(foot, reducedMotion)))
 
 // Bloques que aparecen al entrar en pantalla.
 const revealer = new IntersectionObserver((entries) => {
@@ -734,44 +735,6 @@ if (codeBlocks.length) {
     return paint
   })
   document.getElementById('lang-toggle')?.addEventListener('click', () => copyBtns.forEach((fn) => fn()))
-}
-
-// Footer: "Let's ___." La frase se queda en inglés; el nombre accesible lleva esa palabra.
-const swap = document.querySelector('.foot__swap')
-if (swap) {
-  const words = swap.dataset.words.split(',')
-  const label = () => {
-    const lang = document.documentElement.lang === 'en' ? 'en' : 'es'
-    swap.setAttribute('aria-label', lang === 'en' ? `${swap.textContent}, change word` : `${swap.textContent}, cambiar palabra`)
-  }
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-  let index = Math.max(0, words.indexOf(swap.textContent))
-  let typing = false
-  label()
-  swap.addEventListener('click', async () => {
-    if (typing) return
-    index = (index + 1) % words.length
-    if (reducedMotion) {
-      swap.textContent = words[index]
-      label()
-      return
-    }
-    typing = true
-    swap.classList.add('is-typing')
-    while (swap.textContent) {
-      swap.textContent = swap.textContent.slice(0, -1)
-      await wait(50)
-    }
-    await wait(180)
-    for (const char of words[index]) {
-      swap.textContent += char
-      await wait(80 + Math.random() * 60)
-    }
-    await wait(400)
-    swap.classList.remove('is-typing')
-    typing = false
-    label()
-  })
 }
 
 // Intro: «software engineer» y «applied AI» se escriben a la vez; al terminar (o al tocar o pulsar una tecla)
