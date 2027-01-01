@@ -37,8 +37,9 @@ Bloques independientes. Cada uno comprueba que su elemento exista, porque el mis
 - arrastre de tarjetas;
 - filtros;
 - copiar correo;
-- aparición al hacer scroll;
-- palabra animada del footer.
+- aparición al hacer scroll.
+
+`src/city.js` (ciudad de Contacto) y `src/foot.js` (marcador del pie) son módulos aparte que se descargan al acercarse a su sección. El marcador dibuja el texto en un canvas oculto y lo pasa a una rejilla de puntos; columnas y filas se definen en el CSS (`--cols`, `--rows`), que también reserva el alto.
 
 ## Movimiento
 
