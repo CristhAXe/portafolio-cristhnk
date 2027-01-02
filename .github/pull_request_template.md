@@ -11,7 +11,7 @@
 <!-- Exact steps, commands and results that prove it works. For this repo: `pnpm build` in `portafolio-cristh/` and visual check (desktop and mobile) of the affected section. -->
 
 ## Rollout and rollback
-<!-- How to deploy it and how to revert it if something fails. Merging to `main` deploys to GitHub Pages; rollback is `git revert` of the merge commit. -->
+<!-- How to deploy it and how to revert it if something fails. Merging to `main` deploys to Cloudflare Workers; rollback is `git revert` of the merge commit. -->
 
 ## Checklist
 - [ ] Single goal and under ~400 changed lines

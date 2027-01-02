@@ -1,13 +1,13 @@
 # Portafolio de Cristhian Nunoncca Kuriaki
 
-Portafolio personal publicado en GitHub Pages, con estilo de estudio inspirado en [antfood.com](https://www.antfood.com/): fondo negro, tipografía grotesca grande, carrusel de proyectos animado, stack con un carrusel de logos y el detalle por categorías, blog y páginas de detalle; en español e inglés.
+Portafolio personal publicado en [Cloudflare Workers](https://portafolio-cristhnk.znkcristh.workers.dev/), con estilo de estudio inspirado en [antfood.com](https://www.antfood.com/): fondo negro, tipografía grotesca grande, carrusel de proyectos animado, stack con un carrusel de logos y el detalle por categorías, blog y páginas de detalle; en español e inglés.
 
 ## Stack
 
 - HTML y CSS estáticos, multipágina, construidos con Vite 8 (en `portafolio-cristh/`). Sin framework de UI ni dependencias de runtime.
 - Tipografía `'Inter Tight'` (Google Fonts con `display=swap`) para texto y `ui-monospace, Consolas, monospace` para código, diagramas y el log del hero.
 - JavaScript mínimo en `src/main.js`: idioma, menú móvil, historial de commits del hero, carrusel de proyectos, carrusel del stack, arrastre de tarjetas, filtros, copiar correo, aparición al hacer scroll. `src/city.js` (Contacto) y `src/foot.js` (marcador del pie) se cargan aparte, al acercarse.
-- Lint con Oxlint; deploy con GitHub Actions a GitHub Pages.
+- Lint con Oxlint; deploy en Cloudflare Workers, conectado al repo.
 
 ## Comandos
 
@@ -26,7 +26,7 @@ Todos desde `portafolio-cristh/`:
 - `portafolio-cristh/proyecto-<slug>.html`: detalle de cada proyecto, con portada animada, ficha lateral y contenido completo.
 - `portafolio-cristh/blog.html`: índice del blog en cuadrícula filtrable.
 - `portafolio-cristh/nota-<slug>.html` y `post-<slug>.html`: artículos completos.
-- `portafolio-cristh/404.html`: se sirve en cualquier ruta, así que sus enlaces internos son absolutos y empiezan por `%BASE_URL%` (Vite pone la base de cada hosting).
+- `portafolio-cristh/404.html`: se sirve en cualquier ruta, así que sus enlaces internos son absolutos (`/index.html`).
 - Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
 - Cada página lleva su propio `<title>`, `description`, `og:title`, `og:description`, `og:url` y `canonical` (artículos con `og:type` `article`), y se añade a `portafolio-cristh/public/sitemap.xml`. El 404 va con `noindex`. La home tiene el JSON-LD `Person`.
 - `portafolio-cristh/src/styles.css`: todos los estilos. Arriba están la paleta, la escala tipográfica y los componentes.
@@ -43,7 +43,7 @@ Todos desde `portafolio-cristh/`:
 - `portafolio-cristh/public/favicon.svg`: la marca, una C que abraza a la n con el punto rojo en la abertura (Cristhian Nunoncca). `favicon.ico` (16, 32 y 48 px) y `apple-touch-icon.png` (180 px, cuadrado) salen de ese SVG; si cambia, se regeneran los dos.
 - `portafolio-cristh/public/compartir/og-image.png`: imagen de vista previa al compartir el enlace (PNG a propósito: LinkedIn y WhatsApp no siempre muestran WebP).
 - `blog/notes/{spanish,english}/*.md` y `blog/post/{spanish,english}/*.md`: versiones Markdown de cada artículo, separadas por idioma.
-- `.github/workflows/deploy.yml`: build y deploy a Pages en cada push a `main`.
+- `.github/workflows/redirect.yml` y `.github/redirect.html`: GitHub Pages ya no publica el sitio; solo envía cada dirección antigua a la misma página en Cloudflare.
 
 ## Reglas de diseño
 
@@ -120,8 +120,7 @@ Todos desde `portafolio-cristh/`:
 
 ## Despliegue
 
-- **GitHub Pages:** `portafolio-cristh/vite.config.js` usa `base: '/portafolio-cristhnk/'`; no cambiarla sin revisar el deploy.
-- **Cloudflare Workers:** `portafolio-cristh/wrangler.jsonc` construye con `--base=/` y publica solo `dist/`. Nunca se sube la carpeta del código: sin construir fallan el favicon, la ciudad de Contacto y todo lo de `public/`.
+- **Cloudflare Workers** es el sitio principal: cada push a `main` construye con `portafolio-cristh/wrangler.jsonc` y publica solo `dist/`, en la raíz del dominio. `canonical`, `og:url` y el sitemap van sin `.html`, como los sirve Cloudflare. Si cambia el dominio, se cambia en todas las páginas, `robots.txt`, `sitemap.xml` y `.github/redirect.html`. Nunca se sube la carpeta del código: sin construir fallan el favicon, la ciudad de Contacto y todo lo de `public/`.
 - No commitear `dist/`, `node_modules/` ni lockfiles generados localmente que no use el CI (el workflow usa `package-lock.json`).
 
 ## Pull requests e issues

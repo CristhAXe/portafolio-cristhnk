@@ -134,3 +134,10 @@
 - **Decisión**: una sección entre Proyectos y Sobre mí con la recomendación de LinkedIn completa. Lo que importa va en blanco y el resto en gris, para leerla en segundos sin recortar a nadie. Una línea y una comilla de puntos, la misma trama del pie, en lugar de una caja. Va en filas a todo el ancho, así se ve completa con una sola y admite más.
 - **Alternativas descartadas**: tarjetas en columnas (con una sola dejaban un hueco y el texto perdía peso); letras gigantes que muestran una a la vez (escondían las demás); un pull request aprobado (solo lo entiende quien programa); tarjetas sobre un paisaje o un fondo de color (competían con Proyectos); vidrio y tramas de puntos densas (ensuciaban el texto).
 - **Coste**: el texto se copia a mano; si su autor lo cambia en LinkedIn, hay que actualizarlo aquí.
+
+## 2027-01-02 · Cloudflare como sitio principal
+
+- **Contexto**: el mismo portafolio estaba publicado en GitHub Pages y en Cloudflare Workers, y los buscadores veían dos copias.
+- **Decisión**: Cloudflare es el principal y todas las direcciones apuntan a él. GitHub Pages solo redirige, página por página.
+- **Alternativas descartadas**: apagar GitHub Pages (los CV en PDF ya enviados enlazan allí y darían 404); mantener las dos copias (duplicado en buscadores y dos rutas base que cuidar).
+- **Coste**: GitHub Pages no permite redirecciones 301; se hace con JavaScript y, sin él, con `meta refresh`.
