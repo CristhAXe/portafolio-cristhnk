@@ -21,7 +21,7 @@ Todos desde `portafolio-cristh/`:
 
 ## Mapa
 
-- `portafolio-cristh/index.html`: home. Hero con historial de commits personal, cinta de roles, Experiencia (un bloque `.job` por empleo con sus cifras), Proyectos (carrusel de destacados), Sobre mí, Blog y Stack.
+- `portafolio-cristh/index.html`: home. Hero con historial de commits personal, cinta de roles, Experiencia (un bloque `.job` por empleo con sus cifras), Proyectos (carrusel de destacados), Recomendaciones, Sobre mí, Blog y Stack.
 - `portafolio-cristh/proyectos.html`: cuadrícula filtrable de hackathons y proyectos propios. El trabajo en empresas no va aquí: vive en Experiencia.
 - `portafolio-cristh/proyecto-<slug>.html`: detalle de cada proyecto, con portada animada, ficha lateral y contenido completo.
 - `portafolio-cristh/blog.html`: índice del blog en cuadrícula filtrable.
@@ -74,8 +74,9 @@ Todos desde `portafolio-cristh/`:
 - Sin dependencias nuevas sin justificar: el sitio es HTML y CSS propios.
 - Todo texto visible va dentro de `<span lang="es">…</span><span lang="en">…</span>` (o bloques con `lang`), siempre en ambos idiomas. El idioma se cambia con el atributo `lang` de `<html>` y se guarda en `localStorage` (`portfolio-language`).
 - **Tono:** cercano, directo y sobrio. El enfoque es mejora continua e implementaciones cuidadas, no «backend perfecto». Muestra solo trabajo entregado y verificable, sin edad ni promesas futuras. Idiomas (confirmados por Cristhian): español nativo e inglés B1.
-- **Cargo:** Software Engineer, que es el cargo actual. «Software Developer Intern» solo para Functional Neuro Lab.
+- **Cargo:** Software Engineer, el más reciente: JMR Consulting, por contrato, de sep 2026 a ene 2027. «Software Developer Intern» solo para Functional Neuro Lab.
 - **Roles buscados:** exactamente estos tres, con el mismo texto en la cinta del hero, el footer, el CV y LinkedIn: Backend Engineer (Python), Software Engineer y AI Application Engineer. La modalidad (Remoto / Híbrido) va aparte, no como rol.
+- **Recomendaciones (`.rec`):** solo textos reales, publicados por su autor en LinkedIn y con su permiso. El original va completo y sin retoques; la versión en el otro idioma se marca como traducida. En blanco (`<b>`), una o dos frases: lo que un recruiter debe recordar; el resto, en gris. Sin caja y a todo el ancho: una línea arriba; a la izquierda, la comilla de puntos y, abajo, nombre (`--fs-lg`), cargo, relación, fecha y enlace al perfil (`--fs-md`); a la derecha, el texto en `--fs-lg`. Una por fila, la más relevante primero; máximo 3.
 - **Sin repeticiones:** dentro de cada proyecto, cada dato aparece una sola vez. La descripción dice qué es, la cifra el resultado, el título la mejora concreta y la línea de fecha tu rol.
 
 ## Proyectos

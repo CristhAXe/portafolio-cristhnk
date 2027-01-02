@@ -127,3 +127,10 @@
 - **Decisión**: el pie deja de cerrar con una frase. Un marcador de puntos da la hora de Arequipa y cuántas horas la separan del visitante; al señalar un rol escribe un resultado ya publicado (5 s → 0,1 s, 1.143 tests, 1.º en Perú) y enlaza a su caso. El punto rojo del cierre anterior sigue ahí: son los dos puntos del reloj, y uno crece hasta cubrir el pie. El CV va primero en los enlaces porque es lo que más busca un recruiter.
 - **Alternativas descartadas**: otra frase de cierre o la firma en grande (repetían el problema); un pie de una línea (sobrio, pero no decía nada); un juego con los puntos (competía con «Hablemos.»); el sol sobre el Misti (salía dos veces seguidas); un reloj a todo lo alto (ocupaba más que los roles y nadie sabía de quién era la hora).
 - **Coste**: las cifras se actualizan a mano en las 11 páginas. En táctil, CV, LinkedIn y GitHub esperan 0,75 s antes de abrirse para que se vea el rojo; si el navegador bloquea la pestaña nueva, se abren en la misma.
+
+## 2027-01-02 · Recomendaciones con comilla de puntos
+
+- **Contexto**: el sitio mostraba el trabajo y sus cifras, pero nadie más hablaba de él.
+- **Decisión**: una sección entre Proyectos y Sobre mí con la recomendación de LinkedIn completa. Lo que importa va en blanco y el resto en gris, para leerla en segundos sin recortar a nadie. Una línea y una comilla de puntos, la misma trama del pie, en lugar de una caja. Va en filas a todo el ancho, así se ve completa con una sola y admite más.
+- **Alternativas descartadas**: tarjetas en columnas (con una sola dejaban un hueco y el texto perdía peso); letras gigantes que muestran una a la vez (escondían las demás); un pull request aprobado (solo lo entiende quien programa); tarjetas sobre un paisaje o un fondo de color (competían con Proyectos); vidrio y tramas de puntos densas (ensuciaban el texto).
+- **Coste**: el texto se copia a mano; si su autor lo cambia en LinkedIn, hay que actualizarlo aquí.
