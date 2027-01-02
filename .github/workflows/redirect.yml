@@ -1,0 +1,53 @@
+name: Redirect GitHub Pages to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/redirect.html
+      - .github/workflows/redirect.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Una página por cada HTML del sitio; la portada y cualquier ruta desconocida (404) van al inicio.
+      - name: Generate redirects
+        run: |
+          mkdir out
+          for page in portafolio-cristh/*.html; do
+            name=$(basename "$page" .html)
+            case "$name" in index|404) route="" ;; *) route="$name" ;; esac
+            sed "s|__RUTA__|$route|g" .github/redirect.html > "out/$name.html"
+          done
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload redirects
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

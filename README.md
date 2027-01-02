@@ -32,7 +32,7 @@ pnpm install
 pnpm dev
 ```
 
-Abre la URL que muestra Vite (por defecto `http://localhost:5173/portafolio-cristhnk/`) y navega con los enlaces superiores.
+Abre la URL que muestra Vite (por defecto `http://localhost:5173/`) y navega con los enlaces superiores.
 
 Para generar la versión publicable:
 
