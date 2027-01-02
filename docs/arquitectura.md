@@ -7,6 +7,7 @@ Sitio estático multipágina, sin backend ni base de datos. Estilo de estudio in
 - `index.html`: la home.
   - **Hero:** un `git log --graph` con mensajes personales que crece solo, y debajo una cinta con los roles buscados.
   - **«Mejoras que se notan»:** carrusel de 4 proyectos. Cada tarjeta lleva logo, color propio, cifra, diagrama SVG animado y barras de progreso dentro de la imagen.
+  - **Recomendaciones:** una fila `.rec` por persona, con su texto completo de LinkedIn.
   - **Sobre mí:** foto fija, resumen en cifras y listas de Capacidades, Trabajo, Educación y Cursos.
   - **Blog:** tarjetas arrastrables.
   - **Stack:** un carrusel de logos con lo central, «Ver todo el stack» desplegable por categorías y una línea de habilidades.
