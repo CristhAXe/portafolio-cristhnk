@@ -26,7 +26,7 @@ Todos desde `portafolio-cristh/`:
 - `portafolio-cristh/proyecto-<slug>.html`: detalle de cada proyecto, con portada animada, ficha lateral y contenido completo.
 - `portafolio-cristh/blog.html`: índice del blog en cuadrícula filtrable.
 - `portafolio-cristh/nota-<slug>.html` y `post-<slug>.html`: artículos completos.
-- `portafolio-cristh/404.html`: GitHub Pages la sirve en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
+- `portafolio-cristh/404.html`: se sirve en cualquier ruta, así que sus enlaces internos son absolutos y empiezan por `%BASE_URL%` (Vite pone la base de cada hosting).
 - Cada página nueva se añade a `pages` en `portafolio-cristh/vite.config.js`.
 - Cada página lleva su propio `<title>`, `description`, `og:title`, `og:description`, `og:url` y `canonical` (artículos con `og:type` `article`), y se añade a `portafolio-cristh/public/sitemap.xml`. El 404 va con `noindex`. La home tiene el JSON-LD `Person`.
 - `portafolio-cristh/src/styles.css`: todos los estilos. Arriba están la paleta, la escala tipográfica y los componentes.
@@ -120,7 +120,8 @@ Todos desde `portafolio-cristh/`:
 
 ## Despliegue
 
-- `portafolio-cristh/vite.config.js` usa `base: '/portafolio-cristhnk/'`; no cambiarla sin revisar el deploy.
+- **GitHub Pages:** `portafolio-cristh/vite.config.js` usa `base: '/portafolio-cristhnk/'`; no cambiarla sin revisar el deploy.
+- **Cloudflare Workers:** `portafolio-cristh/wrangler.jsonc` construye con `--base=/` y publica solo `dist/`. Nunca se sube la carpeta del código: sin construir fallan el favicon, la ciudad de Contacto y todo lo de `public/`.
 - No commitear `dist/`, `node_modules/` ni lockfiles generados localmente que no use el CI (el workflow usa `package-lock.json`).
 
 ## Pull requests e issues
