@@ -14,7 +14,7 @@ Sitio estático multipágina, sin backend ni base de datos. Estilo de estudio in
 - `proyectos.html` y `blog.html`: índices en cuadrícula con filtros por `data-tags`.
 - `proyecto-<slug>.html`: portada con la misma imagen animada del carrusel, ficha lateral fija y el detalle completo, con «Mi mayor aporte», cifras, problema y resultado, «Lo que hice» y el flujo interactivo.
 - `nota-<slug>.html` y `post-<slug>.html`: artículo completo en una columna de lectura, con índice, código, comparador Antes/Después, flujos y notas de trade-off.
-- `404.html`: la sirve GitHub Pages en cualquier ruta, así que sus enlaces internos son absolutos (`/portafolio-cristhnk/...`).
+- `404.html`: se sirve en cualquier ruta, así que sus enlaces internos son absolutos (`%BASE_URL%...`).
 
 ## Estilos
 
@@ -53,3 +53,5 @@ Vite procesa cada HTML listado en `pages` (`vite.config.js`), resuelve `/src/...
 ## Deploy
 
 Push a `main` → GitHub Actions instala con `npm ci`, ejecuta `npm run build` y publica `portafolio-cristh/dist` en GitHub Pages.
+
+En Cloudflare Workers, `wrangler deploy` (desde `portafolio-cristh/`) lee `wrangler.jsonc`: construye con `--base=/`, porque allí el sitio vive en la raíz del dominio, y publica `dist/` con `404.html` como página de error.
